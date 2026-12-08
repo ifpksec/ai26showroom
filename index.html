@@ -919,6 +919,12 @@ function smootherstep(t) {
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
+function normAngle(deg) {
+  return ((deg + 540) % 360) - 180;
+}
+function lerpAngle(a, b, t) {
+  return a + normAngle(b - a) * t;
+}
 
 const REST_ZOOM = 0.90;
 const CORRIDOR_ZOOM = 0.50;
@@ -988,7 +994,7 @@ function focusIndex(nextIdx, mode = 'walk') {
       type: 'walk',
       startTime: performance.now(),
       dur,
-      pathYaw,
+      targetArt: { x: s.x, z: s.z },
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
@@ -1049,7 +1055,7 @@ function tick(now) {
 
   if (camAnim) {
     const raw = Math.max(0, Math.min(1, (now - camAnim.startTime) / camAnim.dur));
-    const { from, to, type, pathYaw } = camAnim;
+    const { from, to, type, targetArt } = camAnim;
 
     if (type === 'intro') {
       // 처음 입장: 정면 시선(yaw=0) 유지하며 10발짝 걸어 들어간 뒤(0..0.72), 타겟 작품으로 시선 회전 및 줌인(0.72..1.0)
@@ -1097,7 +1103,15 @@ function tick(now) {
       curCam.x = lerp(from.x, to.x, travel) + swayX;
       curCam.y = lerp(from.y, to.y, u) + bobY;
       curCam.z = lerp(from.z, to.z, travel);
-      curCam.yaw = lerp(from.yaw, to.yaw, turnT);
+
+      // 시선이 먼저 타겟 작품 쪽으로 돌아가고, 이동 중 매 프레임 타겟 작품 방향으로 반복 보정
+      const dxArt = targetArt.x - curCam.x;
+      const dzArt = targetArt.z - curCam.z;
+      const aimYaw = normAngle(-Math.atan2(dxArt, -dzArt) * 180 / Math.PI);
+      const settleT = raw > 0.72 ? smootherstep((raw - 0.72) / 0.28) : 0;
+      const desiredYaw = lerpAngle(aimYaw, to.yaw, settleT);
+      curCam.yaw = lerpAngle(from.yaw, desiredYaw, turnT);
+
       curCam.pitch = lerp(from.pitch, 0, u) - walkEnv * 2.0 + Math.sin(stride) * 0.55 * walkEnv;
       curCam.panX = lerp(from.panX, 0, turnT);
       curCam.panY = lerp(from.panY, 0, turnT);
