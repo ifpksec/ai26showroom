@@ -654,9 +654,10 @@ let list = ITEMS.slice();
 let slots = [];
 let idx = 0;
 
-// Camera in world coordinates + look yaw/pitch + zoom
+// Camera in world coordinates + look yaw/pitch + zoom + Bezier walk animation
 const curCam = { x: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 const tgtCam = { x: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
+let camAnim = null;
 let tourTimer = null;
 let navigating = false;
 
@@ -753,28 +754,54 @@ function buildWorld() {
   focusIndex(0, false);
 }
 
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function quadBezier(p0, p1, p2, t) {
+  const u = 1 - t;
+  return u * u * p0 + 2 * u * t * p1 + t * t * p2;
+}
+
 function focusIndex(nextIdx, cinematic = true) {
   if (!slots.length) return;
   idx = (nextIdx + slots.length) % slots.length;
   const s = slots[idx];
   const rad = s.wallRot * Math.PI / 180;
 
-  // Position camera in the corridor facing straight into slot s
-  tgtCam.x = s.x + VIEW_DIST * Math.sin(rad);
-  tgtCam.z = s.z + VIEW_DIST * Math.cos(rad);
-  tgtCam.yaw = -s.wallRot;
+  const endX = s.x + VIEW_DIST * Math.sin(rad);
+  const endZ = s.z + VIEW_DIST * Math.cos(rad);
+  const endYaw = -s.wallRot;
+  const endZoom = 1.0;
+
+  tgtCam.x = endX;
+  tgtCam.z = endZ;
+  tgtCam.yaw = endYaw;
   tgtCam.pitch = 0;
   tgtCam.panX = 0;
   tgtCam.panY = 0;
+  tgtCam.zoom = endZoom;
 
   if (cinematic) {
-    const savedZoom = Math.max(0.92, Math.min(1.15, tgtCam.zoom));
-    tgtCam.zoom = 0.76;
-    setTimeout(() => { if (!navigating) tgtCam.zoom = savedZoom; }, 260);
+    const distZ = Math.abs(endZ - curCam.z);
+    const dur = Math.min(1350, Math.max(780, 680 + distZ * 0.14));
+    const midZ = (curCam.z + endZ) * 0.5;
+    const midYaw = (curCam.yaw + endYaw) * 0.25; // look down the corridor while walking
+    camAnim = {
+      startTime: performance.now(),
+      dur,
+      p0: { ...curCam },
+      p1: { x: 0, z: midZ, yaw: midYaw, pitch: 0, panX: 0, panY: 0, zoom: 0.72 },
+      p2: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: endZoom }
+    };
   } else {
-    curCam.x = tgtCam.x;
-    curCam.z = tgtCam.z;
-    curCam.yaw = tgtCam.yaw;
+    camAnim = null;
+    curCam.x = endX;
+    curCam.z = endZ;
+    curCam.yaw = endYaw;
+    curCam.pitch = 0;
+    curCam.panX = 0;
+    curCam.panY = 0;
+    curCam.zoom = endZoom;
   }
 
   document.querySelectorAll('.vr-slot').forEach((el, i) => el.classList.toggle('active', i === idx));
@@ -790,6 +817,7 @@ function focusIndex(nextIdx, cinematic = true) {
 function openSelected(n) {
   if (navigating) return;
   navigating = true;
+  camAnim = null;
   tgtCam.zoom = 1.65;
   tgtCam.panX = 0;
   tgtCam.panY = 0;
@@ -801,15 +829,29 @@ function openSelected(n) {
 const worldEl = $('#world');
 const zoomLbl = $('#zoomLbl');
 const PERSPECTIVE = 950;
-function tick() {
-  const ease = 0.1;
-  curCam.x += (tgtCam.x - curCam.x) * ease;
-  curCam.z += (tgtCam.z - curCam.z) * ease;
-  curCam.yaw += (tgtCam.yaw - curCam.yaw) * ease;
-  curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
-  curCam.panX += (tgtCam.panX - curCam.panX) * ease;
-  curCam.panY += (tgtCam.panY - curCam.panY) * ease;
-  curCam.zoom += (tgtCam.zoom - curCam.zoom) * ease;
+function tick(now) {
+  if (camAnim) {
+    const raw = Math.min(1, (now - camAnim.startTime) / camAnim.dur);
+    const t = easeInOutCubic(raw);
+    const { p0, p1, p2 } = camAnim;
+    curCam.x = quadBezier(p0.x, p1.x, p2.x, t);
+    curCam.z = quadBezier(p0.z, p1.z, p2.z, t);
+    curCam.yaw = quadBezier(p0.yaw, p1.yaw, p2.yaw, t);
+    curCam.pitch = quadBezier(p0.pitch, p1.pitch, p2.pitch, t);
+    curCam.panX = quadBezier(p0.panX, p1.panX, p2.panX, t);
+    curCam.panY = quadBezier(p0.panY, p1.panY, p2.panY, t);
+    curCam.zoom = quadBezier(p0.zoom, p1.zoom, p2.zoom, t);
+    if (raw >= 1) camAnim = null;
+  } else {
+    const ease = 0.12;
+    curCam.x += (tgtCam.x - curCam.x) * ease;
+    curCam.z += (tgtCam.z - curCam.z) * ease;
+    curCam.yaw += (tgtCam.yaw - curCam.yaw) * ease;
+    curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
+    curCam.panX += (tgtCam.panX - curCam.panX) * ease;
+    curCam.panY += (tgtCam.panY - curCam.panY) * ease;
+    curCam.zoom += (tgtCam.zoom - curCam.zoom) * ease;
+  }
 
   const camScreenZ = PERSPECTIVE + (curCam.zoom - 1.0) * 420;
   worldEl.style.transform =
@@ -829,6 +871,7 @@ let moved = 0;
 vp.addEventListener('pointerdown', e => {
   if (e.target.closest('.nav-btn, .vr-hud')) return;
   stopTour();
+  camAnim = null;
   drag = { x: e.clientX, y: e.clientY, yaw: tgtCam.yaw, pitch: tgtCam.pitch, panX: tgtCam.panX, panY: tgtCam.panY };
   moved = 0;
   vp.classList.add('dragging');
@@ -852,6 +895,7 @@ window.addEventListener('pointerup', () => {
 vp.addEventListener('wheel', e => {
   e.preventDefault();
   stopTour();
+  camAnim = null;
   tgtCam.zoom = Math.max(0.55, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0012));
 }, { passive: false });
 
