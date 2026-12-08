@@ -767,10 +767,11 @@ const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
 
 let TEAM_PHOTOS = {};
+let TEAM_CACHE_BUST = Date.now();
 
 function teamAvatarUrl(w) {
   const v = TEAM_PHOTOS[w.n];
-  if (v) return (v.startsWith('data:') || /^https?:\/\//i.test(v)) ? v : encP(v);
+  if (v) return (v.startsWith('data:') || /^https?:\/\//i.test(v)) ? v : `${encP(v)}?_=${TEAM_CACHE_BUST}`;
   const count = String(w.people || '').split(',').filter(Boolean).length || 1;
   const seed = parseInt(w.n, 10) || 100;
   const bgs = [
@@ -1147,15 +1148,13 @@ function openSelected(n) {
 }
 
 async function loadTeamPhotos() {
+  localStorage.removeItem('ai26_team_photos');
   const merged = {};
   try {
-    const res = await fetch('team_photos.json?_=' + Date.now());
+    const res = await fetch('team_photos.json?_=' + Date.now(), { cache: 'no-store' });
     if (res.ok) Object.assign(merged, await res.json());
   } catch {}
-  try {
-    const local = JSON.parse(localStorage.getItem('ai26_team_photos') || '{}');
-    Object.assign(merged, local);
-  } catch {}
+  TEAM_CACHE_BUST = Date.now();
   TEAM_PHOTOS = merged;
   document.querySelectorAll('img[data-team-n]').forEach(img => {
     const w = ITEMS.find(x => x.n === img.dataset.teamN);

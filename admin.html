@@ -409,7 +409,7 @@ const ITEMS = [
 const AWC = { '최우수상': 'a1', '우수상': 'a2', '장려상': 'a3', '입선': 'a4' };
 const STORAGE_KEY = 'ai26_team_photos';
 let photos = {};
-let pendingBlobs = {}; // n -> { path, base64 }
+let cacheBust = Date.now();
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -420,26 +420,24 @@ function placeholderUrl(w) {
 }
 
 async function initData() {
+  localStorage.removeItem(STORAGE_KEY);
   try {
-    const res = await fetch('team_photos.json?_=' + Date.now());
+    const res = await fetch('team_photos.json?_=' + Date.now(), { cache: 'no-store' });
     if (res.ok) photos = await res.json();
   } catch {}
-  try {
-    const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    Object.assign(photos, local);
-  } catch {}
+  cacheBust = Date.now();
   renderGrid();
 }
 
 function saveLocal() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+  // Server team_photos.json is source of truth; no stale override kept
 }
 
 function renderGrid() {
   $('#grid').innerHTML = ITEMS.map(w => {
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
     const rawVal = photos[w.n] || '';
-    const src = !rawVal ? placeholderUrl(w) : (rawVal.startsWith('data:') ? rawVal : encP(rawVal));
+    const src = !rawVal ? placeholderUrl(w) : (rawVal.startsWith('data:') ? rawVal : `${encP(rawVal)}?_=${cacheBust}`);
     const hasCustom = Boolean(rawVal);
     return `<div class="card">
       <img class="preview" src="${src}" alt="${esc(who)}">
@@ -511,7 +509,7 @@ async function commitToRepo(n, photoItem) {
       throw new Error(data.error || `HTTP ${res.status}`);
     }
     photos = data.photos || photos;
-    saveLocal();
+    cacheBust = Date.now();
     renderGrid();
     $('#statusMsg').textContent = photoItem
       ? `✅ YPC2026-${n} 사진·JSON 커밋 완료`
