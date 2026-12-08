@@ -217,18 +217,6 @@
     text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35);
     white-space: nowrap;
   }
-  .door-label {
-    position: absolute;
-    top: 46%;
-    font-size: 46px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: rgba(248, 250, 252, 0.92);
-    text-shadow: 0 4px 24px rgba(255, 255, 255, 0.25);
-    pointer-events: none;
-  }
-  .door-left .door-label { right: 42px; }
-  .door-right .door-label { left: 42px; }
   .door-leaf {
     position: absolute;
     top: 0;
@@ -845,8 +833,8 @@ function buildWorld() {
           </svg>
           <div class="gate-sub">AFPK 영 플래너 챌린지 2026 · Show Room</div>
         </div>
-        <div class="door-leaf door-left"><span class="door-label">Show</span></div>
-        <div class="door-leaf door-right"><span class="door-label">Room</span></div>
+        <div class="door-leaf door-left"></div>
+        <div class="door-leaf door-right"></div>
       </div>
     </div>
   `;
