@@ -149,7 +149,7 @@
   .d-a1 { background: #f59e0b; } .d-a2 { background: #3b82f6; }
   .d-a3 { background: #10b981; } .d-a4 { background: #6366f1; }
 
-  /* 3D VR Corridor Viewport */
+  /* 3D VR Sky Viewport */
   .vr-viewport {
     flex: 1;
     min-width: 0;
@@ -159,7 +159,9 @@
     perspective: 950px;
     perspective-origin: 50% 48%;
     cursor: grab;
-    background: linear-gradient(180deg, #cfd4dc 0%, #eaedf2 34%, #cfd3db 52%, #7a808a 68%, #4d525b 100%);
+    background:
+      radial-gradient(ellipse 75% 45% at 50% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #93c5fd 0%, #bfdbfe 28%, #e0f2fe 58%, #f1f5f9 84%, #cbd5e1 100%);
   }
   .vr-viewport.dragging { cursor: grabbing; }
 
@@ -174,26 +176,32 @@
     z-index: 2;
   }
 
-  /* Overlapping Rectangular Room Floor & Ceiling Slabs */
-  .room-floor {
+  /* Virtual Corridor Glass Path beneath hanging artworks */
+  .virtual-corridor {
     position: absolute;
+    left: -170px;
+    top: -4800px;
+    width: 340px;
+    height: 9600px;
     background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 240px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 240px),
-      linear-gradient(180deg, rgba(95,101,112,0.52) 0%, rgba(65,70,78,0.62) 100%);
-    border: 2px solid rgba(255, 255, 255, 0.14);
+      linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 15%, rgba(255,255,255,0.42) 85%, rgba(255,255,255,0) 100%);
+    border-left: 1px dashed rgba(59, 130, 246, 0.32);
+    border-right: 1px dashed rgba(59, 130, 246, 0.32);
+    transform: translate3d(0, 270px, -4200px) rotateX(90deg);
     pointer-events: none;
   }
-  .room-ceiling {
+  .virtual-corridor::after {
+    content: "";
     position: absolute;
-    background:
-      repeating-linear-gradient(0deg, #181a1f 0px, #181a1f 16px, #d6dae2 16px, #d6dae2 420px);
-    border: 2px solid rgba(24, 26, 31, 0.18);
-    pointer-events: none;
-    opacity: 0.9;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(0deg, rgba(37,99,235,0.35) 0px, rgba(37,99,235,0.35) 28px, transparent 28px, transparent 56px);
   }
 
-  /* Left / Right Wall Slot */
+  /* Suspended Artwork Slot */
   .vr-slot {
     position: absolute;
     left: 0;
@@ -202,43 +210,27 @@
     will-change: transform, opacity;
   }
 
-  .wall-panel {
+  /* Two Sky Suspension Strings (하늘에 매달린 끈) */
+  .hang-wire {
     position: absolute;
-    left: -430px;
-    top: -290px;
-    width: 860px;
-    height: 580px;
-    background:
-      radial-gradient(ellipse 52% 28% at 50% 10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.22) 60%, transparent 100%),
-      linear-gradient(180deg, rgba(238, 240, 244, 0.9) 0%, rgba(255, 255, 255, 0.9) 30%, rgba(243, 245, 248, 0.9) 88%, rgba(220, 223, 230, 0.9) 100%);
-    border-bottom: 8px solid rgba(207, 211, 220, 0.9);
-    box-shadow: inset 0 18px 40px rgba(0, 0, 0, 0.05);
+    top: -1190px;
+    width: 2px;
+    height: 1002px;
+    background: linear-gradient(180deg, rgba(148, 163, 184, 0) 0%, rgba(100, 116, 139, 0.55) 35%, rgba(51, 65, 85, 0.85) 100%);
     pointer-events: none;
-    transform: translateZ(-22px);
   }
-  .wall-rail {
-    position: absolute; left: 0; right: 0; top: 14px; height: 8px;
-    background: #e5e7eb; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;
-  }
-  .wall-spot {
-    position: absolute; top: 20px; width: 14px; height: 22px; border-radius: 3px;
-    background: #f8fafc; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  }
-  .wall-spot.s1 { left: 385px; }
-  .wall-spot.s2 { left: 460px; }
-
-  .rope-bar { position: absolute; left: 0; right: 0; bottom: 20px; height: 44px; pointer-events: none; }
-  .rope-post { position: absolute; bottom: 0; width: 4px; height: 44px; background: #27272a; }
-  .rope-post::after {
-    content: ""; position: absolute; bottom: -2px; left: -12px;
-    width: 28px; height: 5px; border-radius: 50%; background: #181a1f;
-  }
-  .rope-post.p1 { left: 110px; }
-  .rope-post.p2 { left: 430px; }
-  .rope-post.p3 { left: 750px; }
-  .rope-cord {
-    position: absolute; top: 8px; left: 112px; width: 638px; height: 16px;
-    border-bottom: 2px solid #71717a; border-radius: 50%;
+  .hang-wire.w1 { left: -210px; }
+  .hang-wire.w2 { left: 210px; }
+  .hang-wire::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #475569;
+    border: 1.5px solid #e2e8f0;
   }
 
   /* Framed Artwork */
@@ -250,11 +242,16 @@
     height: 380px;
     padding: 14px;
     background: rgba(255, 255, 255, 0.9);
-    border: 4px solid rgba(194, 198, 206, 0.9);
-    border-radius: 5px;
-    box-shadow: 0 26px 50px rgba(15, 23, 42, 0.24), 0 8px 18px rgba(15, 23, 42, 0.14);
+    border: 4px solid rgba(203, 213, 225, 0.92);
+    border-radius: 6px;
+    box-shadow: 0 28px 56px rgba(15, 23, 42, 0.22), 0 8px 18px rgba(15, 23, 42, 0.12);
     cursor: pointer;
     transition: border-color .22s, box-shadow .22s;
+    animation: skyFloat 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes skyFloat {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-7px); }
   }
   .vr-slot.active .frame-card {
     border-color: #9ca3af;
@@ -354,7 +351,8 @@
     .left-nav { width: 92px; padding: 6px 5px; }
     .thumb-img, .thumb-fb { height: 42px; }
     .frame-card { left: -160px; top: -115px; width: 320px; height: 230px; padding: 8px; }
-    .wall-panel { left: -220px; top: -200px; width: 440px; height: 400px; }
+    .hang-wire.w1 { left: -110px; }
+    .hang-wire.w2 { left: 110px; }
     .vr-hud { right: 10px; bottom: 12px; }
   }
 </style>
@@ -363,8 +361,8 @@
 <header>
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
-    <h1>AFPK 영 플래너 챌린지 2026 · 3D VR 복도 전시실</h1>
-    <div class="sub">복도 좌우 벽면 9점씩 전시 · 카메라가 앞뒤로 걸으며 좌우 번갈아 패닝 · 액자 클릭 시 웹페이지 이동</div>
+    <h1>AFPK 영 플래너 챌린지 2026 · 스카이 VR 전시관</h1>
+    <div class="sub">하늘에 끈으로 매달린 수상작 18편 · 카메라가 가상 복도 동선을 따라 이동하며 작품 앞으로 줌인</div>
   </div>
 </header>
 
@@ -635,40 +633,12 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
 const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
 
-// 5 Overlapping Orthogonal Rectangular Rooms (90-degree right-angle walls)
+// Sky-Suspended Artworks along a Virtual Corridor (x = 0 centerline)
 const VIEW_DIST = 640;
-const ROOMS = [
-  { name: '1실', cx: 0,    cz: -700,  w: 1320, d: 1500 },
-  { name: '2실', cx: 480,  cz: -1800, w: 1320, d: 1500 },
-  { name: '3실', cx: -480, cz: -2900, w: 1320, d: 1500 },
-  { name: '4실', cx: 0,    cz: -4100, w: 1560, d: 1600 },
-  { name: '5실', cx: 0,    cz: -5400, w: 1440, d: 1600 }
-];
-const SLOT_LAYOUT = [
-  // Room 1 (Entrance Hall)
-  { x: -240, z: -1380, wallRot: 0,   room: '1실', side: '정면' },
-  { x: 640,  z: -700,  wallRot: -90, room: '1실', side: '우벽' },
-  { x: -640, z: -700,  wallRot: 90,  room: '1실', side: '좌벽' },
-  // Room 2 (Overlapping East Room)
-  { x: 480,  z: -2480, wallRot: 0,   room: '2실', side: '정면' },
-  { x: 1120, z: -1800, wallRot: -90, room: '2실', side: '우벽' },
-  { x: -160, z: -1800, wallRot: 90,  room: '2실', side: '좌벽' },
-  // Room 3 (Overlapping West Room)
-  { x: -480, z: -3580, wallRot: 0,   room: '3실', side: '정면' },
-  { x: -1120,z: -2900, wallRot: 90,  room: '3실', side: '좌벽' },
-  { x: 160,  z: -2900, wallRot: -90, room: '3실', side: '우벽' },
-  // Room 4 (Overlapping Grand Central Room)
-  { x: -760, z: -4050, wallRot: 90,  room: '4실', side: '좌벽' },
-  { x: 760,  z: -4050, wallRot: -90, room: '4실', side: '우벽' },
-  { x: -380, z: -4840, wallRot: 0,   room: '4실', side: '정면' },
-  { x: 380,  z: -4840, wallRot: 0,   room: '4실', side: '정면' },
-  // Room 5 (Overlapping Final Pavilion)
-  { x: -700, z: -5350, wallRot: 90,  room: '5실', side: '좌벽' },
-  { x: 700,  z: -5350, wallRot: -90, room: '5실', side: '우벽' },
-  { x: -380, z: -6140, wallRot: 0,   room: '5실', side: '정면' },
-  { x: 380,  z: -6140, wallRot: 0,   room: '5실', side: '정면' },
-  { x: 0,    z: -5750, wallRot: 0,   room: '5실', side: '중앙' }
-];
+const HALF_W = 500;
+const WALL_ANGLE = 74;
+const PAIR_STEP_Z = 920;
+const STAGGER_Z = 420;
 
 let filter = '전체';
 let list = ITEMS.slice();
@@ -703,24 +673,21 @@ function renderFilters() {
 
 function buildWorld() {
   slots = list.map((w, i) => {
-    const pos = SLOT_LAYOUT[i % SLOT_LAYOUT.length];
-    return { w, i, ...pos };
+    const isRight = i % 2 === 1;
+    const pair = Math.floor(i / 2);
+    const x = isRight ? HALF_W : -HALF_W;
+    const z = -(pair * PAIR_STEP_Z + (isRight ? STAGGER_Z : 0));
+    const wallRot = isRight ? -WALL_ANGLE : WALL_ANGLE;
+    return { w, i, isRight, x, z, wallRot, side: isRight ? '우' : '좌' };
   });
 
   const world = $('#world');
-  const roomsHtml = ROOMS.map(r => {
-    const hw = r.w / 2, hd = r.d / 2;
-    return `
-      <div class="room-floor" style="left:${-hw}px;top:${-hd}px;width:${r.w}px;height:${r.d}px;transform:translate3d(${r.cx}px,290px,${r.cz}px) rotateX(90deg)"></div>
-      <div class="room-ceiling" style="left:${-hw}px;top:${-hd}px;width:${r.w}px;height:${r.d}px;transform:translate3d(${r.cx}px,-290px,${r.cz}px) rotateX(-90deg)"></div>
-    `;
-  }).join('');
-
   const slotsHtml = slots.map(s => {
     const { w, i, x, z, wallRot } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
     const badgeText = w.has ? (w.type || '별도 제출물') : '보고서만 제출';
+    const delay = (i % 5) * 0.7;
     const media = w.img
       ? `<img src="${encP(BASE_S + w.img)}" alt="YPC2026-${esc(w.n)} ${esc(who)}" loading="lazy">`
       : `<div class="fallback">
@@ -731,18 +698,9 @@ function buildWorld() {
          </div>`;
 
     return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: translate3d(${x}px, 0px, ${z}px) rotateY(${wallRot}deg)">
-      <div class="wall-panel">
-        <div class="wall-rail"></div>
-        <div class="wall-spot s1"></div>
-        <div class="wall-spot s2"></div>
-        <div class="rope-bar">
-          <div class="rope-cord"></div>
-          <div class="rope-post p1"></div>
-          <div class="rope-post p2"></div>
-          <div class="rope-post p3"></div>
-        </div>
-      </div>
-      <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}">
+      <div class="hang-wire w1"></div>
+      <div class="hang-wire w2"></div>
+      <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
         <div class="frame-inner">
           <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
           <div class="top-badge">${esc(badgeText)}${w.imgCount > 1 ? ` · 화면 ${w.imgCount}장` : ''}</div>
@@ -762,17 +720,17 @@ function buildWorld() {
     </div>`;
   }).join('');
 
-  world.innerHTML = `${roomsHtml}${slotsHtml}`;
+  world.innerHTML = `<div class="virtual-corridor"></div>${slotsHtml}`;
 
   $('#thumbs').innerHTML = slots.map(s => {
-    const { w, i, room, side } = s;
+    const { w, i, side } = s;
     const dot = DOT_CLS[w.award] || 'd-a4';
     const thumbMedia = w.img
       ? `<img class="thumb-img" src="${encP(BASE_S + w.img)}" alt="" loading="lazy">`
       : `<div class="thumb-fb">${w.has ? '📄' : '📑'}</div>`;
-    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)} (${room} ${side})">
+    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)} (${side}측)">
       ${thumbMedia}
-      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="side-tag">${room}</span><span class="dot ${dot}"></span></div>
+      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="side-tag">${side}</span><span class="dot ${dot}"></span></div>
     </div>`;
   }).join('');
 
@@ -862,7 +820,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   });
 
   $('#counter').innerHTML =
-    `<b>${idx + 1}</b> / ${slots.length} · ${s.room} ${s.side} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
+    `<b>${idx + 1}</b> / ${slots.length} · ${s.isRight ? '우측' : '좌측'} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
 }
 
 function openSelected(n) {
@@ -895,15 +853,15 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // C2 연속 부드러운 무빙 (중간 멈춤 없이 줌아웃 -> 복도 중앙 이동 -> 줌인)
+      // 가상 복도(x=0) 동선을 따라 부드럽게 이동 (줌아웃 -> 복도 중앙 주행 -> 줌인)
       const u = easeInOutSine(raw);
       const zTravel = smootherstep(raw);
       const bell = Math.sin(Math.PI * u);
       const centerPull = Math.pow(bell, 1.35);
 
-      curCam.x = lerp(from.x, to.x, u);
+      curCam.x = lerp(from.x, to.x, u) * (1 - centerPull);
       curCam.z = lerp(from.z, to.z, zTravel);
-      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.55 * centerPull);
+      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.68 * centerPull);
       curCam.pitch = lerp(from.pitch, 0, u);
       curCam.panX = lerp(from.panX, 0, u);
       curCam.panY = lerp(from.panY, 0, u);
