@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFPK 영 플래너 챌린지 2026 · 3D VR 복도 전시실</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M20 14h24v14a12 12 0 0 1-24 0V14Z' fill='%23fbbf24'/%3E%3Cpath d='M20 18h-6a4 4 0 0 0-4 4v2a8 8 0 0 0 8 8h2M44 18h6a4 4 0 0 1 4 4v2a8 8 0 0 1-8 8h-2M32 40v8M22 52h20' stroke='%23fde68a' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</title>
 <style>
   :root {
     --ink: #f1f5f9;
@@ -54,7 +55,24 @@
     transition: background .15s, transform .15s;
   }
   .btn-back:hover { background: rgba(255, 255, 255, 0.14); transform: translateX(-2px); }
-  .title-wrap { flex: 1; min-width: 200px; }
+  .title-wrap {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .title-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(180, 83, 9, 0.25));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .title-text { min-width: 0; }
   .title-wrap h1 {
     margin: 0;
     font-size: 17px;
@@ -478,8 +496,16 @@
 <header>
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
-    <h1>AFPK 영 플래너 챌린지 2026 · 암흑 VR 전시 공간</h1>
-    <div class="sub">커다란 암흑 공간의 랜덤 위치에 직각(0°·±90°)으로 매달린 수상작 18편 · 가상 동선 카메라 이동</div>
+    <div class="title-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/>
+        <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v1A3.5 3.5 0 0 0 6.5 12H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17M12 14v4M8 21h8M9 18h6" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="title-text">
+      <h1>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</h1>
+      <div class="sub">직각 랜덤 Path 동선 기반 · 동일 높이/크기 공중 현수 작품 18편 · 클릭 시 웹페이지 이동</div>
+    </div>
   </div>
 </header>
 
@@ -750,29 +776,77 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
 const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
 
-// Random non-overlapping 3D positions with strict 90-degree orthogonal orientations (0, +90, -90)
+// 1) Design a random 90-degree orthogonal Path FIRST, 2) Place uniform-height/size artworks along that Path
 const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
 const ORTHO_LABELS = { 0: '정면', 90: '좌직각', '-90': '우직각' };
 
-function generateRandomOrthoLayout(count) {
-  const placed = [];
-  const minDist = 820;
-  for (let i = 0; i < count; i++) {
-    let best = null;
-    for (let attempt = 0; attempt < 80; attempt++) {
-      const x = Math.round((Math.random() * 2 - 1) * 1350);
-      const y = Math.round((Math.random() * 2 - 1) * 90);
-      const z = -Math.round(300 + Math.random() * 5200);
-      const ok = placed.every(p => Math.hypot(p.x - x, p.z - z) >= minDist);
-      best = { x, y, z };
-      if (ok) break;
+function generatePathThenArtworks(count) {
+  // Step 1: Build random 90-degree orthogonal path nodes P[0..count-1]
+  const pathNodes = [];
+  let cx = 0, cz = -320;
+  let lastAxis = 'z';
+  pathNodes.push({ vx: cx, vz: cz });
+
+  for (let i = 1; i < count; i++) {
+    let chosen = null;
+    const dirs = lastAxis === 'z'
+      ? [{ dx: 1, dz: 0, axis: 'x' }, { dx: -1, dz: 0, axis: 'x' }, { dx: 0, dz: -1, axis: 'z' }]
+      : [{ dx: 0, dz: -1, axis: 'z' }, { dx: 0, dz: -1, axis: 'z' }, { dx: cx > 0 ? -1 : 1, dz: 0, axis: 'x' }];
+
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const d = dirs[Math.floor(Math.random() * dirs.length)];
+      const step = 1050 + Math.floor(Math.random() * 3) * 180;
+      const nx = cx + d.dx * step;
+      const nz = cz + d.dz * step;
+      if (Math.abs(nx) > 1650) continue;
+      const clear = pathNodes.every(p => Math.hypot(p.vx - nx, p.vz - nz) >= 920);
+      if (clear) {
+        chosen = { vx: nx, vz: nz, axis: d.axis };
+        break;
+      }
     }
-    const wallRot = ORTHO_ANGLES[Math.floor(Math.random() * ORTHO_ANGLES.length)];
-    placed.push({ ...best, wallRot, side: ORTHO_LABELS[wallRot] });
+    if (!chosen) {
+      chosen = { vx: cx, vz: cz - 1100, axis: 'z' };
+    }
+    cx = chosen.vx;
+    cz = chosen.vz;
+    lastAxis = chosen.axis;
+    pathNodes.push({ vx: cx, vz: cz });
   }
-  // 가상 복도 앞쪽(z 큰 값)에서 안쪽(z 작은 값) 순서로 정렬해 순서대로 걸어가며 감상
-  placed.sort((a, b) => b.z - a.z);
+
+  // Step 2: Place each artwork at uniform height (y = 0) & size matching its path node P[i]
+  const placed = [];
+  for (let i = 0; i < count; i++) {
+    const p = pathNodes[i];
+    const shuffled = ORTHO_ANGLES.slice().sort(() => Math.random() - 0.5);
+    let best = null;
+    for (const ang of shuffled) {
+      const rad = ang * Math.PI / 180;
+      const ax = Math.round(p.vx - VIEW_DIST * Math.sin(rad));
+      const az = Math.round(p.vz - VIEW_DIST * Math.cos(rad));
+      const okArt = placed.every(o => Math.hypot(o.x - ax, o.z - az) >= 700);
+      const okPath = pathNodes.every((pn, idx2) => idx2 === i || Math.hypot(pn.vx - ax, pn.vz - az) >= 520);
+      if (okArt && okPath) {
+        best = { x: ax, y: 0, z: az, vx: p.vx, vz: p.vz, wallRot: ang, side: ORTHO_LABELS[ang] };
+        break;
+      }
+    }
+    if (!best) {
+      const ang = shuffled[0];
+      const rad = ang * Math.PI / 180;
+      best = {
+        x: Math.round(p.vx - VIEW_DIST * Math.sin(rad)),
+        y: 0,
+        z: Math.round(p.vz - VIEW_DIST * Math.cos(rad)),
+        vx: p.vx,
+        vz: p.vz,
+        wallRot: ang,
+        side: ORTHO_LABELS[ang]
+      };
+    }
+    placed.push(best);
+  }
   return placed;
 }
 
@@ -808,19 +882,13 @@ function renderFilters() {
 }
 
 function buildWorld() {
-  const coords = generateRandomOrthoLayout(list.length);
+  const coords = generatePathThenArtworks(list.length);
   slots = list.map((w, i) => ({ w, i, ...coords[i] }));
 
   const world = $('#world');
 
-  // Build 3D floor path segments connecting viewing positions in order
-  const viewPts = slots.map(s => {
-    const rad = s.wallRot * Math.PI / 180;
-    return {
-      vx: s.x + VIEW_DIST * Math.sin(rad),
-      vz: s.z + VIEW_DIST * Math.cos(rad)
-    };
-  });
+  // Use the pre-designed orthogonal path nodes (vx, vz) directly
+  const viewPts = slots.map(s => ({ vx: s.vx, vz: s.vz }));
   const firstPt = viewPts[0] || { vx: 0, vz: -300 };
   const gateZ = firstPt.vz + 780;
   const gateX = firstPt.vx;
