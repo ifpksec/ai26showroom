@@ -1028,16 +1028,16 @@ function focusIndex(nextIdx, mode = 'walk') {
     camAnim = {
       type: 'intro',
       startTime: performance.now() + 520,
-      dur: 3100,
+      dur: 4600,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
-    // Path를 따라 이동하는 카메라 (0.5배속): 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
+    // Path를 따라 이동하는 카메라 (줌인/아웃 0.5배속): 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
     const dx = endX - curCam.x;
     const dz = endZ - curCam.z;
     const dist = Math.hypot(dx, dz);
-    const dur = Math.min(4000, Math.max(2600, 2000 + dist * 0.32));
+    const dur = Math.min(5200, Math.max(3400, 2600 + dist * 0.42));
     // Path direction yaw (looking toward target along floor path)
     let pathYaw = -Math.atan2(dx, -dz) * 180 / Math.PI;
     // Keep yaw within [-110, 110] so camera doesn't spin backwards awkwardly
@@ -1081,7 +1081,7 @@ function openSelected(n) {
   tgtCam.panX = 0;
   tgtCam.panY = 0;
   tgtCam.pitch = 0;
-  setTimeout(() => { window.location.href = webUrl(n); }, 560);
+  setTimeout(() => { window.location.href = webUrl(n); }, 1050);
 }
 
 // 60fps VR Corridor Camera Loop
@@ -1122,6 +1122,7 @@ function tick(now) {
     if (raw >= 1) camAnim = null;
   } else {
     const ease = 0.12;
+    const zoomEase = 0.05;
     curCam.x += (tgtCam.x - curCam.x) * ease;
     curCam.y += (tgtCam.y - curCam.y) * ease;
     curCam.z += (tgtCam.z - curCam.z) * ease;
@@ -1129,7 +1130,7 @@ function tick(now) {
     curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
     curCam.panX += (tgtCam.panX - curCam.panX) * ease;
     curCam.panY += (tgtCam.panY - curCam.panY) * ease;
-    curCam.zoom += (tgtCam.zoom - curCam.zoom) * ease;
+    curCam.zoom += (tgtCam.zoom - curCam.zoom) * zoomEase;
   }
 
   const camScreenZ = PERSPECTIVE + (curCam.zoom - 1.0) * 420;
@@ -1170,12 +1171,12 @@ window.addEventListener('pointerup', () => {
   vp.classList.remove('dragging');
 });
 
-// Wheel Zoom In / Zoom Out
+// Wheel Zoom In / Zoom Out (0.5x speed)
 vp.addEventListener('wheel', e => {
   e.preventDefault();
   stopTour();
   camAnim = null;
-  tgtCam.zoom = Math.max(0.55, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0012));
+  tgtCam.zoom = Math.max(0.55, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0006));
 }, { passive: false });
 
 // Click Artwork Card
