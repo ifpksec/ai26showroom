@@ -188,12 +188,8 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: -64px;
+    top: -42px;
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
   }
   .gate-sub {
     font-size: 11px;
@@ -202,13 +198,18 @@
     color: rgba(148, 163, 184, 0.9);
     text-transform: uppercase;
   }
-  .gate-title {
-    font-size: 32px;
+  .door-label {
+    position: absolute;
+    top: 38%;
+    font-size: 46px;
     font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #f8fafc;
+    letter-spacing: 0.12em;
+    color: rgba(248, 250, 252, 0.92);
     text-shadow: 0 4px 24px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
   }
+  .door-left .door-label { right: 42px; }
+  .door-right .door-label { left: 42px; }
   .door-leaf {
     position: absolute;
     top: 0;
@@ -820,10 +821,9 @@ function buildWorld() {
       <div class="gate-frame">
         <div class="gate-header">
           <div class="gate-sub">AFPK 2026 EXHIBITION</div>
-          <div class="gate-title">ShowRoom</div>
         </div>
-        <div class="door-leaf door-left"></div>
-        <div class="door-leaf door-right"></div>
+        <div class="door-leaf door-left"><span class="door-label">Show</span></div>
+        <div class="door-leaf door-right"><span class="door-label">Room</span></div>
       </div>
     </div>
   `;
