@@ -80,7 +80,6 @@
     letter-spacing: -0.02em;
     color: #f8fafc;
   }
-  .title-wrap .sub { font-size: 12px; color: var(--sub); margin-top: 1px; }
   .counter { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .counter b { color: #f8fafc; }
 
@@ -220,7 +219,7 @@
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.05);
-    transition: transform 2.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 4.6s cubic-bezier(0.22, 1, 0.36, 1);
     backface-visibility: visible;
   }
   .door-leaf::before {
@@ -482,7 +481,6 @@
     </div>
     <div class="title-text">
       <h1>AFPK 영 플래너 챌린지 2026 · ShowRoom</h1>
-      <div class="sub">랜덤 Path 동선을 따라 감상하는 수상작 18편 · 액자 클릭 시 작품 웹페이지로 이동</div>
     </div>
   </div>
   <div class="counter" id="counter"></div>
@@ -994,13 +992,13 @@ function focusIndex(nextIdx, mode = 'walk') {
     const gateEl = document.getElementById('entranceGate');
     if (gateEl) {
       gateEl.classList.remove('open');
-      setTimeout(() => gateEl.classList.add('open'), 320);
-      setTimeout(() => { gateEl.style.opacity = '0'; }, 2900);
+      setTimeout(() => gateEl.classList.add('open'), 640);
+      setTimeout(() => { gateEl.style.opacity = '0'; }, 5800);
     }
     camAnim = {
       type: 'walk',
-      startTime: performance.now() + 520,
-      dur: 4600,
+      startTime: performance.now() + 1040,
+      dur: 9200,
       pathYaw: introYaw,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
