@@ -123,6 +123,12 @@
     padding: 4px 6px; font-size: 11px; font-weight: 700; color: #e2e8f0;
     display: flex; align-items: center; justify-content: space-between; gap: 4px;
   }
+  .nav-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .nav-aw {
     font-size: 9.5px;
     padding: 1.5px 6px;
@@ -884,12 +890,13 @@ function buildWorld() {
   $('#thumbs').innerHTML = navSlots.map(s => {
     const { w, i } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
+    const who = w.team || w.rep;
     const thumbMedia = w.img
       ? `<img class="thumb-img" src="${encP(BASE_S + w.img)}" alt="" loading="lazy">`
       : `<div class="thumb-fb">${w.has ? '📄' : '📑'}</div>`;
-    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)}">
+    return `<div class="thumb" data-i="${i}" title="${esc(who)} · ${esc(w.award)}">
       ${thumbMedia}
-      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="nav-aw ${rb}">${esc(w.award)}</span></div>
+      <div class="thumb-lbl"><span class="nav-name">${esc(who)}</span><span class="nav-aw ${rb}">${esc(w.award)}</span></div>
     </div>`;
   }).join('');
 
