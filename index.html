@@ -256,47 +256,6 @@
   .entrance-gate.open .door-left { transform: rotateY(-102deg); }
   .entrance-gate.open .door-right { transform: rotateY(102deg); }
 
-  /* 3D Gold-Trimmed Red Carpet Path connecting artworks */
-  .path-seg {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 116px;
-    transform-origin: 0 50%;
-    background: linear-gradient(180deg, #7f1d1d 0%, #b91c1c 28%, #dc2626 50%, #b91c1c 72%, #7f1d1d 100%);
-    border-top: 4px solid #fbbf24;
-    border-bottom: 4px solid #fbbf24;
-    box-shadow:
-      inset 0 6px 0 rgba(254, 240, 138, 0.38),
-      inset 0 -6px 0 rgba(254, 240, 138, 0.38),
-      0 0 28px rgba(185, 28, 28, 0.45);
-    pointer-events: none;
-  }
-  .path-seg::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 2px;
-    transform: translateY(-50%);
-    background: repeating-linear-gradient(90deg, rgba(253, 230, 138, 0.35) 0px, rgba(253, 230, 138, 0.35) 18px, transparent 18px, transparent 42px);
-  }
-  .path-node {
-    position: absolute;
-    left: -58px;
-    top: -58px;
-    width: 116px;
-    height: 116px;
-    border-radius: 50%;
-    border: 4px solid #fbbf24;
-    background: radial-gradient(circle, #dc2626 0%, #991b1b 68%, #7f1d1d 100%);
-    box-shadow:
-      inset 0 0 0 5px rgba(254, 240, 138, 0.28),
-      0 0 26px rgba(251, 191, 36, 0.35);
-    pointer-events: none;
-  }
-
   /* Suspended Artwork Slot */
   .vr-slot {
     position: absolute;
@@ -428,13 +387,6 @@
   .rb-a2 { background: linear-gradient(135deg, var(--rb2a), var(--rb2b)); }
   .rb-a3 { background: linear-gradient(135deg, var(--rb3a), var(--rb3b)); }
   .rb-a4 { background: linear-gradient(135deg, var(--rb4a), var(--rb4b)); }
-
-  .top-badge {
-    position: absolute; top: 10px; right: 10px; z-index: 5;
-    padding: 4px 10px; border-radius: 999px;
-    background: rgba(24, 26, 31, 0.78); color: #fff;
-    font-size: 11px; font-weight: 600; pointer-events: none;
-  }
 
   .caption {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
@@ -860,21 +812,8 @@ function buildWorld() {
   const world = $('#world');
 
   // Use the pre-designed orthogonal path nodes (vx, vz) directly
-  const viewPts = slots.map(s => ({ vx: s.vx, vz: s.vz }));
   const gateX = gatePos.vx;
   const gateZ = gatePos.vz;
-
-  let pathHtml = '';
-  const allPts = [{ vx: gateX, vz: gateZ }, ...viewPts];
-  for (let i = 0; i < allPts.length - 1; i++) {
-    const a = allPts[i], b = allPts[i + 1];
-    const dx = b.vx - a.vx;
-    const dz = b.vz - a.vz;
-    const len = Math.hypot(dx, dz);
-    const angleDeg = Math.atan2(dz, dx) * 180 / Math.PI;
-    pathHtml += `<div class="path-seg" style="width:${len.toFixed(1)}px;transform:translate3d(${a.vx.toFixed(1)}px, 250px, ${a.vz.toFixed(1)}px) rotateX(90deg) rotateZ(${angleDeg.toFixed(2)}deg) translateY(-55px)"></div>`;
-    pathHtml += `<div class="path-node" style="transform:translate3d(${b.vx.toFixed(1)}px, 250px, ${b.vz.toFixed(1)}px) rotateX(90deg)"></div>`;
-  }
 
   const gateHtml = `
     <div class="entrance-gate" id="entranceGate" style="transform:translate3d(${gateX.toFixed(1)}px, 0px, ${gateZ.toFixed(1)}px)">
@@ -893,13 +832,11 @@ function buildWorld() {
     const { w, i, x, y, z, wallRot } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
-    const badgeText = w.has ? (w.type || '별도 제출물') : '보고서만 제출';
     const delay = (i % 5) * 0.7;
     const media = w.img
       ? `<img src="${encP(BASE_S + w.img)}" alt="YPC2026-${esc(w.n)} ${esc(who)}" loading="lazy">`
       : `<div class="fallback">
            <div class="fb-icon">${w.has ? '📄' : '📑'}</div>
-           <div class="fb-type">${esc(badgeText)}</div>
            <div class="fb-title">${esc(w.one || '보고서 원문 및 AI 요약')}</div>
            <div class="fb-sub">YPC2026-${esc(w.n)} · ${esc(w.people)}</div>
          </div>`;
@@ -915,7 +852,6 @@ function buildWorld() {
         </div>
         <div class="frame-inner">
           <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
-          <div class="top-badge">${esc(badgeText)}${w.imgCount > 1 ? ` · 화면 ${w.imgCount}장` : ''}</div>
           ${media}
           <div class="caption">
             <div class="cap-text">
@@ -932,7 +868,7 @@ function buildWorld() {
     </div>`;
   }).join('');
 
-  world.innerHTML = `${pathHtml}${gateHtml}${slotsHtml}`;
+  world.innerHTML = `${gateHtml}${slotsHtml}`;
 
   $('#thumbs').innerHTML = slots.map(s => {
     const { w, i } = s;
@@ -1091,20 +1027,25 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // 모든 작품 전환: 확실한 줌아웃(0..0.35) -> Path 따라 이동(0.25..0.75) -> 줌인(0.65..1.0)
+      // 사람이 걸어가며 몸을 돌리는 듯한 자연스러운 워킹 + 바디 턴 + 보폭 흔들림
       const zOut = raw < 0.35 ? 1 - smootherstep(raw / 0.35) : 0;
       const zIn = raw > 0.65 ? smootherstep((raw - 0.65) / 0.35) : 0;
-      const travelRaw = Math.max(0, Math.min(1, (raw - 0.22) / 0.56));
+      const travelRaw = Math.max(0, Math.min(1, (raw - 0.20) / 0.60));
       const travel = smootherstep(travelRaw);
       const u = easeInOutSine(raw);
-      const pathLook = Math.sin(Math.PI * travel);
+      const walkEnv = Math.sin(Math.PI * travelRaw);
+      const steps = Math.max(4, Math.round(camAnim.dur / 550));
+      const stride = travelRaw * Math.PI * steps;
+      const bobY = Math.abs(Math.sin(stride)) * -8.5 * walkEnv;
+      const swayX = Math.sin(stride * 0.5) * 7.0 * walkEnv;
+      const turnLean = (pathYaw - lerp(from.yaw, to.yaw, travel)) * 0.03 * walkEnv;
 
-      curCam.x = lerp(from.x, to.x, travel);
-      curCam.y = lerp(from.y, to.y, u);
+      curCam.x = lerp(from.x, to.x, travel) + swayX;
+      curCam.y = lerp(from.y, to.y, u) + bobY;
       curCam.z = lerp(from.z, to.z, travel);
-      curCam.yaw = lerp(lerp(from.yaw, to.yaw, travel), pathYaw, 0.72 * pathLook);
-      curCam.pitch = lerp(from.pitch, 0, u) - pathLook * 5;
-      curCam.panX = lerp(from.panX, 0, u);
+      curCam.yaw = lerp(lerp(from.yaw, to.yaw, travel), pathYaw, 0.78 * walkEnv);
+      curCam.pitch = lerp(from.pitch, 0, u) - walkEnv * 2.2 + Math.sin(stride) * 0.55 * walkEnv;
+      curCam.panX = lerp(from.panX, 0, u) + turnLean * 4;
       curCam.panY = lerp(from.panY, 0, u);
       curCam.zoom = CORRIDOR_ZOOM + (from.zoom - CORRIDOR_ZOOM) * zOut + (to.zoom - CORRIDOR_ZOOM) * zIn;
     }
