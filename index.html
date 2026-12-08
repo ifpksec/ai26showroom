@@ -332,20 +332,33 @@
     100% { transform: translate3d(0, -6px, 0); }
   }
 
-  /* 작품 우측 상단 팀 사진 오버레이 */
+  /* 작품 팀 사진 오버레이 (줌인 후 3초 뒤 하단 왼쪽으로 축소 이동) */
   .team-overlay {
     position: absolute;
-    top: 14px;
-    right: 14px;
+    left: 14px;
+    bottom: 82px;
     z-index: 6;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2.5px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    border: 2.5px solid rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
     background: #1e293b;
     pointer-events: none;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
+    will-change: transform;
+  }
+  .vr-slot.team-zoomed .team-overlay {
+    transform: translate3d(234px, -86px, 0) scale(2.8);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(251, 191, 36, 0.55);
+  }
+  @media (max-width: 720px) {
+    .team-overlay { width: 38px; height: 38px; bottom: 68px; left: 10px; }
+    .vr-slot.team-zoomed .team-overlay {
+      transform: translate3d(118px, -42px, 0) scale(2.2);
+    }
   }
   .vr-slot.active .frame-card {
     border-color: #9ca3af;
@@ -826,6 +839,7 @@ let idx = 0;
 const curCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 const tgtCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 let camAnim = null;
+let teamTimer = null;
 let navigating = false;
 
 const $ = s => document.querySelector(s);
@@ -1030,7 +1044,26 @@ function focusIndex(nextIdx, mode = 'walk') {
     curCam.zoom = REST_ZOOM;
   }
 
-  document.querySelectorAll('.vr-slot').forEach((el, i) => el.classList.toggle('active', i === idx));
+  let arriveMs = 0;
+  if (mode === 'intro') {
+    arriveMs = 2000 + 9600;
+  } else if (mode === 'fly') {
+    arriveMs = 720;
+  } else if (mode === 'walk') {
+    arriveMs = camAnim ? camAnim.dur : 0;
+  }
+
+  if (teamTimer) clearTimeout(teamTimer);
+  document.querySelectorAll('.vr-slot').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+    el.classList.toggle('team-zoomed', i === idx);
+  });
+  const activeSlot = document.querySelector(`.vr-slot[data-i="${idx}"]`);
+  if (activeSlot) {
+    teamTimer = setTimeout(() => {
+      activeSlot.classList.remove('team-zoomed');
+    }, arriveMs + 3000);
+  }
   document.querySelectorAll('.thumb').forEach(t => {
     const active = +t.dataset.i === idx;
     t.classList.toggle('on', active);
