@@ -782,10 +782,19 @@ const ORTHO_ANGLES = [0, 90, -90];
 const ORTHO_LABELS = { 0: '정면', 90: '좌직각', '-90': '우직각' };
 
 function generatePathThenArtworks(count) {
-  // Step 1: Build random 90-degree orthogonal path nodes P[0..count-1]
+  // Step 1: Build random 90-degree orthogonal path starting from entrance gate (0, 480)
+  const gate = { vx: 0, vz: 480 };
   const pathNodes = [];
-  let cx = 0, cz = -320;
-  let lastAxis = 'z';
+  const startDirs = [
+    { dx: 0, dz: -1, axis: 'z' },
+    { dx: 1, dz: 0, axis: 'x' },
+    { dx: -1, dz: 0, axis: 'x' }
+  ];
+  const d0 = startDirs[Math.floor(Math.random() * startDirs.length)];
+  const step0 = 920 + Math.floor(Math.random() * 3) * 160;
+  let cx = gate.vx + d0.dx * step0;
+  let cz = gate.vz + d0.dz * step0 - (d0.axis === 'x' ? 400 : 0);
+  let lastAxis = d0.axis;
   pathNodes.push({ vx: cx, vz: cz });
 
   for (let i = 1; i < count; i++) {
@@ -800,7 +809,8 @@ function generatePathThenArtworks(count) {
       const nx = cx + d.dx * step;
       const nz = cz + d.dz * step;
       if (Math.abs(nx) > 1650) continue;
-      const clear = pathNodes.every(p => Math.hypot(p.vx - nx, p.vz - nz) >= 920);
+      const clear = pathNodes.every(p => Math.hypot(p.vx - nx, p.vz - nz) >= 920)
+        && Math.hypot(gate.vx - nx, gate.vz - nz) >= 820;
       if (clear) {
         chosen = { vx: nx, vz: nz, axis: d.axis };
         break;
@@ -815,7 +825,7 @@ function generatePathThenArtworks(count) {
     pathNodes.push({ vx: cx, vz: cz });
   }
 
-  // Step 2: Place each artwork at uniform height (y = 0) & size matching its path node P[i]
+  // Step 2: Randomly place artworks (uniform height y = 0 & size) along the random path nodes
   const placed = [];
   for (let i = 0; i < count; i++) {
     const p = pathNodes[i];
@@ -847,7 +857,7 @@ function generatePathThenArtworks(count) {
     }
     placed.push(best);
   }
-  return placed;
+  return { gate, placed };
 }
 
 let filter = '전체';
@@ -881,17 +891,21 @@ function renderFilters() {
   }).join('');
 }
 
+let gatePos = { vx: 0, vz: 480 };
+
 function buildWorld() {
-  const coords = generatePathThenArtworks(list.length);
-  slots = list.map((w, i) => ({ w, i, ...coords[i] }));
+  // Shuffle artwork order along the random path on build
+  const order = list.slice().sort(() => Math.random() - 0.5);
+  const { gate, placed } = generatePathThenArtworks(order.length);
+  gatePos = gate;
+  slots = order.map((w, i) => ({ w, i, ...placed[i] }));
 
   const world = $('#world');
 
   // Use the pre-designed orthogonal path nodes (vx, vz) directly
   const viewPts = slots.map(s => ({ vx: s.vx, vz: s.vz }));
-  const firstPt = viewPts[0] || { vx: 0, vz: -300 };
-  const gateZ = firstPt.vz + 780;
-  const gateX = firstPt.vx;
+  const gateX = gatePos.vx;
+  const gateZ = gatePos.vz;
 
   let pathHtml = '';
   const allPts = [{ vx: gateX, vz: gateZ }, ...viewPts];
@@ -985,8 +999,8 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-const REST_ZOOM = 1.12;
-const CORRIDOR_ZOOM = 0.52;
+const REST_ZOOM = 0.90;
+const CORRIDOR_ZOOM = 0.50;
 
 function focusIndex(nextIdx, mode = 'walk') {
   if (!slots.length) return;
@@ -1009,16 +1023,18 @@ function focusIndex(nextIdx, mode = 'walk') {
   tgtCam.zoom = REST_ZOOM;
 
   if (mode === 'intro') {
-    // 전시실 입구 문이 열리면서 암흑 전시 공간 전체(줌아웃)로 들어섰다가 첫 작품 앞으로 줌인
-    const gateZ = endZ + 780;
-    curCam.x = endX;
+    // 전시실 입구 문(gatePos)이 열리면서 랜덤 시작 Path를 따라 첫 작품 앞으로 90% 줌인
+    curCam.x = gatePos.vx;
     curCam.y = 0;
-    curCam.z = gateZ + 380;
+    curCam.z = gatePos.vz + 360;
     curCam.yaw = 0;
     curCam.pitch = 0;
     curCam.panX = 0;
     curCam.panY = 0;
     curCam.zoom = CORRIDOR_ZOOM;
+    let introYaw = -Math.atan2(endX - gatePos.vx, -(endZ - gatePos.vz)) * 180 / Math.PI;
+    if (introYaw > 100) introYaw = 100;
+    if (introYaw < -100) introYaw = -100;
     const gateEl = document.getElementById('entranceGate');
     if (gateEl) {
       gateEl.classList.remove('open');
@@ -1026,9 +1042,10 @@ function focusIndex(nextIdx, mode = 'walk') {
       setTimeout(() => { gateEl.style.opacity = '0'; }, 2900);
     }
     camAnim = {
-      type: 'intro',
+      type: 'walk',
       startTime: performance.now() + 520,
       dur: 4600,
+      pathYaw: introYaw,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
