@@ -6,8 +6,8 @@
 <title>AFPK 영 플래너 챌린지 2026 · 3D VR 복도 전시실</title>
 <style>
   :root {
-    --ink: #181a1f;
-    --sub: #5c6370;
+    --ink: #f1f5f9;
+    --sub: #94a3b8;
     --rb1a: #fbbf24; --rb1b: #b45309;
     --rb2a: #3b82f6; --rb2b: #1d4ed8;
     --rb3a: #10b981; --rb3b: #047857;
@@ -18,7 +18,7 @@
     margin: 0;
     height: 100%;
     overflow: hidden;
-    background: #d8dce3;
+    background: #030407;
     color: var(--ink);
     font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
     user-select: none;
@@ -31,8 +31,8 @@
     align-items: center;
     gap: 14px;
     padding: 10px 22px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(8, 10, 15, 0.86);
     backdrop-filter: blur(12px);
     z-index: 40;
     flex: none;
@@ -44,24 +44,23 @@
     gap: 6px;
     padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.18);
-    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--ink);
     font: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     transition: background .15s, transform .15s;
   }
-  .btn-back:hover { background: #f3f4f6; transform: translateX(-2px); }
+  .btn-back:hover { background: rgba(255, 255, 255, 0.14); transform: translateX(-2px); }
   .title-wrap { flex: 1; min-width: 200px; }
   .title-wrap h1 {
     margin: 0;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: #111827;
+    color: #f8fafc;
   }
   .title-wrap .sub { font-size: 12px; color: var(--sub); margin-top: 1px; }
 
@@ -72,9 +71,9 @@
     justify-content: space-between;
     gap: 10px;
     padding: 8px 22px;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(8, 10, 15, 0.72);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     z-index: 35;
     flex: none;
     flex-wrap: wrap;
@@ -83,8 +82,8 @@
   .pill {
     padding: 5px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
     color: var(--sub);
     font: inherit;
     font-size: 12px;
@@ -92,10 +91,10 @@
     cursor: pointer;
     transition: all .15s;
   }
-  .pill:hover { color: var(--ink); border-color: rgba(15, 23, 42, 0.35); }
-  .pill.on { background: #181a1f; border-color: #181a1f; color: #fff; }
+  .pill:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+  .pill.on { background: #f8fafc; border-color: #f8fafc; color: #090b10; }
   .counter { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
-  .counter b { color: var(--ink); }
+  .counter b { color: #f8fafc; }
 
   /* Main Split: Left Navigation + 3D VR Viewport */
   .main-area {
@@ -109,9 +108,9 @@
   .left-nav {
     width: 132px;
     flex: none;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(8, 10, 15, 0.84);
     backdrop-filter: blur(10px);
-    border-right: 1px solid rgba(15, 23, 42, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
     z-index: 35;
     padding: 10px 8px;
     overflow-y: auto;
@@ -122,34 +121,34 @@
     width: 100%;
     border-radius: 7px;
     overflow: hidden;
-    border: 2px solid transparent;
-    background: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    background: #11151f;
     cursor: pointer;
-    opacity: 0.68;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0.62;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     transition: transform .15s, opacity .15s, border-color .15s;
   }
-  .thumb:hover { opacity: 0.96; transform: translateX(2px); }
-  .thumb.on { opacity: 1; border-color: #181a1f; }
+  .thumb:hover { opacity: 0.94; transform: translateX(2px); }
+  .thumb.on { opacity: 1; border-color: #f8fafc; }
   .thumb-img { width: 100%; height: 54px; object-fit: cover; object-position: top center; display: block; }
-  .thumb-fb { width: 100%; height: 54px; display: grid; place-items: center; font-size: 16px; background: #f1f5f9; }
+  .thumb-fb { width: 100%; height: 54px; display: grid; place-items: center; font-size: 16px; background: #161b26; }
   .thumb-lbl {
-    padding: 4px 6px; font-size: 11px; font-weight: 700; color: #1f2937;
+    padding: 4px 6px; font-size: 11px; font-weight: 700; color: #e2e8f0;
     display: flex; align-items: center; justify-content: space-between;
   }
   .side-tag {
     font-size: 9.5px;
     padding: 1px 4px;
     border-radius: 4px;
-    background: #eef2ff;
-    color: #3730a3;
+    background: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
     font-weight: 700;
   }
   .dot { width: 6px; height: 6px; border-radius: 50%; }
   .d-a1 { background: #f59e0b; } .d-a2 { background: #3b82f6; }
   .d-a3 { background: #10b981; } .d-a4 { background: #6366f1; }
 
-  /* 3D VR Sky Viewport */
+  /* 3D VR Vast Dark Exhibition Viewport */
   .vr-viewport {
     flex: 1;
     min-width: 0;
@@ -160,8 +159,7 @@
     perspective-origin: 50% 48%;
     cursor: grab;
     background:
-      radial-gradient(ellipse 75% 45% at 50% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 70%),
-      linear-gradient(180deg, #93c5fd 0%, #bfdbfe 28%, #e0f2fe 58%, #f1f5f9 84%, #cbd5e1 100%);
+      radial-gradient(ellipse 65% 45% at 50% 42%, #121722 0%, #06080d 58%, #020305 100%);
   }
   .vr-viewport.dragging { cursor: grabbing; }
 
@@ -176,7 +174,7 @@
     z-index: 2;
   }
 
-  /* Virtual Corridor Glass Path beneath hanging artworks */
+  /* Virtual Corridor Path in Dark Space */
   .virtual-corridor {
     position: absolute;
     left: -170px;
@@ -184,9 +182,9 @@
     width: 340px;
     height: 9600px;
     background:
-      linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 15%, rgba(255,255,255,0.42) 85%, rgba(255,255,255,0) 100%);
-    border-left: 1px dashed rgba(59, 130, 246, 0.32);
-    border-right: 1px dashed rgba(59, 130, 246, 0.32);
+      linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.04) 20%, rgba(255,255,255,0.04) 80%, rgba(255,255,255,0) 100%);
+    border-left: 1px dashed rgba(148, 163, 184, 0.2);
+    border-right: 1px dashed rgba(148, 163, 184, 0.2);
     transform: translate3d(0, 270px, -4200px) rotateX(90deg);
     pointer-events: none;
   }
@@ -198,7 +196,7 @@
     bottom: 0;
     width: 2px;
     transform: translateX(-50%);
-    background: repeating-linear-gradient(0deg, rgba(37,99,235,0.35) 0px, rgba(37,99,235,0.35) 28px, transparent 28px, transparent 56px);
+    background: repeating-linear-gradient(0deg, rgba(148,163,184,0.28) 0px, rgba(148,163,184,0.28) 28px, transparent 28px, transparent 56px);
   }
 
   /* Suspended Artwork Slot */
@@ -210,13 +208,13 @@
     will-change: transform, opacity;
   }
 
-  /* Two Sky Suspension Strings (하늘에 매달린 끈) */
+  /* Two Suspension Strings emerging from dark void */
   .hang-wire {
     position: absolute;
     top: -1190px;
     width: 2px;
     height: 1002px;
-    background: linear-gradient(180deg, rgba(148, 163, 184, 0) 0%, rgba(100, 116, 139, 0.55) 35%, rgba(51, 65, 85, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(148, 163, 184, 0) 0%, rgba(148, 163, 184, 0.32) 45%, rgba(226, 232, 240, 0.72) 100%);
     pointer-events: none;
   }
   .hang-wire.w1 { left: -210px; }
@@ -229,11 +227,11 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #475569;
-    border: 1.5px solid #e2e8f0;
+    background: #94a3b8;
+    border: 1.5px solid #f8fafc;
   }
 
-  /* Framed Artwork */
+  /* Framed Artwork illuminated in dark space */
   .frame-card {
     position: absolute;
     left: -290px;
@@ -244,7 +242,7 @@
     background: rgba(255, 255, 255, 0.9);
     border: 4px solid rgba(203, 213, 225, 0.92);
     border-radius: 6px;
-    box-shadow: 0 28px 56px rgba(15, 23, 42, 0.22), 0 8px 18px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 30px 75px rgba(0, 0, 0, 0.85), 0 0 42px rgba(255, 255, 255, 0.14);
     cursor: pointer;
     transition: border-color .22s, box-shadow .22s;
     animation: skyFloat 5.5s ease-in-out infinite alternate;
@@ -321,12 +319,12 @@
   .nav-btn {
     position: absolute; top: 48%; transform: translateY(-50%); z-index: 25;
     width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid rgba(15, 23, 42, 0.16); background: rgba(255, 255, 255, 0.92);
-    color: #181a1f; font-size: 24px; display: grid; place-items: center;
-    cursor: pointer; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(15, 19, 28, 0.82);
+    color: #f8fafc; font-size: 24px; display: grid; place-items: center;
+    cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     transition: background .15s, color .15s, transform .15s;
   }
-  .nav-btn:hover { background: #181a1f; color: #fff; transform: translateY(-50%) scale(1.06); }
+  .nav-btn:hover { background: #f8fafc; color: #090b10; transform: translateY(-50%) scale(1.06); }
   .nav-btn.prev { left: 16px; }
   .nav-btn.next { right: 16px; }
 
@@ -334,17 +332,17 @@
   .vr-hud {
     position: absolute; right: 18px; bottom: 18px; z-index: 30;
     display: flex; align-items: center; gap: 6px; padding: 6px 10px;
-    border-radius: 999px; background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px); border: 1px solid rgba(15, 23, 42, 0.14);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    border-radius: 999px; background: rgba(10, 13, 20, 0.86);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
   .hud-btn {
-    border: 1px solid rgba(15, 23, 42, 0.14); background: #fff; color: #181a1f;
+    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); color: #f8fafc;
     border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 700;
     cursor: pointer; transition: background .15s, color .15s;
   }
-  .hud-btn:hover { background: #f3f4f6; }
-  .hud-btn.on { background: #181a1f; color: #fff; border-color: #181a1f; }
+  .hud-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .hud-btn.on { background: #f8fafc; color: #090b10; border-color: #f8fafc; }
   .hud-zoom { font-size: 11.5px; font-weight: 700; color: var(--sub); min-width: 42px; text-align: center; }
 
   @media (max-width: 720px) {
@@ -361,8 +359,8 @@
 <header>
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
-    <h1>AFPK 영 플래너 챌린지 2026 · 스카이 VR 전시관</h1>
-    <div class="sub">하늘에 끈으로 매달린 수상작 18편 · 카메라가 가상 복도 동선을 따라 이동하며 작품 앞으로 줌인</div>
+    <h1>AFPK 영 플래너 챌린지 2026 · 암흑 VR 전시 공간</h1>
+    <div class="sub">커다란 암흑 공간 위 끈에 매달린 수상작 18편 · 가상 복도 동선을 따라 카메라 이동 · 액자 클릭 시 웹페이지 이동</div>
   </div>
 </header>
 

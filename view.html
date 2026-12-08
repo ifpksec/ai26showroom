@@ -9,8 +9,8 @@
   html, body {
     margin: 0;
     height: 100%;
-    background: #eceef2;
-    color: #181a1f;
+    background: #06080d;
+    color: #f1f5f9;
     font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
   }
   body { display: flex; flex-direction: column; }
@@ -21,10 +21,10 @@
     align-items: center;
     gap: 10px;
     padding: 0 18px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(8, 10, 15, 0.94);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     z-index: 10;
   }
   .btn {
@@ -33,25 +33,24 @@
     gap: 5px;
     padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.16);
-    background: #ffffff;
-    color: #181a1f;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f8fafc;
     text-decoration: none;
     font: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     transition: background .15s, color .15s, transform .15s;
   }
-  .btn:hover { background: #f3f4f6; }
+  .btn:hover { background: rgba(255, 255, 255, 0.16); }
   .btn.gold {
-    background: #181a1f;
-    border-color: #181a1f;
-    color: #ffffff;
+    background: #f8fafc;
+    border-color: #f8fafc;
+    color: #090b10;
   }
-  .btn.gold:hover { background: #2d313a; transform: translateX(-2px); }
+  .btn.gold:hover { background: #e2e8f0; transform: translateX(-2px); }
   .aw {
     font-size: 11.5px;
     font-weight: 800;
@@ -71,9 +70,9 @@
     gap: 8px;
     overflow: hidden;
   }
-  .meta .no { font-weight: 800; color: #111827; white-space: nowrap; font-size: 14px; }
-  .meta .who { color: #2563eb; font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .meta .one { color: #5c6370; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta .no { font-weight: 800; color: #f8fafc; white-space: nowrap; font-size: 14px; }
+  .meta .who { color: #93c5fd; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .meta .one { color: #94a3b8; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stage {
     flex: 1;
     min-height: 0;
