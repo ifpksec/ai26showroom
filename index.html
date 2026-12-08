@@ -216,7 +216,7 @@
       linear-gradient(135deg, rgba(30, 38, 52, 0.97) 0%, rgba(12, 16, 24, 0.99) 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
-    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 2.3s cubic-bezier(0.22, 1, 0.36, 1);
     backface-visibility: visible;
   }
   .door-leaf::after {
@@ -954,22 +954,22 @@ function focusIndex(nextIdx, mode = 'walk') {
     const gateEl = document.getElementById('entranceGate');
     if (gateEl) {
       gateEl.classList.remove('open');
-      setTimeout(() => gateEl.classList.add('open'), 160);
-      setTimeout(() => { gateEl.style.opacity = '0'; }, 1450);
+      setTimeout(() => gateEl.classList.add('open'), 320);
+      setTimeout(() => { gateEl.style.opacity = '0'; }, 2900);
     }
     camAnim = {
       type: 'intro',
-      startTime: performance.now() + 260,
-      dur: 1550,
+      startTime: performance.now() + 520,
+      dur: 3100,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
-    // Path를 따라 이동하는 카메라: 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
+    // Path를 따라 이동하는 카메라 (0.5배속): 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
     const dx = endX - curCam.x;
     const dz = endZ - curCam.z;
     const dist = Math.hypot(dx, dz);
-    const dur = Math.min(2000, Math.max(1300, 1000 + dist * 0.16));
+    const dur = Math.min(4000, Math.max(2600, 2000 + dist * 0.32));
     // Path direction yaw (looking toward target along floor path)
     let pathYaw = -Math.atan2(dx, -dz) * 180 / Math.PI;
     // Keep yaw within [-110, 110] so camera doesn't spin backwards awkwardly
@@ -1013,7 +1013,7 @@ function openSelected(n) {
   tgtCam.panX = 0;
   tgtCam.panY = 0;
   tgtCam.pitch = 0;
-  setTimeout(() => { window.location.href = webUrl(n); }, 280);
+  setTimeout(() => { window.location.href = webUrl(n); }, 560);
 }
 
 // 60fps VR Corridor Camera Loop
@@ -1157,7 +1157,7 @@ function stopTour() {
 $('#tourBtn').addEventListener('click', () => {
   if (tourTimer) { stopTour(); return; }
   $('#tourBtn').classList.add('on');
-  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 3400);
+  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 6800);
 });
 
 document.addEventListener('keydown', e => {
