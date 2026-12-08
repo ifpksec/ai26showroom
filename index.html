@@ -307,7 +307,7 @@
     border: 1.5px solid #f8fafc;
   }
 
-  /* Framed Artwork illuminated in dark space (self-glow) */
+  /* Framed Artwork illuminated in dark space (double-sided) */
   .frame-card {
     position: absolute;
     left: -290px;
@@ -320,8 +320,8 @@
     border-radius: 6px;
     box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 38px rgba(255, 255, 255, 0.16);
     cursor: pointer;
-    contain: layout style;
-    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
     transition: border-color .22s, box-shadow .22s;
   }
   .vr-slot.active .frame-card {
@@ -330,6 +330,16 @@
     animation: skyFloat 5.5s ease-in-out infinite alternate;
   }
   .frame-card:hover { border-color: #ffffff; }
+
+  .frame-face {
+    position: absolute;
+    inset: 14px;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+  .frame-face.back {
+    transform: rotateY(180deg);
+  }
   @keyframes skyFloat {
     0% { transform: translate3d(0, 0px, 0); }
     100% { transform: translate3d(0, -6px, 0); }
@@ -960,10 +970,7 @@ function buildWorld() {
            <div class="fb-sub">YPC2026-${esc(w.n)} · ${esc(w.people)}</div>
          </div>`;
 
-    return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: translate3d(${x}px, ${y}px, ${z}px) rotateY(${wallRot}deg)">
-      <div class="hang-wire w1"></div>
-      <div class="hang-wire w2"></div>
-      <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
+    const faceInner = `
         <div class="frame-inner">
           <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
           <img class="team-overlay" data-team-n="${esc(w.n)}" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
@@ -979,6 +986,14 @@ function buildWorld() {
             <span class="cta-chip">웹페이지 열기 →</span>
           </div>
         </div>
+    `;
+
+    return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: translate3d(${x}px, ${y}px, ${z}px) rotateY(${wallRot}deg)">
+      <div class="hang-wire w1"></div>
+      <div class="hang-wire w2"></div>
+      <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
+        <div class="frame-face front">${faceInner}</div>
+        <div class="frame-face back">${faceInner}</div>
       </article>
     </div>`;
   }).join('');
@@ -1028,10 +1043,24 @@ function focusIndex(nextIdx, mode = 'walk') {
   const s = slots[idx];
   const rad = s.wallRot * Math.PI / 180;
 
-  const endX = s.x + VIEW_DIST * Math.sin(rad);
+  const fx = s.x + VIEW_DIST * Math.sin(rad);
+  const fz = s.z + VIEW_DIST * Math.cos(rad);
+  const fyaw = normAngle(-s.wallRot);
+
+  const bx = s.x - VIEW_DIST * Math.sin(rad);
+  const bz = s.z - VIEW_DIST * Math.cos(rad);
+  const byaw = normAngle(-s.wallRot + 180);
+
+  // Pick near side (front vs back) so camera never walks past the artwork and turns back
+  let endX = fx, endZ = fz, endYaw = fyaw;
+  if (mode !== 'intro' && mode !== 'instant') {
+    const df = Math.hypot(fx - curCam.x, fz - curCam.z);
+    const db = Math.hypot(bx - curCam.x, bz - curCam.z);
+    if (db < df) {
+      endX = bx; endZ = bz; endYaw = byaw;
+    }
+  }
   const endY = s.y;
-  const endZ = s.z + VIEW_DIST * Math.cos(rad);
-  const endYaw = -s.wallRot;
 
   tgtCam.x = endX;
   tgtCam.y = endY;
