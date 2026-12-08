@@ -1,0 +1,135 @@
+{
+  "consultation_id": "C06",
+  "extraction": {
+    "items": [
+      {
+        "field": "salary_head_gross",
+        "value": "8,640",
+        "unit": "만원",
+        "period": "annual",
+        "tax_basis": "pre_tax",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 원천징수영수증 보니까 제 연봉이 세전으로 8,640만 원이에요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "salary_spouse_gross",
+        "value": "5,400",
+        "unit": "만원",
+        "period": "annual",
+        "tax_basis": "pre_tax",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 아내는 세전 연봉 5,400만 원이고요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "salary_head_net",
+        "value": "560",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "after_tax",
+        "scope": "individual",
+        "evidence": [
+          "플래너: 실수령은 지난번에 말씀하신 월 560만 원, 360만 원이 맞나요?",
+          "가구주: 네, 통장에 찍히는 건 그대로예요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "salary_spouse_net",
+        "value": "360",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "after_tax",
+        "scope": "individual",
+        "evidence": [
+          "플래너: 실수령은 지난번에 말씀하신 월 560만 원, 360만 원이 맞나요?",
+          "가구주: 네, 통장에 찍히는 건 그대로예요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "cash_assets",
+        "value": "2,000",
+        "unit": "만원",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 비상금 통장(CMA)에는 2,000만 원 있어요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      }
+    ],
+    "missing_info": [
+      "비상금 통장(CMA) 외 다른 예금·투자 등 현금성 자산 여부",
+      "가구주·배우자 은퇴 예정 연령",
+      "주택담보대출 잔액·금리·잔여기간",
+      "자녀 교육자금 잔액 및 대학 진학 예정 연도",
+      "어머니 돌봄 관련 정보(장기요양등급, 재가/시설 방식, 비용, 형제·어머니 분담)",
+      "가구 월 생활비 지출 규모",
+      "최소 유지하고 싶은 비상자금(유동성) 수준",
+      "재무목표 우선순위"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatLU4d27MmwPGUVqt8d",
+    "prompt_version": "m4-v3",
+    "text_sha256": "1aa3520a83e465efc8d4c41b74bacf3cdd0d3c9837e8a325c9a046cc38aa504c",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:42:55+00:00"
+  }
+}

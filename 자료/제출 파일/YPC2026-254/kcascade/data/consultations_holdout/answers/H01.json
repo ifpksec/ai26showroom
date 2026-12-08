@@ -1,0 +1,57 @@
+{
+  "consultation_id": "H01",
+  "review": {
+    "status": "approved",
+    "drafted_by": "팀원 B",
+    "label": "사람 승인",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-02T01:58:06",
+    "approved_sha256": "d2ec9c859a76706078ddc00bd048937a63fe6cc1eef073c1b9f2be7c2d7d433c"
+  },
+  "covers": [],
+  "items": [
+    {
+      "field": "other",
+      "value": "200",
+      "unit": "만원",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "200만 원은 인터넷에서 본 가격이에요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 주택 안전공사 예상비"
+    },
+    {
+      "field": "other",
+      "value": "미수령",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "아, 견적 받았다는 건 제가 잘못 말했네요. 업체에 사진만 보내놨어요. 200만 원은 인터넷에서 본 가격이에요."
+      ],
+      "status": "conflicting",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 공사 견적 수령 여부"
+    },
+    {
+      "field": "other",
+      "value": "150",
+      "unit": "만원",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "저는 150만 원까지만 썼으면 좋겠어요. 지금 현금도 넉넉한 편이 아니라서요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 가구주 희망 공사비 상한"
+    }
+  ],
+  "missing_info": []
+}

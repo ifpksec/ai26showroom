@@ -1,0 +1,5 @@
+pandas>=2.0
+pytest>=8.0
+anthropic>=2.3  # M4 실시간 추출 (키 없으면 cache/ 재생)
+streamlit>=1.50  # M6 화면 (altair 포함)
+matplotlib>=3.8  # 보고서 그림 (scripts/build_report.py, 한글 폰트 필요: fonts-noto-cjk 등)

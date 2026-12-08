@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>머니 퀘스트: A씨의 독립 대작전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7F5DF; --grad:linear-gradient(170deg,#EAF6E6 0%,#F3F4E6 45%,#FBF0E3 100%); --card:#FFFDF6; --ink:#24352A; --muted:#67796C; --line:#DCE8D3;
+  --green:#3FAE4F; --green-d:#2A8A3A; --orange:#F08A24; --orange-d:#C96A10; --red:#E5484D;
+  --gold:#F2B705; --sky:#CDEBFA; --ground:#9BD47E; --path:#C4B48C;
+  --manila:#F6E7BF; --manila-d:#E6CF95; --cork:#D9B47E; --night:#34405F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#122019; --grad:linear-gradient(170deg,#12201A 0%,#16231F 50%,#1C2125 100%); --card:#1E2E24; --ink:#EAF3EC; --muted:#A3B6A8; --line:#2E4436;
+  --green:#5CC96C; --green-d:#3A9A4A; --orange:#F5A04C; --orange-d:#C9772A; --red:#F06A6E;
+  --gold:#F5C842; --sky:#1C3542; --ground:#2F5A2A; --path:#6E6447;
+  --manila:#3A3426; --manila-d:#4C4330; --cork:#4A3C29; --night:#1A2235; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#122019; --grad:linear-gradient(170deg,#12201A 0%,#16231F 50%,#1C2125 100%); --card:#1E2E24; --ink:#EAF3EC; --muted:#A3B6A8; --line:#2E4436;
+  --green:#5CC96C; --green-d:#3A9A4A; --orange:#F5A04C; --orange-d:#C9772A; --red:#F06A6E;
+  --gold:#F5C842; --sky:#1C3542; --ground:#2F5A2A; --path:#6E6447;
+  --manila:#3A3426; --manila-d:#4C4330; --cork:#4A3C29; --night:#1A2235; color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 130px)}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  background:transparent;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--grad)}
+h1,h2,h3,.disp{text-wrap:balance}
+p,li,small,dd{text-wrap:pretty}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+.disp{font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* 버튼 */
+.btn{display:block;width:100%;border:0;cursor:pointer;margin-top:16px;padding:14px;border-radius:16px;
+  background:var(--green);color:#fff;font-family:"Jua",sans-serif;font-size:22px;box-shadow:0 5px 0 var(--green-d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-d)}
+.btn.orange{background:var(--orange);box-shadow:0 5px 0 var(--orange-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* 상단 바 */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);box-shadow:0 2px 0 var(--line)}
+.bar-in{max-width:560px;margin:0 auto;padding:8px 16px 10px}
+.row1{display:flex;align-items:center;gap:10px}
+.mini{width:40px;height:40px;border-radius:12px;background:var(--sky);overflow:hidden;flex:none}
+.mini svg{width:100%;height:auto;transform:translateY(2px) scale(1.5);transform-origin:50% 20%}
+.hearts{display:flex;gap:2px;font-size:20px;line-height:1}
+.hearts span{transition:opacity .4s,filter .4s}
+.hearts .lost{opacity:.25;filter:grayscale(1)}
+.scount{margin-left:auto;font-family:"Jua",sans-serif;font-size:16px;background:var(--bg);padding:3px 10px;border-radius:99px}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.m{background:var(--bg);border-radius:10px;padding:5px 8px}
+.m b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:18px;line-height:1.15}
+.m span{font-size:11px;color:var(--muted)}
+.m.debt b{color:var(--red)}
+.sb{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+.sb i{display:block;height:100%;background:var(--orange);transition:width .4s}
+.flash{animation:fl .6s}
+@keyframes fl{0%{background:var(--gold)}100%{background:var(--bg)}}
+
+/* 카드 공통 */
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 4px 0 var(--line)}
+
+/* 캐릭터 선택 */
+.pick-h{font-size:32px;line-height:1.2;margin:22px 0 2px;color:var(--green-d)}
+.preview{display:flex;align-items:flex-end;gap:14px;background:linear-gradient(var(--sky) 62%,var(--ground) 62%);border-radius:22px;padding:14px 14px 6px;margin-top:14px;min-height:170px}
+.preview .big{width:120px;flex:none}
+.preview .bubble{background:var(--card);border-radius:16px;padding:10px 12px;font-size:15px;margin-bottom:62px;position:relative}
+.preview .bubble::after{content:"";position:absolute;left:-8px;bottom:12px;border:8px solid transparent;border-right-color:var(--card);border-left:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.av{border:3px solid transparent;background:var(--card);border-radius:16px;padding:6px 4px 2px;cursor:pointer;position:relative;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.av:active{transform:scale(.96)}
+.av svg{width:100%;height:auto;display:block}
+.av.on{border-color:var(--green)}
+.av.on::after{content:"✓";position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+.av small{display:block;font-size:11px;color:var(--muted);text-align:center;line-height:1.3;padding-bottom:4px}
+
+/* 지도 */
+.grade{text-align:center;margin-top:18px}
+.grade small{color:var(--muted);font-size:14px}
+.grade h2{font-size:40px;margin:0;line-height:1.1;color:var(--green-d)}
+.tierbar{position:relative;height:10px;background:var(--line);border-radius:6px;margin:26px 6px 8px}
+.tierbar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:6px;transition:width .6s}
+.tierbar .tip{position:absolute;top:-28px;transform:translateX(-50%);background:var(--ink);color:var(--card);font-size:12px;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.tiers{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.tiers b{display:block;color:var(--ink);font-weight:600}
+.map{position:relative;margin-top:10px}
+.map svg.road{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center}
+.node .lab{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.flag{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;box-shadow:0 3px 0 var(--line)}
+.walker{position:absolute;width:62px;transform:translate(-50%,-100%);transition:left .6s,top .6s;z-index:2;pointer-events:none}
+.walker svg{width:100%;height:auto;animation:hop 1.4s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* 스탬프 */
+.stamp{width:78px;height:78px;position:relative;display:grid;place-items:center;border-radius:50%}
+.stamp svg.ring{position:absolute;inset:0;width:100%;height:100%}
+.stamp .ico{font-size:30px;line-height:1;position:relative}
+.stamp.empty{background:var(--card);border:3px dashed var(--line)}
+.stamp.empty .ico{font-family:"Jua",sans-serif;font-size:22px;color:var(--muted)}
+.stamp.good{background:var(--sc)}
+.stamp.mid{background:var(--sc);filter:saturate(.45)}
+.stamp.bad{background:#9AA39C;filter:grayscale(1)}
+.stamp .badge{position:absolute;right:-4px;bottom:-2px;min-width:26px;height:26px;padding:0 5px;border-radius:13px;font-size:12px;font-weight:700;display:grid;place-items:center;color:#fff;filter:none;border:2px solid var(--card)}
+.stamp.good .badge{background:var(--green)}
+.stamp.mid .badge{background:var(--orange)}
+.stamp.bad .badge{background:var(--red)}
+.stamp.bad::after{content:"";position:absolute;inset:16px;border-top:4px solid var(--red);transform:rotate(-30deg);top:50%;filter:none}
+.press{animation:press .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes press{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+.node.press-wrap .stamp{animation:press .7s cubic-bezier(.2,1.4,.4,1)}
+
+/* 장면 */
+.scene-top{margin-top:18px;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sky) 66%,var(--ground) 66%);position:relative;height:170px}
+.scene-top .who{position:absolute;left:18px;bottom:6px;width:104px}
+.scene-top .prop{position:absolute;right:26px;bottom:44px;font-size:58px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.scene-top .tag{position:absolute;left:14px;top:12px;background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.scene h2{font-size:30px;line-height:1.2;margin:14px 0 8px}
+.scene p{margin:0 0 10px}
+.memo{position:relative;background:color-mix(in srgb,var(--orange) 9%,transparent);border:2px dashed color-mix(in srgb,var(--orange) 55%,transparent);border-radius:14px;padding:20px 14px 12px;margin:22px 0 12px;font-size:15px}
+.memo::before{content:"📌 상황";position:absolute;top:-12px;left:12px;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;font-size:13px;padding:1px 10px;border-radius:99px}
+.ask{display:flex;align-items:center;gap:8px;font-family:"Jua",sans-serif;font-size:18px;color:var(--green-d);margin:22px 0 -4px}
+.ask::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.memo small{display:block;color:var(--muted);margin-top:4px}
+.choices{display:grid;gap:10px;margin-top:14px}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 4px 0 var(--line);border:2px solid transparent;transition:transform .08s,border-color .15s}
+.ch:hover{border-color:var(--green)}
+.ch:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ch strong{display:block;font-weight:600}
+.ch em{font-style:normal;font-size:14px;color:var(--muted)}
+.ch[disabled]{opacity:.45;cursor:not-allowed}
+.ch:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* 해설 카드 */
+.fb{margin-top:16px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--line);animation:pop .35s ease-out}
+.fb-h{display:flex;align-items:center;gap:12px;padding:14px 16px 6px}
+.fb-h .stamp{width:58px;height:58px}
+.fb-h .stamp .ico{font-size:24px}
+.fb-h b{font-family:"Jua",sans-serif;font-weight:400;font-size:22px;display:block;line-height:1.2}
+.fb-h small{color:var(--muted);font-size:13px}
+.fb-b{margin:8px 12px 12px;padding:12px 14px;border-radius:14px;font-size:15px}
+.fb.good .fb-b{background:color-mix(in srgb,var(--green) 16%,var(--card))}
+.fb.mid .fb-b{background:color-mix(in srgb,var(--orange) 18%,var(--card))}
+.fb.bad .fb-b{background:color-mix(in srgb,var(--red) 16%,var(--card))}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 순서 맞추기 */
+.tiles{display:grid;gap:8px;margin-top:12px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 3px 0 var(--line);border:2px solid transparent}
+.tile .n{width:30px;height:30px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:17px}
+.tile.done{border-color:var(--green);cursor:default}
+.tile.done .n{border:0;background:var(--green);color:#fff}
+.tile.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* 명세서 */
+.stmt{position:relative;background:var(--card);border:2px dashed var(--line);border-radius:6px;padding:20px 14px 14px;margin:22px 0 12px;font-size:15px}
+.stmt::before{content:"🧾 카드 명세서";position:absolute;top:-12px;left:12px;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;font-size:13px;padding:1px 10px;border-radius:99px}
+.stmt .r{display:flex;justify-content:space-between;padding:3px 0}
+.stmt .fine{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+
+/* 통장 */
+.book{margin-top:30px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.book summary{cursor:pointer;padding:14px 16px;font-family:"Jua",sans-serif;font-size:20px;list-style:none}
+.book summary::-webkit-details-marker{display:none}
+.book summary::after{content:" 펼치기";font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;color:var(--muted)}
+.book[open] summary::after{content:" 접기"}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+th,td{padding:7px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}
+td.o{color:var(--red)} td.i{color:var(--green-d)}
+
+/* 결산 */
+.res-top{margin-top:18px;border-radius:24px;padding:18px 16px 0;text-align:center;background:linear-gradient(var(--sky) 70%,var(--ground) 70%);overflow:hidden}
+.res-top small{color:var(--muted)}
+.res-top h2{font-size:44px;line-height:1.1;margin:2px 0 4px}
+.res-top .who{width:120px;margin:0 auto}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cmp div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.cmp span{display:block;font-size:12px;color:var(--muted)}
+.cmp b{font-family:"Jua",sans-serif;font-weight:400;font-size:24px}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.shelf .stamp{width:62px;height:62px}
+.shelf .stamp .ico{font-size:24px}
+.list{padding-left:20px;margin:8px 0 0;font-size:15px}
+.list li{margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.hint{font-size:14px;color:var(--muted);margin:2px 0 0}
+
+/* 캐릭터 3인 선택 */
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cc{border:3px solid transparent;background:var(--card);border-radius:18px;padding:8px 6px 8px;cursor:pointer;box-shadow:0 3px 0 var(--line);position:relative;text-align:center}
+.cc svg{width:78%;height:auto;display:block;margin:0 auto}
+.cc b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:15px;line-height:1.2;margin-top:2px}
+.cc.on{border-color:var(--green)}
+.cc.on::after{content:"✓";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+.dt-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dt-h b{font-family:"Jua",sans-serif;font-weight:400;font-size:24px}
+.dt-h small{color:var(--muted);font-size:14px}
+.stats{display:grid;gap:7px;margin-top:12px}
+.st{display:grid;grid-template-columns:52px 1fr;align-items:center;font-size:14px}
+.pips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pips i{height:10px;border-radius:5px;background:var(--line)}
+.pips i.on{background:var(--green)}
+.abil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.abil div{border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45}
+.abil .sk{background:color-mix(in srgb,var(--green) 16%,var(--card))}
+.abil .wk{background:color-mix(in srgb,var(--red) 13%,var(--card))}
+.abil b{display:block;font-size:14px;margin-bottom:2px}
+.radar{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--gold) 30%,var(--card));padding:1px 8px;border-radius:99px}
+
+/* 말풍선 + 원칙 노트 */
+.scene-top .say{position:absolute;left:122px;right:12px;top:40px;background:var(--card);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.45}
+.scene-top .say::after{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:var(--card);border-left:0}
+.more{border:0;background:none;color:var(--green-d);font-weight:600;font-size:13px;padding:2px 0 0;cursor:pointer}
+.rulebox{margin-top:10px}
+.rulebox ol{margin:6px 0 0;padding-left:22px;font-size:15px}
+.rulebox li{margin-bottom:4px}
+.notebtn{border:0;background:var(--bg);border-radius:99px;padding:3px 10px;font-size:15px;cursor:pointer;position:relative}
+.notebtn .dot{position:absolute;right:2px;top:2px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+dialog{border:0;border-radius:22px;padding:20px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-family:"Jua",sans-serif;font-weight:400;font-size:24px;margin:0 0 4px}
+
+/* 급여명세서 */
+.qbox{background:var(--ink);color:var(--card);border-radius:16px;padding:12px 14px;margin-top:12px}
+.qbox small{opacity:.7;font-size:12px}
+.qbox p{margin:2px 0 0;font-weight:600}
+.slip{background:var(--card);border-radius:16px;margin-top:10px;overflow:hidden;box-shadow:0 4px 0 var(--line);font-variant-numeric:tabular-nums}
+.slip-h{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:2px solid var(--ink);font-size:14px}
+.slip-h b{font-family:"Jua",sans-serif;font-weight:400;font-size:19px}
+.sec{font-size:12px;color:var(--muted);padding:8px 14px 2px;font-weight:600}
+.sr{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:8px 14px;font-size:15px;cursor:pointer;border-top:1px solid var(--line)}
+.sr:hover{background:var(--bg)}
+.sr.total{font-weight:600}
+.sr.net{background:color-mix(in srgb,var(--green) 12%,var(--card));font-size:16px}
+.sr.hit{background:color-mix(in srgb,var(--green) 30%,var(--card))}
+.sr.hit span:first-child::after{content:" ✓";color:var(--green-d)}
+.sr.no{animation:shake .35s;background:color-mix(in srgb,var(--red) 18%,var(--card))}
+.sr:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.exp{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px;box-shadow:0 3px 0 var(--line);animation:pop .3s}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:14px;font-size:14px;z-index:20;max-width:90%;animation:pop .3s}
+
+/* ===== 2부: 첫걸음 탐정단 ===== */
+.p2-title{font-family:"Jua",sans-serif;font-size:18px}
+.p2-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:8px;background:var(--bg);border-radius:12px;padding:3px}
+.p2-tabs button{border:0;background:none;padding:6px 2px;border-radius:10px;font-size:14px;cursor:pointer;color:var(--muted)}
+.p2-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 2px 0 var(--line)}
+.part{display:inline-block;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;font-size:14px;padding:2px 12px;border-radius:99px}
+.office{margin-top:18px;border-radius:24px;overflow:hidden;background:var(--night);color:#fff;text-align:center;padding:20px 16px 0;position:relative}
+.office::before{content:"";position:absolute;left:50%;top:40px;width:320px;height:260px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,120,.35),transparent)}
+.office h2{position:relative;font-size:34px;line-height:1.15;margin:8px 0 4px}
+.office p{position:relative;margin:0;font-size:15px;opacity:.85}
+.office .who{position:relative;width:120px;margin:10px auto 0}
+.office .desk{height:22px;background:var(--cork);margin:0 -16px}
+.memo-tilt{transform:rotate(-1deg)}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:24px}
+.folder{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--manila);color:var(--ink);border-radius:0 16px 16px 16px;
+  padding:16px 12px 12px;min-height:132px;box-shadow:0 4px 0 var(--manila-d);transition:transform .12s}
+.folder:hover{transform:translateY(-3px) rotate(-1deg)}
+.folder:active{transform:translateY(2px)}
+.folder::before{content:attr(data-no);position:absolute;top:-20px;left:0;background:var(--manila-d);padding:1px 12px;border-radius:10px 10px 0 0;font-family:"Jua",sans-serif;font-size:13px}
+.folder .clip{position:absolute;top:-10px;right:14px;width:12px;height:30px;border:3px solid #9BA3AF;border-radius:6px}
+.folder small{font-size:12px;color:var(--muted)}
+.folder b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:20px;line-height:1.25;margin-top:2px}
+.folder .st{display:block;position:absolute;right:8px;bottom:8px;transform:rotate(-12deg);border:2.5px solid currentColor;border-radius:8px;padding:0 6px;font-family:"Jua",sans-serif;font-size:14px}
+.ok{color:var(--green-d)} .ng{color:var(--red)} .chk{color:var(--orange-d)}
+.dossier{margin-top:28px;background:var(--manila);color:var(--ink);border-radius:0 20px 20px 20px;position:relative;box-shadow:0 5px 0 var(--manila-d);transform-origin:top center;animation:fopen .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes fopen{from{transform:perspective(900px) rotateX(-70deg);opacity:0}to{transform:none;opacity:1}}
+.dossier::before{content:attr(data-no);position:absolute;top:-24px;left:0;background:var(--manila-d);padding:2px 14px;border-radius:10px 10px 0 0;font-family:"Jua",sans-serif;font-size:14px}
+.d-in{padding:18px}
+.d-in h2{font-size:28px;margin:0;line-height:1.2}
+.d-in .ex{font-size:13px;color:var(--muted)}
+.board{position:relative;background:var(--cork);border-radius:16px;margin:14px -6px 0;padding:14px 10px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px);background-size:9px 9px}
+.board h4{margin:0 0 8px;font-family:"Jua",sans-serif;font-weight:400;font-size:15px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.board svg.yarn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pin,.cond{position:relative;background:var(--card);color:var(--ink);border-radius:8px;padding:8px 8px 8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pin::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.pin.linked{outline:2.5px solid var(--red)}
+.cond{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;position:relative;background:var(--card);color:var(--ink);border-radius:8px;padding:8px 8px 8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.18);overflow:hidden}
+.cond .txt{filter:blur(4px);transition:filter .5s;user-select:none}
+.cond .lens{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;transition:opacity .3s}
+.cond.on .txt{filter:none} .cond.on .lens{opacity:0}
+.cond .res{display:none;font-family:"Jua",sans-serif;font-size:13px;margin-top:4px}
+.cond.on .res{display:block}
+.scan{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.75) 0 30%,transparent 31%);animation:scan .5s ease-out forwards}
+@keyframes scan{from{transform:scale(0);opacity:1}to{transform:scale(2.2);opacity:0}}
+.judge{margin-top:16px}
+.judge p{margin:0 0 8px;font-weight:600}
+.jbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jbtn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 4px;border:3px solid currentColor;border-radius:14px;font-family:"Jua",sans-serif;font-size:17px;background:var(--card);box-shadow:0 3px 0 var(--line);transform:rotate(-2deg)}
+.jbtn:active{transform:rotate(-2deg) translateY(2px)}
+.jbtn[disabled]{opacity:.35;cursor:not-allowed}
+.bigstamp{position:absolute;right:16px;top:56px;border:5px solid currentColor;border-radius:14px;padding:2px 12px;font-family:"Jua",sans-serif;font-size:28px;transform:rotate(-14deg);pointer-events:none;animation:bpress .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes bpress{from{transform:scale(2.4) rotate(-30deg);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.92}}
+.verdict{margin-top:14px;border-top:2px dashed var(--manila-d);padding-top:12px;font-size:15px;animation:pop .4s}
+.verdict b.v{font-family:"Jua",sans-serif;font-weight:400;font-size:24px}
+.rel{all:unset;cursor:pointer;display:inline-block;margin-top:10px;font-size:14px;font-weight:600;border-bottom:2px solid var(--orange)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.chip{flex:none;border:0;background:var(--card);border-radius:99px;padding:5px 14px;font-size:14px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.chip.on{background:var(--green);color:#fff;box-shadow:0 2px 0 var(--green-d)}
+.doc{background:var(--card);border-radius:18px;margin-top:12px;box-shadow:0 4px 0 var(--line);position:relative;animation:pop .35s}
+.doc.flash{animation:hl 1.6s}
+@keyframes hl{0%,40%{box-shadow:0 0 0 4px var(--orange)}100%{box-shadow:0 4px 0 var(--line)}}
+.doc-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px}
+.doc-h .ic{font-size:28px;flex:none}
+.doc-h b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:20px;line-height:1.2}
+.doc-h small{font-size:13px;color:var(--muted);display:block}
+.doc-h .ar{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--green-d);background:color-mix(in srgb,var(--green) 16%,var(--card));transition:transform .3s,background .2s}
+.doc-h:hover .ar{background:color-mix(in srgb,var(--green) 28%,var(--card))}
+.doc.open .ar{transform:rotate(180deg)}
+.doc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.doc.open .doc-b{grid-template-rows:1fr}
+.doc-b>div{overflow:hidden}
+.doc-b dl{margin:0 16px;padding:12px 0 14px;border-top:2px dashed var(--line);font-size:14px}
+.doc-b dt{font-family:"Jua",sans-serif;color:var(--muted);font-size:13px}
+.doc-b .warn{color:var(--red)}
+.p2-tabs button{position:relative}
+.p2-tabs .dot{position:absolute;top:4px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.cta{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:22px;border-radius:22px;padding:18px;background:var(--night);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35);position:relative;overflow:hidden}
+.cta::after{content:"📚";position:absolute;right:-6px;bottom:-14px;font-size:84px;opacity:.25;transform:rotate(-12deg)}
+.cta small{opacity:.8;font-size:13px}
+.cta b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:26px;line-height:1.2;margin:2px 0 6px}
+.cta span.go{display:inline-block;background:var(--orange);font-family:"Jua",sans-serif;font-size:16px;padding:4px 14px;border-radius:99px;margin-top:8px}
+.libhead{margin-top:18px;border-radius:22px;padding:18px;background:var(--night);color:#fff}
+.libhead h2{font-size:30px;margin:4px 0 2px;line-height:1.2}
+.libhead p{margin:0;font-size:14px;opacity:.85}
+.libstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.libstats div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 4px;text-align:center}
+.libstats b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:24px;line-height:1.1}
+.libstats span{font-size:11px;opacity:.8}
+.tagA{position:absolute;top:-9px;right:14px;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;font-size:12px;padding:1px 10px;border-radius:99px}
+
+
+/* ===== A씨 브리핑 ===== */
+.bsteps{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.bsteps i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s}
+.bsteps i.on{width:24px;background:var(--green)}
+.bhead small{color:var(--muted);font-size:13px}
+.bhead h2{font-size:30px;margin:2px 0 8px;line-height:1.2}
+.quote{font-family:"Jua",sans-serif;color:var(--green-d);margin:0 0 10px;line-height:1.35}
+.bhead dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:15px}
+.bhead dt{color:var(--muted)} .bhead dd{margin:0}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+.fam div{background:var(--bg);border-radius:12px;padding:8px 4px;font-size:12px;line-height:1.35}
+.fam .e{font-size:26px;display:block}
+.fam .me{outline:2.5px solid var(--orange)}
+.tl{list-style:none;margin:12px 0 0 8px;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 6px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-27px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-sizing:border-box}
+.tl li.now::before{border-color:var(--orange);background:var(--orange)}
+.tl li.next{color:var(--muted)}
+.tl li.next::before{border-style:dashed}
+.tl b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-top:10px}
+.donut{width:150px;aspect-ratio:1;border-radius:50%;position:relative;animation:dspin .9s cubic-bezier(.2,.8,.3,1)}
+.donut::after{content:"";position:absolute;inset:24%;border-radius:50%;background:var(--card)}
+.donut span{position:absolute;inset:0;display:grid;place-content:center;z-index:1;text-align:center;font-family:"Jua",sans-serif;font-size:30px;line-height:1}
+.donut span small{font-family:"IBM Plex Sans KR",sans-serif;font-size:11px;color:var(--muted);margin-top:4px}
+@keyframes dspin{from{transform:rotate(-140deg) scale(.5);opacity:0}}
+.leg{display:grid;gap:7px;font-size:14px}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg i{width:12px;height:12px;border-radius:4px;flex:none}
+.leg b{margin-left:auto;font-family:"Jua",sans-serif;font-weight:400;font-size:17px}
+@media (max-width:370px){.flow{grid-template-columns:1fr;justify-items:center}.leg{width:100%}}
+.ab{margin-top:6px}
+.ab .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:4px}
+.ab .lab b{font-family:"Jua",sans-serif;font-weight:400;font-size:20px}
+.track{height:36px;background:var(--bg);border-radius:10px;overflow:hidden;display:flex;margin-bottom:12px}
+.track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#fff;font-weight:600;width:0;transition:width 1s cubic-bezier(.2,.8,.3,1);white-space:nowrap;overflow:hidden}
+.netbox{text-align:center;background:color-mix(in srgb,var(--red) 12%,var(--card));border-radius:14px;padding:10px;font-size:14px}
+.netbox b{font-family:"Jua",sans-serif;font-weight:400;font-size:38px;color:var(--red);display:block;line-height:1.1}
+.netbox small{color:var(--muted)}
+.ratio{padding:10px 0;border-top:1px dashed var(--line)}
+.ratio:first-of-type{border-top:0}
+.ratio .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ratio .top b{font-size:15px}
+.ratio .top .v{margin-left:auto;font-family:"Jua",sans-serif;font-size:22px}
+.ratio small{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+.rt{position:relative;height:10px;background:var(--bg);border-radius:5px;margin:26px 0 5px}
+.rt i{display:block;height:100%;border-radius:5px;width:0;transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.rt .mk{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.rt .mk em{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;background:var(--ink);color:var(--card);padding:0 6px;border-radius:6px;line-height:1.6}
+.rt .mk em::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--ink)}
+.grade-b{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff}
+.g-good{background:var(--green)} .g-ok{background:#4C9BE8} .g-warn{background:var(--orange)} .g-bad{background:var(--red)}
+.prio{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.prio li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.prio .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;display:grid;place-items:center}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.swot div{border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.45}
+.swot b{font-family:"Jua",sans-serif;font-weight:400;font-size:15px;display:block}
+.sw-s{background:color-mix(in srgb,var(--green) 16%,var(--card))} .sw-w{background:color-mix(in srgb,var(--red) 13%,var(--card))}
+.sw-o{background:color-mix(in srgb,#4C9BE8 16%,var(--card))} .sw-t{background:color-mix(in srgb,var(--orange) 15%,var(--card))}
+.navrow{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.btn.sub{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+/* 결산 로드맵 */
+.proj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:170px;margin-top:12px}
+.proj .col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.proj .bars{flex:1;display:flex;gap:4px;align-items:flex-end;justify-content:center;width:100%}
+.proj .bars i{width:38%;height:0;border-radius:6px 6px 0 0;transition:height 1.1s cubic-bezier(.2,.8,.3,1)}
+.proj .bars i.plan{background:var(--line)} .proj .bars i.me{background:var(--green)}
+.proj span{font-size:12px;color:var(--muted)}
+.leg2{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:6px}
+.leg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* 2부 검증 기록 */
+.vsec{background:var(--card);border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 4px 0 var(--line);border:2.5px solid var(--orange)}
+.vsec.flash{animation:hl 1.6s}
+.vsteps{margin:8px 0 0;padding-left:20px;font-size:14px}
+.vsteps li{margin-bottom:4px}
+.vlab{font-family:"Jua",sans-serif;font-size:15px;color:var(--orange-d);margin:12px 0 4px}
+.vrow{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:10px;font-size:13.5px;padding:6px 0;border-top:1px dashed var(--line)}
+.vrow s{color:var(--red);font-weight:600}
+.vmemo{margin-top:10px;background:color-mix(in srgb,var(--orange) 14%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px}
+.recb{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:var(--green-d);background:color-mix(in srgb,var(--green) 14%,var(--card));padding:1px 8px;border-radius:99px}
+.doc-b a{color:var(--green-d);word-break:break-all}
+.doc-b dd{margin:0 0 8px;white-space:pre-line}
+
+/* ===== 목차 ===== */
+.homebtn{position:relative;border:0;background:var(--orange);color:#fff;border-radius:99px;padding:5px 12px;font-family:"Jua",sans-serif;font-size:15px;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 3px 0 var(--orange-d)}
+.homebtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--orange-d)}
+.homebtn.demo{display:inline-block;cursor:default;font-size:14px;padding:2px 10px;vertical-align:1px}
+.homebtn.big{display:block;margin:18px auto 0;font-size:18px;padding:8px 20px}
+.homebtn.pulse::before{content:"";position:absolute;inset:-4px;border-radius:99px;border:3px solid var(--orange);animation:ring 1.2s ease-out 4}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.35);opacity:0}}
+.hometip{position:absolute;top:calc(100% + 10px);right:-4px;width:180px;background:var(--ink);color:var(--card);font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;line-height:1.45;white-space:normal;text-align:left;padding:8px 10px;border-radius:12px;z-index:30;animation:pop .3s;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.hometip::before{content:"";position:absolute;bottom:100%;right:22px;border:7px solid transparent;border-bottom-color:var(--ink)}
+.hometip b{color:var(--gold)}
+.homeguide{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--line);border:2.5px solid var(--orange)}
+.homeguide .ic{font-size:30px;flex:none}
+.homeguide b{font-family:"Jua",sans-serif;font-weight:400;font-size:18px;display:block}
+.hero{margin-top:18px;border-radius:26px;padding:22px 18px 0;background:linear-gradient(var(--sky) 68%,var(--ground) 68%);text-align:center;overflow:hidden}
+.hero small{color:var(--muted);font-size:13px}
+.hero h1{font-size:40px;line-height:1.1;margin:4px 0 6px;color:var(--green-d)}
+.hero p{margin:0 auto;max-width:340px;font-size:15px}
+.hero .sub-t{font-size:20px;color:var(--orange-d);margin:-4px auto 8px}
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-top:10px}
+.trio div{width:84px}
+.trio div:nth-child(2){width:100px}
+.mcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;background:var(--card);border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 5px 0 var(--line);position:relative;transition:transform .08s}
+.mcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.mcard .num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:24px;color:#fff;background:var(--green)}
+.mcard.c2 .num{background:var(--night)} .mcard.c3 .num{background:var(--orange)}
+.mcard b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:21px;line-height:1.2}
+.mcard small{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.mcard .time{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:var(--bg);padding:1px 8px;border-radius:99px}
+.mcard .badge2{position:absolute;top:-9px;right:14px;background:var(--orange);color:#fff;font-family:"Jua",sans-serif;font-size:13px;padding:1px 10px;border-radius:99px}
+.mcard .go2{margin-left:auto;font-size:22px;color:var(--muted)}
+.mcard.first{outline:3px solid var(--green);animation:neon 3.6s ease-in-out infinite}
+.mcard.first::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);background-size:260% 100%;background-position:160% 0;
+  animation:shine 7s ease-in-out infinite}
+@keyframes neon{
+  0%,100%{box-shadow:0 5px 0 var(--line),0 0 6px 1px rgba(76,200,96,.40),0 0 18px 3px rgba(76,200,96,.20)}
+  50%{box-shadow:0 5px 0 var(--line),0 0 14px 4px rgba(110,230,128,.80),0 0 40px 10px rgba(110,230,128,.35)}}
+@keyframes shine{0%,62%{background-position:160% 0}100%{background-position:-60% 0}}
+.order{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted);margin:8px 0 -4px}
+.tipcard{margin-top:16px;border:2px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.key{background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:14px;padding:10px 14px;margin-top:12px;font-size:15px;font-weight:600;display:flex;gap:8px}
+.lite-t{display:block;margin:10px auto 0;border:0;background:var(--card);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.lite .card:not(.bhead){display:none}
+.mini-prof{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mini-prof div{background:var(--bg);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.35}
+.mini-prof b{display:block;font-family:"Jua",sans-serif;font-weight:400;font-size:17px}
+
+#leave .btn{font-size:17px;padding:12px 6px}
+#leave h3{margin-bottom:2px}
+
+/* ===== PC 가로 화면 ===== */
+.cols{display:block}
+@media (min-width: 900px){
+  html{scroll-padding-top:110px}
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  .wrap{max-width:1120px;padding:0 32px 64px;flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+  .wrap::before,.wrap::after{content:"";flex:1 1 0}
+  .wrap>main{flex:none}
+  .bar-in{max-width:1120px;padding:10px 32px;display:grid;grid-template-columns:minmax(300px,auto) 1fr;align-items:center;gap:28px}
+  .bar-in .meters{margin-top:0}
+  .bar-in .p2-tabs{margin-top:0;max-width:440px;width:100%;justify-self:end}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .home>.cols:first-child{grid-template-columns:1.1fr 1fr;align-items:stretch}
+  .home .hero{height:calc(100% - 18px);display:flex;flex-direction:column;justify-content:center;padding-top:30px}
+  .home .hero h1{font-size:52px}
+  .home .trio{margin-top:auto;padding-top:16px}
+  .home .trio div{width:110px} .home .trio div:nth-child(2){width:130px}
+  .home .order{margin-top:22px}
+  .tips{align-items:stretch}
+  .tips>*{margin-top:18px}
+  .scene .cols{grid-template-columns:1fr 1.05fr}
+  .scene .cols>.col:last-child{padding-top:18px}
+  .scene .cols>.col:last-child>.ask:first-child{margin-top:4px}
+  .bgrid{display:grid;grid-template-columns:1.15fr 1fr;column-gap:24px;align-items:start}
+  .bgrid>.bhead{grid-column:1;grid-row:1 / span 6}
+  .bgrid>.card:not(.bhead){grid-column:2}
+  .bgrid.lite{grid-template-columns:minmax(0,700px);justify-content:center}
+  .key,.lite-t,.navrow{max-width:760px;margin-left:auto;margin-right:auto}
+  .navrow{display:grid}
+  .flow{grid-template-columns:190px 1fr} .donut{width:190px}
+  .mapsec{display:grid;grid-template-columns:360px 1fr;column-gap:48px;align-items:start;
+    grid-template-areas:"g m" "tb m" "ts m" "c m" "n m" "r m" ". m";grid-template-rows:repeat(6,auto) 1fr}
+  .mapsec>.grade{grid-area:g} .mapsec>.tierbar{grid-area:tb} .mapsec>.tiers{grid-area:ts} .mapsec>.card{grid-area:c}
+  .mapsec>#next{grid-area:n} .mapsec>#rebrief{grid-area:r}
+  .mapsec>.map{grid-area:m;width:100%;max-width:560px;justify-self:center}
+  .resgrid{columns:2;column-gap:24px}
+  .resgrid>*{break-inside:avoid}
+  .resgrid>.res-top,.resgrid>p,.resgrid>#again,.resgrid>#reshome{column-span:all}
+  .resgrid>.card:first-of-type{margin-top:14px}
+  .files{grid-template-columns:repeat(4,1fr)}
+  .dossier{max-width:920px;margin-left:auto;margin-right:auto}
+  .doclist{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+  .libstats b{font-size:30px}
+  .p2office .cols{align-items:stretch}
+  .p2office .cols>.col:first-child{display:flex;flex-direction:column}
+  .p2office .office{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:28px}
+  .p2office .office .part{align-self:center}
+  .p2office .office h2{font-size:42px}
+  .p2office .office p{font-size:17px}
+  .p2office .office .who{width:200px;margin-top:auto;padding-top:20px}
+  .p2office .office .desk{height:30px}
+}
+
+
+/* ===== 브리핑 v2 ===== */
+.bnav{display:flex;align-items:center;gap:8px;margin-top:18px}
+.stp{display:flex;gap:6px;flex:1;overflow-x:auto;padding:2px 2px 6px}
+.stp button{flex:none;border:0;background:var(--card);border-radius:99px;padding:5px 12px 5px 6px;font-size:13px;cursor:pointer;box-shadow:0 2px 0 var(--line);white-space:nowrap;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stp .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;font-weight:700}
+.stp button.on{color:var(--ink);font-weight:600;box-shadow:0 2px 0 var(--green-d);outline:2px solid var(--green)}
+.stp button.on .n{background:var(--green);color:#fff}
+.stp button.done .n{background:color-mix(in srgb,var(--green) 35%,var(--card));color:var(--green-d)}
+.stp button:not(.on) .lb{display:none}
+.bnav .lite-t{margin:0 0 6px;flex:none}
+.bpanel{background:var(--card);border-radius:24px;margin-top:8px;box-shadow:0 5px 0 var(--line);overflow:hidden;animation:pop .3s}
+.bp-h{padding:18px 20px 16px;border-bottom:2px dashed var(--line)}
+.bp-h small{color:var(--muted);font-size:12.5px}
+.bp-h h2{font-size:30px;margin:2px 0 10px;line-height:1.2}
+.headline{margin:0;display:inline-block;background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:12px;padding:8px 12px;font-size:15px;font-weight:600}
+.bp-b{padding:18px 20px;display:grid;gap:22px}
+.bp-f{padding:0 20px 18px}
+.bp-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:4px 20px 20px}
+.bp-nav .btn{margin-top:0}
+.sec-t{font-family:"Jua",sans-serif;font-size:16px;color:var(--muted);margin:0 0 8px}
+.lite .bp-r,.lite .bp-f{display:none}
+.who-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.who-av{width:64px;flex:none;background:var(--sky);border-radius:16px;padding:4px 6px 0}
+.who-row .quote{margin:0;font-size:17px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}
+.prof dt{color:var(--muted)} .prof dd{margin:0}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pts li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+.pts .pi{flex:none;font-size:18px;line-height:1.3}
+.leg .sum{border-top:1px dashed var(--line);padding-top:6px}
+.rgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.rtile{background:var(--bg);border-radius:16px;padding:12px 14px}
+.rtile .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rtile .top b{font-size:15px}
+.rv{font-family:"Jua",sans-serif;font-size:30px;line-height:1.1;margin-top:4px}
+.rv small{font-size:16px;margin-left:2px}
+.rtile .rt{background:var(--card)}
+.rtile>small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.route div{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:6px 10px;font-size:13.5px}
+.route .ri{font-size:18px}
+.route .ra{color:var(--muted)}
+@media (min-width: 640px){ .rgrid{grid-template-columns:1fr 1fr} .stp button:not(.on) .lb{display:inline} }
+@media (min-width: 900px){
+  .brief{max-width:1000px;margin:0 auto}
+  .bp-h{padding:22px 28px 18px}
+  .bp-b{grid-template-columns:1.1fr 1fr;padding:22px 28px;gap:32px;align-items:start}
+  .bp-b.wide{grid-template-columns:1fr}
+  .bp-f{padding:0 28px 22px}
+  .bp-nav{padding:6px 28px 26px;max-width:620px;margin-left:auto}
+  .lite .bp-b{grid-template-columns:minmax(0,560px);justify-content:center}
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+  .bp-r{border-left:2px dashed var(--line);padding-left:32px}
+}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="row1">
+      <div class="mini" id="mini"></div>
+      <div class="hearts" id="hearts" aria-label="남은 하트"></div>
+      <div class="scount" id="scount"></div>
+      <button class="notebtn" id="notebtn" hidden aria-label="원칙 노트 열기">📒<span class="dot" id="notedot"></span></button>
+      <button class="homebtn" data-home aria-label="목차로 돌아가기">🏠 목차</button>
+    </div>
+    <div class="meters">
+      <div class="m" id="m-cash"><b></b><span>통장 잔액</span></div>
+      <div class="m" id="m-emerg"><b></b><span>비상금</span></div>
+      <div class="m debt" id="m-debt"><b></b><span>부채</span></div>
+      <div class="m" id="m-stress"><b></b><span>스트레스</span><div class="sb"><i></i></div></div>
+    </div>
+  </div>
+</header>
+
+<header class="bar" id="bar2" hidden>
+  <div class="bar-in">
+    <div class="row1">
+      <div class="mini" id="mini2"></div>
+      <span class="p2-title">첫걸음 탐정단</span>
+      <div class="scount" id="rank2"></div>
+      <button class="homebtn" data-home aria-label="목차로 돌아가기">🏠 목차</button>
+    </div>
+    <nav class="p2-tabs" aria-label="2부 메뉴"><button data-t="case">🔍 사건 조사</button><button data-t="lib">📚 수사 자료실<span class="dot" id="libdot"></span></button></nav>
+  </div>
+</header>
+<dialog id="leave" aria-labelledby="leave-h"><h3 id="leave-h">🏠 목차로 돌아갈까요?</h3>
+  <p style="margin:6px 0 0">지금 하던 화면을 나가 처음 목차 화면으로 돌아가요.</p>
+  <p class="note">지나온 기록은 남아 있지만, 지금 풀던 문제는 처음부터 다시 풀어야 해요.</p>
+  <div class="navrow" style="grid-template-columns:1fr 1fr"><button class="btn sub" id="leave-no">아니요, 계속할게요</button><button class="btn orange" id="leave-yes">네, 목차로</button></div></dialog>
+<dialog id="note"><h3>📒 돈 쓰는 순서</h3><p class="hint">월급이 들어오면 이 순서대로!</p><ol class="list" id="notelist"></ol><button class="btn" id="noteclose">닫기</button></dialog>
+<div class="wrap">
+  <main id="stage" aria-live="polite"></main>
+  <details class="book" id="book" hidden>
+    <summary>A씨 통장 거래내역</summary>
+    <div class="tbl"><table>
+      <thead><tr><th>시점</th><th>적요</th><th>출금</th><th>입금</th><th>잔액</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table></div>
+  </details>
+</div>
+
+<script>
+/* ===== 가안 수치 (회의 후 여기만 바꾸면 됨, 단위: 만 원) ===== */
+const SET = { pay:230, family:45, living:70, loanPay:15, save:100, hospital:50 };
+const LOAN_RATE = 0.017; /* 학자금대출 연 1.7% 가정(보고서 4단계) */
+
+/* ===== 캐릭터 3인 ===== */
+const CHARS = [
+  { id:'plan', type:'꼼꼼한 계획형', emoji:'🧮', tagline:'가계부를 하루도 안 빠지고 쓰는 타입',
+    quote:'“숫자로 정리돼야 마음이 놓여요.”',
+    look:{skin:'#F6CDA8', hair:'#5A3A22', style:'bob', top:'#4C9BE8'},
+    stats:{'절약력':5,'정보력':3,'멘탈':2,'실행력':4},
+    skill:{name:'원칙 노트 마스터', desc:'급여명세서 문제에서 첫 실수 1번을 봐줘요.'},
+    weak:{name:'걱정이 많아요', desc:'시작 스트레스가 40으로 높아요.'},
+    start:{cash:150, stress:40} },
+  { id:'info', type:'발 빠른 정보형', emoji:'🔍', tagline:'청년 정책 소식을 누구보다 먼저 아는 타입',
+    quote:'“놓친 혜택이 있으면 잠이 안 와요.”',
+    look:{skin:'#E0A77C', hair:'#6B4A2E', style:'beanie', top:'#E8B10A', hat:'#2FA79E'},
+    stats:{'절약력':3,'정보력':5,'멘탈':3,'실행력':3},
+    skill:{name:'정책 레이더', desc:'제도를 확인하는 선택지에 💡 표시가 떠요.'},
+    weak:{name:'구독 부자', desc:'유료 앱 구독이 많아 시작 잔액이 140만 원이에요.'},
+    start:{cash:140, stress:30} },
+  { id:'pos', type:'씩씩한 긍정형', emoji:'🌞', tagline:'넘어져도 금방 털고 일어나는 타입',
+    quote:'“어떻게든 되겠죠! 아, 계획은 세울게요.”',
+    look:{skin:'#C98B5E', hair:'#3B2418', style:'curly', top:'#3FAE4F'},
+    stats:{'절약력':2,'정보력':3,'멘탈':5,'실행력':4},
+    skill:{name:'회복 탄력성', desc:'스트레스가 절반만 올라요. 시작 스트레스도 15예요.'},
+    weak:{name:'보상 소비 유혹', desc:'첫 월급 기념 쇼핑 금액이 100만 원으로 커져요.'},
+    start:{cash:150, stress:15} }
+];
+const PRINCIPLES=['필수 생활비와 가족생활비 분담액을 먼저 정한다','카드 이월잔액 같은 소비성 부채를 먼저 정리하고 불필요한 금융비용을 줄인다','학자금대출을 금리·상환조건에 맞춰 정기 상환한다','남는 돈으로 비상자금을 채우고, 요건을 충족하면 청년미래적금 등 자산형성 제도를 검토한다'];
+const ch=()=>CHARS[s.av];
+const look=()=>ch().look;
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+  const f=v=>Math.max(0,Math.min(255,Math.round(v*(1+p)))); return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);}
+function avatar(a, mood='happy', det=false){
+  const H=a.hair, D=shade(H,-.18), S=a.skin, T=det?'#B08A57':a.top;
+  let back='', front='';
+  switch(a.style){
+    case 'bob':   front=`<rect x="19" y="9" width="62" height="22" rx="12" fill="${H}"/><rect x="16" y="20" width="12" height="42" rx="6" fill="${H}"/><rect x="72" y="20" width="12" height="42" rx="6" fill="${H}"/>`; break;
+    case 'bangs': back=`<rect x="15" y="14" width="70" height="66" rx="12" fill="${D}"/>`;
+                  front=`<rect x="18" y="8" width="64" height="24" rx="10" fill="${H}"/><rect x="18" y="20" width="10" height="40" rx="4" fill="${H}"/><rect x="72" y="20" width="10" height="40" rx="4" fill="${H}"/>`; break;
+    case 'curly': front=[24,36,50,64,76].map((x,i)=>`<circle cx="${x}" cy="${i%2?13:17}" r="11" fill="${H}"/>`).join('')+`<circle cx="20" cy="30" r="8" fill="${H}"/><circle cx="80" cy="30" r="8" fill="${H}"/>`; break;
+    case 'pony':  back=`<ellipse cx="86" cy="44" rx="9" ry="20" fill="${D}"/>`;
+                  front=`<rect x="20" y="9" width="60" height="20" rx="11" fill="${H}"/><circle cx="80" cy="22" r="6" fill="${a.top}"/>`; break;
+    case 'buzz':  front=`<rect x="21" y="11" width="58" height="14" rx="9" fill="${H}"/>`; break;
+    case 'bun':   front=`<circle cx="50" cy="7" r="10" fill="${H}"/><rect x="20" y="10" width="60" height="19" rx="11" fill="${H}"/>`; break;
+    case 'beanie':front=`<rect x="20" y="26" width="8" height="14" rx="3" fill="${H}"/><rect x="72" y="26" width="8" height="14" rx="3" fill="${H}"/><rect x="17" y="6" width="66" height="26" rx="13" fill="${a.hat}"/><rect x="17" y="24" width="66" height="8" rx="4" fill="${shade(a.hat,-.2)}"/><circle cx="50" cy="5" r="6" fill="#fff"/>`; break;
+    case 'wave':  back=`<rect x="16" y="16" width="68" height="56" rx="14" fill="${D}"/>`;
+                  front=`<rect x="19" y="8" width="62" height="20" rx="11" fill="${H}"/>`+[30,42,54].map(y=>`<circle cx="18" cy="${y}" r="7" fill="${H}"/><circle cx="82" cy="${y}" r="7" fill="${H}"/>`).join(''); break;
+  }
+  const mouth = mood==='happy' ? `<path d="M43 55 Q50 62 57 55" stroke="#7A3B2A" stroke-width="3" fill="none" stroke-linecap="round"/>`
+             : mood==='sad'   ? `<path d="M43 59 Q50 53 57 59" stroke="#7A3B2A" stroke-width="3" fill="none" stroke-linecap="round"/>`
+             : `<path d="M44 57 H56" stroke="#7A3B2A" stroke-width="3" stroke-linecap="round"/>`;
+  const brow = mood==='sad' ? `<path d="M34 37 L42 35 M66 37 L58 35" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>` : '';
+  return `<svg viewBox="0 0 100 122" aria-hidden="true">
+    <ellipse cx="50" cy="117" rx="26" ry="4" fill="rgba(0,0,0,.15)"/>
+    <rect x="35" y="98" width="12" height="16" rx="3" fill="${shade(T,-.35)}"/><rect x="53" y="98" width="12" height="16" rx="3" fill="${shade(T,-.35)}"/>
+    <rect x="19" y="74" width="12" height="18" rx="5" fill="${S}"/><rect x="69" y="74" width="12" height="18" rx="5" fill="${S}"/>
+    <rect x="27" y="68" width="46" height="34" rx="9" fill="${T}"/><rect x="27" y="68" width="46" height="7" rx="3" fill="${shade(T,.25)}"/>
+    <rect x="40" y="82" width="8" height="8" rx="2" fill="rgba(255,255,255,.55)"/>
+    ${back}
+    <rect x="22" y="14" width="56" height="56" rx="13" fill="${S}"/>
+    ${front}${det?`<ellipse cx="50" cy="17" rx="38" ry="6" fill="#3A3F52"/><rect x="29" y="0" width="42" height="19" rx="8" fill="#3A3F52"/><rect x="29" y="11" width="42" height="5" fill="#E5484D"/>`:''}${brow}
+    <rect x="36" y="40" width="6" height="9" rx="3" fill="#2B2320"/><rect x="58" y="40" width="6" height="9" rx="3" fill="#2B2320"/>
+    <ellipse cx="32" cy="53" rx="5" ry="3" fill="#F28B82" opacity=".55"/><ellipse cx="68" cy="53" rx="5" ry="3" fill="#F28B82" opacity=".55"/>
+    ${mouth}${det?`<rect x="27" y="88" width="46" height="4" fill="#8C6A3E"/><circle cx="85" cy="80" r="9" fill="rgba(205,232,255,.6)" stroke="#2A2620" stroke-width="3"/><path d="M79 87 l-6 7" stroke="#2A2620" stroke-width="4" stroke-linecap="round"/>`:''}</svg>`;
+}
+
+/* ===== 스테이지 ===== */
+let s, cur;
+const $ = id => document.getElementById(id);
+const won = n => (n<0?'-':'') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '만';
+const mood = () => s.stress<40?'happy':s.stress<70?'flat':'sad';
+
+const STAGES = [
+{ when:'일경험 참여 중', short:'카드 이월잔액', icon:'💳', color:'#F7A6B8', title:'소득 공백기의 흔적, 카드 이월잔액',
+  body:()=>`<p>일경험 활동수당이 들어오기 전, 취업 준비 기간에 생활비를 카드로 메우다 보니 다 갚지 못한 금액이 다음 달로 계속 넘어가고 있었다. 일경험이 끝나기 전에 정리해야 할까?</p>
+  <div class="stmt">
+    <div class="r"><span>카드 이월잔액(리볼빙)</span><b>${won(s.rev)} 원</b></div>
+    <div class="r"><span>현금성 자산(통장)</span><b>${won(s.cash)} 원</b></div>
+    <div class="r"><span>예·적금</span><b>${won(s.sav)} 원</b></div>
+    <div class="fine">결제비율 약정이 적용되어 미결제 금액이 이월되고 수수료가 붙습니다. 적용 수수료율은 명세서 상세 내역을 확인하세요.</div>
+  </div>`,
+  choices:()=>[
+    {t:'통장의 현금성 자산으로 바로 갚고, 결제비율 약정 해지를 검토한다', d:'구직기 생활비 110만 원은 남겨 두고 상환', ok:'good',
+      fx:()=>{ tx('카드 이월잔액 상환',-s.rev); s.rev=0; },
+      fb:'자산과 부채가 함께 40만 원씩 줄어 순자산(−590만 원)은 그대로지만, 수수료 부담과 다시 이월될 위험을 없앴어요. 보고서 4단계의 1순위 대안이에요.'},
+    {t:'이번 달은 최소결제 5만 원만 내고, 다음 달에 완납한다', d:'“한 달만 숨 돌리자”', ok:'mid',
+      fx:()=>{ tx('카드 이월잔액 분할 상환(수수료 포함)',-(s.rev+1.11)); s.rev=0; },
+      fb:'다음 달에 완납해도 연 18% 가정 시 두 달간 수수료 약 1.11만 원이 더 붙어요. 금액보다 큰 문제는 다시 이월할 여지를 남긴다는 점이라, 보고서는 즉시 완납을 택했어요.'},
+    {t:'최소 금액만 내고 나머지는 계속 이월한다', d:'“월급 받으면 천천히 갚지 뭐”', ok:'bad',
+      fx:()=>{ s.stress+=5; },
+      fb:'이월잔액은 수수료가 붙는 소비성 부채예요. 결제비율 약정이 살아 있는 한 매달 같은 일이 반복되고, 잔액이 불어날 수 있어요.'}
+  ]},
+{ when:'일경험 종료', short:'취업 공백', icon:'🧭', color:'#B9A6F2', title:'3개월 일경험이 끝났다',
+  body:()=>`<p>미래내일 일경험 계약이 끝났다. 경영지원 실무 경험은 생겼지만, 다음 달부터는 들어오는 돈이 없다.</p>
+  <div class="memo">졸업 전에는 대기업·중견기업 위주로 지원했지만 서류에서 자주 떨어졌다.<small>가족 생활비 분담과 학자금 상환이 예정된 A씨에게 공백이 길어지면 현금흐름이 바로 나빠진다.</small></div>`,
+  choices:()=>[
+    {t:'중소기업까지 지원 범위를 넓히고, 국민취업지원제도 요건을 확인한다', d:'일경험 경력으로 이력서 보완, 청년일자리 강소기업도 탐색', ok:'good', policy:true,
+      fx:()=>{ tx('구직기 생활비(월 35만 원 × 2개월)',-70); s.stress+=5; },
+      fb:'보고서의 1순위가 바로 “취업 공백 최소화와 정규직 취업”이에요. 일경험 경력을 살려 지원 범위를 넓히고, 공백이 길어질 때 쓸 수 있는 제도도 미리 확인해 두면 소득 공백을 줄일 수 있어요.'},
+    {t:'대기업·중견기업만 계속 지원하고, 생활비는 카드로 버틴다', d:'“조금만 더 버티면 될 거야”', ok:'bad',
+      fx:()=>{ tx('구직기 생활비(일부)',-40); s.rev+=30; s.stress+=15; },
+      fb:'공백이 길어지면 생활비가 다시 카드 이월잔액으로 쌓여요. A씨의 카드 이월잔액도 바로 이런 소득 공백기에 생긴 소비성 부채였어요.'},
+    {t:'일단 쉬면서 부모님께 생활비를 부탁드린다', d:'당장은 해결되지만…', ok:'mid',
+      fx:()=>{ tx('구직기 생활비(부모님 일부 지원)',-35); s.stress+=15; },
+      fb:'어머니 한 분이 가구의 주 소득을 맡고 있어 가계 부담이 커져요. 쉬더라도 기간을 정하고, 지원 범위 확대와 제도 확인을 함께 하는 게 좋아요.'}
+  ]},
+{ type:'slip', when:'정규직 합격, 첫 월급 전날', short:'급여명세서', icon:'🧾', color:'#9BE0A8', title:'첫 급여명세서가 도착했다',
+  body:()=>`<p>지원 범위를 넓힌 끝에 중소기업 정규직 합격! 첫 급여명세서가 왔는데, 연봉 계약서에서 본 숫자와 다르다?</p>
+  <p class="hint">질문에 맞는 칸을 눌러보세요. 2번 이상 틀리면 하트가 하나 깎여요.</p>`,
+  rows:[
+    {k:'gross',name:'지급 합계(세전)',amt:2600000,cls:'total'},
+    {k:'ins',name:'4대보험(국민연금·건강·고용 등)',amt:252470},
+    {k:'tax',name:'세금(소득세·지방소득세)',amt:47530},
+    {k:'net',name:'실지급액',amt:2300000,cls:'total net'}
+  ],
+  qs:[
+    {q:'채용공고 속 월급처럼, 아무것도 떼기 전 금액은?', a:'gross', e:'세전 금액이에요. 채용공고나 연봉 계약서 숫자는 보통 이 기준이라 실제로 쓸 돈보다 커 보여요.'},
+    {q:'4대보험과 세금을 떼고, A씨가 실제로 계획에 쓸 수 있는 돈은?', a:'net', e:'실지급액 230만 원이 A씨 월급 계획의 출발점이에요. 보고서의 재무비율도 이 예상 실수령액을 기준으로 계산했어요.'}
+  ]},
+{ when:'첫 월급날', short:'첫 월급', icon:'💰', color:'#F7D25C', title:()=>`첫 월급 ${SET.pay}만 원, 어떻게 나눌까?`,
+  body:()=>`<p>통장에 첫 월급이 찍혔다. 가족 생활비 지원, 내 생활비, 학자금 상환, 저축을 모두 챙겨야 한다.</p>
+  <div class="memo">A씨가 지고 있는 고정 책임: 가족 생활비 지원 ${SET.family}만 원, 학자금대출 상환 ${SET.loanPay}만 원<small>개인 생활비는 ${SET.living}만 원 안팎. 남는 돈을 어디에 둘지가 관건이다.</small></div>`,
+  choices:()=>[
+    {t:`보고서 플랜: 가족 ${SET.family} · 생활비 ${SET.living} · 학자금 ${SET.loanPay} · 저축 ${SET.save}`, d:'남은 현금성 자산은 비상금 통장으로 따로 분리', ok:'good',
+      fx:()=>{ salary(); tx('비상자금 적립(파킹통장)',-SET.save); s.emerg+=SET.save;
+        const mv=Math.max(0,s.cash); if(mv>0){ tx('비상금 통장으로 분리',-mv); s.emerg+=mv; } },
+      fb:'소득의 43.5%를 저축하면서 가족 지원과 학자금 상환도 지켰어요. 비상금을 쓰는 통장과 분리해 둔 것도 핵심이에요.'},
+    {t:'학자금을 최대한 빨리 갚는다', d:`저축 없이 매달 ${SET.loanPay+SET.save}만 원 상환`, ok:'bad',
+      fx:()=>{ tx('월급',SET.pay); tx('가족 생활비 지원',-SET.family); tx('개인 생활비',-SET.living);
+        tx('학자금대출 집중 상환',-(SET.loanPay+SET.save)); s.loan=s.loan*(1+LOAN_RATE/12)-(SET.loanPay+SET.save); },
+      fb:'A씨의 상환예산 부담률은 6.5%로 월 상환 부담은 낮은 편이에요. 학자금 금리(연 1.7%)와 파킹통장 세후 금리(약 1.52%)의 차이도 0.18%p뿐이라, 지금은 현금을 먼저 지키는 게 보고서의 선택이에요. 비상금 없이 상환에만 몰면 돌발 지출 때 다시 카드에 기대게 돼요. 무리한 상환으로 생활 안정성이 흔들리면 안 돼요.'},
+    {t:'가족 생활비 지원을 끊고 그만큼 저축한다', d:`가족 지원 ${SET.family}만 원 → 0원`, ok:'mid',
+      fx:()=>{ tx('월급',SET.pay); tx('개인 생활비',-SET.living); tx('학자금대출 상환',-SET.loanPay); s.loan=s.loan*(1+LOAN_RATE/12)-SET.loanPay;
+        tx('저축',-(SET.save+SET.family)); s.sav+=SET.save+SET.family; s.stress+=15; },
+      fb:'저축은 늘지만 가족 지원은 A씨가 지고 있는 책임이에요. 일방적으로 줄이기보다 개인 생활비에서 조정할 항목을 먼저 찾는 게 보고서의 방향이에요.'},
+    {t:'보상형: 고생했으니 첫 월급 기념 쇼핑', d:`${shopAmt()}만 원 정도는 괜찮겠지`, ok:'bad',
+      fx:()=>{ salary(); tx('첫 월급 기념 쇼핑',-shopAmt()); s.stress-=10; },
+      fb:'A씨의 가계수지지표는 이미 56.5%로 20대 참고기준(50% 이하)보다 높아요. 이번 달은 저축도 비상금도 없는 달이 되었어요.'}
+  ]},
+{ when:'정규직 5개월째', short:'돌발 지출', icon:'🏥', color:'#8FD6E8', title:()=>`아버지 병원비 ${SET.hospital}만 원`,
+  body:()=>`<p>아버지의 정기 진료 외에 추가 검사가 필요하다는 연락을 받았다. 이번 달 예상 비용은 ${SET.hospital}만 원.</p>
+  <div class="memo">지금 비상금 통장: <b>${won(s.emerg)} 원</b><small>보고서의 비상자금 목표는 월 지출 130만 원의 3개월분, 약 390만 원이다.</small></div>`,
+  choices:()=>[
+    {t:'비상금 통장에서 꺼내 쓴다', d:s.emerg>=SET.hospital?'이럴 때 쓰려고 분리해 둔 돈':'비상금이 부족해 선택할 수 없다', ok:'good', disabled:s.emerg<SET.hospital,
+      fx:()=>{ s.emerg-=SET.hospital; },
+      fb:'비상금이 돌발 지출을 막아줬어요. 보고서의 계획 변경 기준처럼, 쓴 만큼 다시 채우는 재충전 계획만 세우면 돼요.'},
+    {t:'카드로 결제하고 이월시킨다', d:'당장 낼 돈이 없다', ok:'bad',
+      fx:()=>{ s.rev+=SET.hospital; s.stress+=10; },
+      fb:'비상금이 없으면 돌발 지출이 다시 소비성 부채가 돼요. 앞에서 정리한 카드 이월잔액이 되살아난 셈이에요.'},
+    {t:'적금을 깨서 낸다', d:s.sav>=SET.hospital?'부채는 싫으니까':'깰 적금이 없다', ok:'mid', disabled:s.sav<SET.hospital,
+      fx:()=>{ s.sav-=SET.hospital; },
+      fb:'부채는 피했지만 중도해지로 이자를 손해 볼 수 있어요. 예·적금과 별도로 바로 쓸 수 있는 비상금이 필요한 이유예요.'},
+    {t:'가족과 나눠 내고, 가족돌봄청년 지원 요건을 알아본다', d:'혼자 다 지지 않기', ok:'mid', policy:true,
+      fx:()=>{ const h=SET.hospital/2; if(s.emerg>=h) s.emerg-=h; else if(s.cash>=h) tx('병원비 분담',-h); else s.rev+=h; s.stress+=10; },
+      fb:'부담을 나누고 제도를 확인한 건 좋은 판단이에요. 다만 실제 돌봄 정도와 가구 상황이 요건에 맞는지 확인이 필요해요. 2부 탐정단에서 직접 판정해 볼 수 있어요.'}
+  ]}
+];
+const TIERS=[{n:'새싹',p:0},{n:'여행자',p:4},{n:'탐험가',p:7},{n:'개척자',p:9}];
+const PTS={good:2,mid:1,bad:0};
+
+const shopAmt=()=>ch().id==='pos'?100:80;
+function tx(memo,amt){ s.cash+=amt; s.log.push({when:cur.when,memo,out:amt<0?-amt:0,inn:amt>0?amt:0,bal:s.cash}); }
+function salary(){ tx('월급',SET.pay); tx('가족 생활비 지원',-SET.family); tx('개인 생활비',-SET.living); tx('학자금대출 상환',-SET.loanPay); s.loan=s.loan*(1+LOAN_RATE/12)-SET.loanPay; }
+
+function reset(){
+  s={hearts:3,cash:150,emerg:0,loan:700,rev:40,sav:0,stress:30,i:0,log:[],flags:{},wrong:0,misses:[],stamps:[],over:false,av:s?s.av:0,justGot:-1,noteOn:false,forgiven:false};
+}
+function begin(){
+  const c=ch(); s.cash=c.start.cash; s.stress=c.start.stress;
+  s.log=[{when:'시작',memo:'현금성 자산(가정)',out:0,inn:0,bal:s.cash}];
+}
+const points=()=>s.stamps.reduce((a,r)=>a+PTS[r],0);
+const tierOf=p=>TIERS.filter(t=>p>=t.p).pop();
+
+/* ===== 화면: 캐릭터 선택 ===== */
+
+/* ===== 화면: 목차 ===== */
+function home(){
+  $('bar').hidden=true; $('book').hidden=true; $('bar2').hidden=true;
+  const played=s.stamps.length>0;
+  $('stage').innerHTML=`<section class="home">
+    <div class="cols"><div class="col">
+    <div class="hero"><small>AFPK 영플래너 재무설계 · 사회초년생 A씨</small>
+      <h1 class="disp">머니 퀘스트</h1>
+      <p class="sub-t disp">A씨의 독립 대작전</p>
+      <p>A씨의 재무 상황을 확인하고,<br>갈림길마다 직접 선택해 보세요.</p>
+      <div class="trio">${CHARS.map(c=>`<div>${avatar(c.look)}</div>`).join('')}</div></div>
+    </div><div class="col">
+    <p class="order">추천 순서 ① → ② → ③</p>
+    <button class="mcard first" data-go="1"><span class="badge2">추천 시작</span><span class="num">1</span>
+      <span><b>머니 퀘스트</b><small>캐릭터 선택 → A씨 재무 브리핑 → 갈림길 ${STAGES.length}곳</small><span class="time">⏱ 약 5분${played?' · 진행 기록 있음':''}</span></span><span class="go2">›</span></button>
+    <button class="mcard c2" data-go="2"><span class="num">2</span>
+      <span><b>첫걸음 탐정단</b><small>A씨에게 맞는 제도를 판정하는 사건 ${CASES.length}건<br>①을 먼저 하면 더 재미있어요</small><span class="time">⏱ 약 3분</span></span><span class="go2">›</span></button>
+    <button class="mcard c3" data-go="3"><span class="num">3</span>
+      <span><b>수사 자료실</b><small>탐정단이 조사·검증한 정책·금융 자료 ${LIB.length}건</small><span class="time">📚 바로 열람</span></span><span class="go2">›</span></button>
+    </div></div>
+    <div class="cols tips"><div class="homeguide"><span class="ic">🧭</span><span><b>언제든 이 목차로 돌아올 수 있어요</b>어느 화면에서든 오른쪽 위 <span class="homebtn demo">🏠 목차</span> 버튼을 누르면 여기로 와요. 진행 기록도 그대로 남아요.</span></div>
+    <div class="tipcard">⏱ 시간이 부족하다면 <b>③ 수사 자료실</b>에서 정책 조사와 AI 답변 검증 결과를 바로 확인할 수 있어요.</div></div>
+    <p class="note" style="text-align:center">※ 모든 금액은 공모전 보고서의 가상 고객 A씨 가정 수치입니다.</p>
+  </section>`;
+  document.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{const g=b.dataset.go; g==='1'?(played?mapScreen():pickScreen()):g==='2'?p2Office():p2Lib();});
+  scrollTo({top:0});
+}
+
+function pickScreen(){
+  $('bar2').hidden=true; $('bar').hidden=true; $('book').hidden=true;
+  $('stage').innerHTML=`<section>
+    <button class="homebtn" id="tohome" style="margin-top:16px">🏠 목차로</button>
+    <h1 class="disp pick-h" style="margin-top:10px">나의 A씨를 골라주세요</h1>
+    <p class="hint">성향에 따라 능력치와 특기, 약점이 달라요. 이야기는 같아요.</p>
+    <div class="cols"><div class="col">
+    <div class="preview"><div class="big" id="pv"></div><div class="bubble" id="pq"></div></div>
+    <div class="chars" role="radiogroup" aria-label="캐릭터">${CHARS.map((c,i)=>`<button class="cc" role="radio" data-i="${i}">${avatar(c.look)}<b>${c.emoji} ${c.type}</b></button>`).join('')}</div>
+    </div><div class="col">
+    <div class="card" id="detail"></div>
+    <div class="card">
+      <b class="disp" style="font-size:20px;font-weight:400">여정 규칙</b>
+      <ul class="list">
+        <li>A씨의 재무 상황 브리핑을 본 뒤, 갈림길 ${STAGES.length}곳을 지나며 스탬프를 모아요.</li>
+        <li>위험한 선택을 하면 하트(❤️)가 하나 깎이고, 3개를 모두 잃으면 여정이 끝나요.</li>
+        <li>모든 입출금은 “통장 거래내역”에 기록돼요.</li>
+      </ul>
+      <p class="note">※ 모든 금액은 공모전 보고서의 가상 고객 A씨 가정 수치입니다.</p>
+    </div>
+    <button class="btn" id="go">이 A씨로 출발</button>
+    </div></div>
+  </section>`;
+  const paint=()=>{
+    const c=ch();
+    $('pv').innerHTML=avatar(c.look); $('pq').textContent=c.quote;
+    document.querySelectorAll('.cc').forEach((x,i)=>{x.classList.toggle('on',i===s.av);x.setAttribute('aria-checked',i===s.av);});
+    $('detail').innerHTML=`<div class="dt-h"><b>${c.emoji} ${c.type}</b><small>${c.tagline}</small></div>
+      <div class="stats">${Object.entries(c.stats).map(([k,v])=>`<div class="st"><span>${k}</span><div class="pips" aria-label="${k} ${v}점">${[1,2,3,4,5].map(n=>`<i class="${n<=v?'on':''}"></i>`).join('')}</div></div>`).join('')}</div>
+      <div class="abil"><div class="sk"><b>⭐ 특기: ${c.skill.name}</b>${c.skill.desc}</div><div class="wk"><b>⚠️ 약점: ${c.weak.name}</b>${c.weak.desc}</div></div>
+      <p class="note">시작 상태: 통장 ${c.start.cash}만 원, 스트레스 ${c.start.stress}</p>`;
+  };
+  document.querySelectorAll('.cc').forEach(b=>b.onclick=()=>{s.av=+b.dataset.i;paint();});
+  $('tohome').onclick=home;
+  paint();
+  $('go').onclick=()=>{begin();brief(0);};
+  scrollTo({top:0});
+}
+
+/* ===== 스탬프 ===== */
+function stampHTML(i,res,extra=''){
+  const st=STAGES[i];
+  if(!res) return `<div class="stamp empty ${extra}"><span class="ico">${i+1}</span></div>`;
+  const badge={good:'✓',mid:'△',bad:'−❤'}[res];
+  return `<div class="stamp ${res} ${extra}" style="--sc:${st.color}">
+    <svg class="ring" viewBox="0 0 100 100"><defs><path id="rp${i}${extra}" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="3 4"/>
+    <text font-size="10" fill="rgba(255,255,255,.95)" font-family="Jua,sans-serif" letter-spacing="1"><textPath href="#rp${i}${extra}">${st.short} 스탬프 · 머니 퀘스트 ·</textPath></text></svg>
+    <span class="ico">${st.icon}</span><span class="badge">${badge}</span></div>`;
+}
+
+/* ===== 화면: 여정 지도 ===== */
+/* ===== 화면: A씨 상황 브리핑 ===== */
+const RATIOS=[
+  {n:'가계수지지표', f:'월 지출 (45+70+15) ÷ 월 소득 230', v:56.5, u:'%', max:100, mk:50, mkl:'20대 50%', std:'일반 70% 이하 · 20대 50% 이하', g:'warn', gl:'개선 필요'},
+  {n:'구직기 생존기간', f:'첫 급여 전 현금 40 ÷ 월 구직예산 35', v:1.14, u:'개월', max:6, mk:null, std:'현금 50만 원 이하 시 월 25만 원으로 감액', g:'warn', gl:'주의'},
+  {n:'유동성 배수', f:'첫 급여 전 현금 40 ÷ 월 필수예산 130', v:0.31, u:'개월', max:6, mk:2, mkl:'기준 2개월', std:'20대 참고기준 2개월', g:'bad', gl:'취약'},
+  {n:'상환예산 부담률', f:'월 상환예산 15 ÷ 월 소득 230', v:6.5, u:'%', max:40, mk:30, mkl:'기준 30%', std:'30% 이하', g:'good', gl:'양호'},
+  {n:'부채/자산 비율', f:'부채 700 ÷ 자산 110 (카드 완납 직후)', v:636.4, u:'%', max:700, mk:40, mkl:'기준 40%', std:'40% 이하 · 현금만 있어 과장 주의', g:'bad', gl:'취약'},
+  {n:'계획 저축률', f:'월 저축 100 ÷ 월 소득 230', v:43.5, u:'%', max:100, mk:30, mkl:'기준 30%', std:'30% 이상 (20대 권장 50%)', g:'warn', gl:'개선 여지'},
+  {n:'순자산 플러스 전환', f:'금융자산 − 학자금 잔액', v:6, u:'개월 차', max:12, mk:null, std:'첫 급여 후 약 +24.3만 원(조건부)', g:'ok', gl:'조건부'}
+];
+const BSTEPS=['A씨는 누구?','한 달 돈의 흐름','자산과 부채','재무건전성 진단','핵심 문제와 여정'];
+const BKEY=['만 25세, 미래내일 일경험 중인 4인 가구 첫째. 일경험이 끝나면 정규직을 목표로 해요.',
+  '취업 후 예상 230만 원 중 43.5%를 저축하지만, 가족 지원과 학자금 상환이 고정으로 빠져요.',
+  '현금성 자산 150만 원보다 부채 740만 원이 많아 순자산은 −590만 원이에요.',
+  '매달 갚는 부담(6.5%)은 낮지만, 첫 급여 전 현금이 필수예산의 0.31개월분뿐이라 유동성이 가장 취약해요.',
+  '소득 확보 → 리볼빙 정리 → 비상자금 확보 → 학자금 계획상환 → 목적별 자산형성 순서로 풀어가요.'];
+let briefLite=false;
+function brief(k=0){
+  $('bar').hidden=true; $('book').hidden=true; $('bar2').hidden=true;
+  const F=SET, total=F.family+F.living+F.loanPay+F.save;
+  const seg=[['가족 생활비 지원',F.family,'#F08A24'],['개인 생활비',F.living,'#4C9BE8'],['학자금 상환',F.loanPay,'#E5484D'],['저축',F.save,'#3FAE4F']];
+  let acc=0; const cg=seg.map(([_,v,c])=>{const a=acc/total*360; acc+=v; return `${c} ${a}deg ${acc/total*360}deg`;}).join(',');
+  const pts=a=>`<ul class="pts">${a.map(([i,x])=>`<li><span class="pi">${i}</span><span>${x}</span></li>`).join('')}</ul>`;
+  const P=[
+  { eye:'상담 시점 · 미래내일 일경험 참여 중',
+    L:`<p class="sec-t">프로필</p>
+      <div class="who-row"><div class="who-av">${avatar(look())}</div><p class="quote">“가족을 돕는 동시에, 제 자산도 차근차근 만들고 싶어요.”</p></div>
+      <dl class="prof"><dt>나이·거주</dt><dd>만 25세, 경기도 수원시 (부모님과 동거)</dd><dt>학력</dt><dd>2026년 2월 4년제 경영학과 졸업</dd>
+      <dt>역량</dt><dd>컴활 2급, 전산회계 2급, TOEIC 800점 수준</dd><dt>현재</dt><dd>미래내일 일경험 경영지원 직무 (3개월, 종료 예정)</dd><dt>목표</dt><dd>일경험 종료 후 중소기업까지 넓혀 재무·회계 정규직</dd></dl>
+      <p class="sec-t" style="margin-top:18px">가족 구성</p>
+      <div class="fam"><div><span class="e">👨</span>아버지<br>장애로 경제활동 제약</div><div><span class="e">👩</span>어머니<br>가구 주 소득</div>
+      <div class="me"><span class="e">🧑</span>A씨 (첫째)<br>돌봄·생활비 분담</div><div><span class="e">🎓</span>동생<br>대학생</div></div>`,
+    R:`<p class="sec-t">취업까지의 길</p>
+      <ul class="tl"><li><b>2026.02</b>경영학과 졸업, 대기업·중견기업 위주 지원</li>
+      <li><b>졸업 후</b>실무경험 부족으로 서류 탈락, 구직 기간 장기화</li>
+      <li class="now"><b>지금</b>미래내일 일경험으로 경영지원 실무 경험 중. 구직 공백기의 카드 이월잔액이 남아 있음</li>
+      <li class="next"><b>다음 목표</b>일경험 종료 후 중소기업까지 넓혀 정규직 취업</li></ul>`},
+  { eye:'정규직 취업 후 예상 가계수지 · 단위 만 원',
+    L:`<div class="flow"><div class="donut" style="background:conic-gradient(${cg})"><span>${F.pay}<small>월 실수령액</small></span></div>
+      <div class="leg">${seg.map(([n,v,c])=>`<div><i style="background:${c}"></i>${n}<b>${v}</b></div>`).join('')}
+        <div class="sum">지출 합계<b>${F.family+F.living+F.loanPay}</b></div></div></div>`,
+    R:`<p class="sec-t">이렇게 읽어요</p>${pts([['💪',`월급의 <b>43.5%</b>를 저축할 만큼 자산형성 의지가 높아요.`],['🔒',`가족 지원 ${F.family}만 원과 학자금 상환 ${F.loanPay}만 원은 매달 빠지는 <b>고정 책임</b>이에요.`],['⚠️','소득이 끊기면 이 계획을 지키기 어려워요. 일경험 이후 공백을 줄이는 게 먼저예요.']])}
+      <p class="note">지금은 일경험 활동수당 기간이라 소득이 일정하지 않아요. 230만 원은 정규직 취업 후 예상 실수령액이에요.</p>`},
+  { eye:'자산·부채 상태표 · 단위 만 원',
+    L:`<div class="ab"><div class="lab"><span>자산</span><b>150</b></div>
+        <div class="track"><i data-w="${150/800*100}" style="background:#4C9BE8">현금성 150</i></div>
+        <div class="lab"><span>부채</span><b>740</b></div>
+        <div class="track"><i data-w="${700/800*100}" style="background:#E5484D">학자금대출 700</i><i data-w="${40/800*100}" style="background:#F08A24" title="카드 이월잔액 40">40</i></div></div>
+      <div class="netbox">순자산<b>−590만 원</b><small>자산 150 − 부채 740</small></div>`,
+    R:`<p class="sec-t">부채의 성격이 달라요</p>${pts([['🎓','<b>학자금대출 700</b><br>교육 투자에서 생긴 부채. 월 15만 원씩 계획적으로 상환'],['💳','<b>카드 이월잔액 40</b><br>소득 공백기에 생긴 소비성 부채. 수수료가 붙어 우선 정리 대상']])}
+      <p class="note">카드 이월잔액을 현금성 자산으로 갚으면 자산 110, 부채 700이 되어 순자산(−590만 원)은 그대로지만 수수료 부담과 재발 위험이 사라져요.</p>`},
+  { eye:'보고서 3단계 평가지표 · 첫 급여 전후 기준', wide:true,
+    L:`<div class="rgrid">${RATIOS.map(r=>`<div class="rtile"><div class="top"><b>${r.n}</b><span class="grade-b g-${r.g}">${r.gl}</span></div>
+        <div class="rv">${r.v}<small>${r.u}</small></div>
+        <div class="rt"><i class="g-${r.g}" data-w="${Math.min(100,r.v/r.max*100)}"></i>${r.mk!=null?`<span class="mk" style="left:${r.mk/r.max*100}%"><em>${r.mkl}</em></span>`:''}</div>
+        <small>${r.f}<br>기준 ${r.std}${r.sub?` · ${r.sub}`:''}</small></div>`).join('')}</div>
+      <p class="note">막대 위 말풍선이 기준값 위치예요. 출처: 한국FP협회 재무진단, 양세정 외(2013) 한국형 가계재무비율 가이드라인. 두 기준은 목적이 달라 구분해 참고했어요.</p>`},
+  { eye:'재무문제 우선순위',
+    L:`<p class="sec-t">해결 순서</p><ul class="prio"><li><span class="n">1</span><span><b>소득 확보</b><br>일경험 종료 후 공백을 줄이고 안정적인 정규직 소득 확보</span></li>
+      <li><span class="n">2</span><span><b>리볼빙 정리</b><br>카드 이월잔액 40만 원을 즉시 갚고 체크카드로 재발 방지</span></li>
+      <li><span class="n">3</span><span><b>비상자금 확보</b><br>첫 급여 후 4개월 차 390만 원(3개월분), 8개월 차 780만 원(6개월분)</span></li>
+      <li><span class="n">4</span><span><b>학자금 계획상환 · 목적별 자산형성</b><br>월 15만 원 기본상환을 유지하고, 비상자금 확보 후 목적저축으로 확대</span></li></ul>`,
+    R:`<p class="sec-t">SWOT</p><div class="swot"><div class="sw-s"><b>S 강점</b>경영지원 일경험, 부모님과 동거</div><div class="sw-w"><b>W 약점</b>소득 공백, 현금 110만 원, 리볼빙 이력</div>
+      <div class="sw-o"><b>O 기회</b>중소기업 취업 및 청년 정책의 선택지</div><div class="sw-t"><b>T 위협</b>채용 지연, 돌봄비 및 주거 독립 비용</div></div>`,
+    F:`<p class="sec-t">이번 퀘스트의 갈림길 ${STAGES.length}곳</p>
+      <div class="route">${STAGES.map((x,i)=>`<div><span class="ri">${x.icon}</span><b>${i+1}. ${x.short}</b></div>`).join('<span class="ra">→</span>')}</div>
+      <p class="note">퀘스트가 끝나면 2부에서 탐정단이 조사한 제도·상품 ${LIB.length}건과 A씨 맞춤 판정 ${CASES.length}건을 만나요.</p>`}
+  ];
+  const p=P[k], last=k===P.length-1;
+  $('stage').innerHTML=`<section class="brief">
+    <div class="bnav"><div class="stp">${BSTEPS.map((n,i)=>`<button data-s="${i}" class="${i===k?'on':i<k?'done':''}"><span class="n">${i<k?'✓':i+1}</span><span class="lb">${n}</span></button>`).join('')}</div>
+      <button class="lite-t" id="lite" aria-pressed="${briefLite}">${briefLite?'📖 자세히 보기':'⚡ 핵심만 보기'}</button></div>
+    <article class="bpanel ${briefLite?'lite':''}">
+      <header class="bp-h"><small>📊 A씨 상황 브리핑 ${k+1}/${P.length} · ${p.eye}</small><h2 class="disp">${BSTEPS[k]}</h2>
+        <p class="headline">💡 ${BKEY[k]}</p></header>
+      <div class="bp-b ${p.wide?'wide':''}"><div class="bp-l">${p.L}</div>${p.R?`<div class="bp-r">${p.R}</div>`:''}</div>
+      ${p.F?`<div class="bp-f">${p.F}</div>`:''}
+      <div class="bp-nav"><button class="btn sub" id="bprev">${k>0?'← 이전':'← 캐릭터'}</button>
+        <button class="btn ${last?'orange':''}" id="bnext">${last?'퀘스트 떠나기 →':'다음 →'}</button></div>
+    </article>
+  </section>`;
+  $('bprev').onclick=()=>k>0?brief(k-1):pickScreen();
+  $('bnext').onclick=()=>last?mapScreen():brief(k+1);
+  $('lite').onclick=()=>{briefLite=!briefLite;brief(k);};
+  document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>brief(+b.dataset.s));
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%'),60));
+  scrollTo({top:0});
+}
+
+function mapScreen(){
+  $('bar').hidden=false; $('book').hidden=s.log.length<2; hud();
+  const done=s.stamps.length, total=STAGES.length, finished=done===total;
+  const p=points(), tier=tierOf(p), maxP=total*2;
+  const STEP=112, TOP=50, xs=[50,24,72,30,70,26,66,40,50];
+  const nodes=[{x:50,y:TOP}];
+  for(let i=0;i<total;i++) nodes.push({x:xs[i+1],y:TOP+STEP*(i+1)});
+  nodes.push({x:50,y:TOP+STEP*(total+1)});
+  const H=nodes[nodes.length-1].y+60;
+  let d=`M${nodes[0].x} ${nodes[0].y}`;
+  for(let k=1;k<nodes.length;k++){const a=nodes[k-1],b=nodes[k];d+=` C${a.x} ${a.y+STEP*.55} ${b.x} ${b.y-STEP*.55} ${b.x} ${b.y}`;}
+  const at=nodes[done];
+  const nodeHTML=nodes.map((n,k)=>{
+    if(k===0) return `<div class="node" style="left:${n.x}%;top:${n.y}px"><div class="flag">🚩</div><div class="lab">출발</div></div>`;
+    if(k===nodes.length-1) return `<div class="node" style="left:${n.x}%;top:${n.y}px"><div class="flag">${finished?'🏆':'🔒'}</div><div class="lab">퀘스트 결산</div></div>`;
+    const i=k-1; const fresh=i===s.justGot;
+    return `<div class="node ${fresh?'press-wrap':''}" id="n${i}" style="left:${n.x}%;top:${n.y}px">${stampHTML(i,s.stamps[i])}<div class="lab">${STAGES[i].short}</div></div>`;
+  }).join('');
+  const side=at.x>50?-1:1;
+  $('stage').innerHTML=`<section class="mapsec">
+    <div class="grade"><small>A씨의 지금 등급</small><h2 class="disp">${tier.n}</h2></div>
+    <div class="tierbar"><i style="width:${p/maxP*100}%"></i><span class="tip" style="left:${p/maxP*100}%">현재 ${p}점</span></div>
+    <div class="tiers">${TIERS.map(t=>`<span><b>${t.n}</b>${t.p}점</span>`).join('')}</div>
+    <div class="card" style="text-align:center;padding:12px">모은 스탬프 <b>${s.stamps.filter(r=>r!=='bad').length}</b>개 · 지나온 길 <b>${done}</b> / ${total}</div>
+    <div class="map" style="height:${H}px">
+      <svg class="road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <path d="${d}" fill="none" stroke="var(--path)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"/>
+        <path d="${d}" fill="none" stroke="var(--card)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+      ${nodeHTML}
+      <div class="walker" id="walker" style="left:calc(${at.x}% + ${side*58}px);top:${at.y+30}px">${avatar(look(),mood())}</div>
+    </div>
+    <button class="btn ${finished?'orange':''}" id="next">${finished?'결산 보러 가기':done===0?'첫 여정 떠나기':'다음 여정 떠나기'}</button>
+    <button class="rel" id="rebrief" style="display:block;margin:14px auto 0">📊 A씨 상황 브리핑 다시 보기</button>
+  </section>`;
+  $('rebrief').onclick=()=>brief(0);
+  $('next').onclick=()=>finished?resultScreen():stageScreen(done);
+  const tgt=s.justGot>=0?$('n'+s.justGot):null;
+  s.justGot=-1;
+  if(tgt) setTimeout(()=>tgt.scrollIntoView({behavior:'smooth',block:'center'}),80); else scrollTo({top:0});
+}
+
+/* ===== 화면: 스테이지 ===== */
+function stageScreen(i){
+  s.i=i; cur=STAGES[i]; $('book').hidden=false; hud();
+  const title=typeof cur.title==='function'?cur.title():cur.title;
+  let h=`<section class="scene"><div class="cols"><div class="col">
+    <div class="scene-top"><span class="tag">스테이지 ${i+1} · ${cur.when}</span>
+      <div class="who">${avatar(look(),mood())}</div>${cur.type==='slip'
+        ?`<div class="say">월급 받기 전에 돈 쓰는 순서부터 기억하자!<br><button class="more" id="more" aria-expanded="false">더보기 ▾</button></div>`
+        :`<div class="prop">${cur.icon}</div>`}</div>
+    ${cur.type==='slip'?`<div class="card rulebox" id="rulebox" hidden><b>📒 돈 쓰는 순서</b><ol>${PRINCIPLES.map(p=>`<li>${p}</li>`).join('')}</ol><p class="note">원칙 노트에 저장했어요. 위쪽 📒 버튼으로 언제든 다시 볼 수 있어요.</p></div>`:''}
+    <h2 class="disp">${title}</h2>${cur.body()}`;
+  h+=`</div><div class="col">`;
+  if(cur.type==='slip') h+=slipHTML();
+  else h+=`<p class="ask">✋ A씨는 어떻게 할까?</p><div class="choices">`+cur.choices().map((c,k)=>`<button class="ch" data-k="${k}" ${c.disabled?'disabled':''}><strong>${c.t}</strong><em>${c.d}</em>${c.policy&&ch().id==='info'?'<br><span class="radar">💡 정책 레이더 반응</span>':''}</button>`).join('')+`</div>`;
+  h+=`<div id="fbox"></div></div></div></section>`;
+  $('stage').innerHTML=h;
+  if(cur.type==='slip'){
+    if(!s.noteOn){s.noteOn=true;s.noteNew=true;hud();}
+    $('more').onclick=()=>{const r=$('rulebox'),o=r.hidden;r.hidden=!o;$('more').textContent=o?'접기 ▴':'더보기 ▾';$('more').setAttribute('aria-expanded',o);};
+    bindSlip();
+  }
+  else document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  scrollTo({top:0});
+}
+function choose(k){
+  const c=cur.choices()[k];
+  document.querySelectorAll('.ch').forEach(b=>b.disabled=true);
+  const before=s.stress; c.fx();
+  if(ch().id==='pos' && s.stress>before) s.stress=before+Math.ceil((s.stress-before)/2);
+  s.stress=Math.max(0,Math.min(100,s.stress));
+  settle(c.ok,c.fb);
+}
+function settle(ok,text){
+  if(ok==='bad'){ s.hearts--; s.misses.push(text); }
+  s.stamps[s.i]=ok; s.justGot=s.i;
+  const head={good:['스탬프 획득!','선명한 스탬프를 받았어요'],mid:['스탬프 획득','조금 흐린 스탬프예요'],bad:['하트 −1','금이 간 스탬프를 받았어요']}[ok];
+  const last=s.hearts<=0;
+  $('fbox').innerHTML=`<div class="fb ${ok}"><div class="fb-h">${stampHTML(s.i,ok,'press')}<div><b>${head[0]}</b><small>${head[1]}</small></div></div>
+    <div class="fb-b">${text}</div></div>
+    <button class="btn ${last?'orange':''}" id="next">${last?'여정 결과 보기':'여정 지도로'}</button>`;
+  hud(true);
+  $('next').onclick=()=>{ if(last){s.over=true;resultScreen();} else mapScreen(); };
+  $('next').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* 급여명세서 퀴즈 */
+let qi=0;
+const fmt=n=>n.toLocaleString('ko-KR');
+function slipHTML(){
+  qi=0; s.wrong=0;
+  return `<div class="qbox" id="qbox"></div>
+  <div class="slip"><div class="slip-h"><b>2026년 ○월 급여명세서</b><span>A씨</span></div>
+  ${cur.rows.map(r=>`<button class="sr ${r.cls||''}" data-k="${r.k}"><span>${r.name}</span><span>${fmt(r.amt)}원</span></button>`).join('')}</div>
+  <p class="note">※ 공제 금액은 이해를 돕기 위한 가안 수치예요. 2026년 요율로 검증이 필요해요.</p>
+  <div id="expbox"></div>`;
+}
+function showQ(){
+  const q=cur.qs[qi];
+  $('qbox').innerHTML=`<small>문제 ${qi+1} / ${cur.qs.length}</small><p>${q.q}</p>`;
+  $('expbox').innerHTML='';
+}
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2400);}
+function bindSlip(){
+  showQ(); let lock=false;
+  document.querySelectorAll('.sr').forEach(r=>r.onclick=()=>{
+    if(lock||qi>=cur.qs.length) return;
+    const q=cur.qs[qi];
+    if(r.dataset.k===q.a){
+      lock=true; r.classList.add('hit');
+      $('expbox').innerHTML=`<div class="exp">⭕ ${q.e}</div><button class="btn" id="qnext">${qi===cur.qs.length-1?'명세서 다 읽었다!':'다음 문제'}</button>`;
+      $('qnext').onclick=()=>{
+        qi++; lock=false;
+        if(qi<cur.qs.length){ showQ(); $('qbox').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+        $('qbox').innerHTML='<small>완료</small><p>급여명세서 읽기 끝!</p>'; $('expbox').innerHTML='';
+        const w=s.wrong, ok=w===0?'good':w===1?'mid':'bad';
+        settle(ok, ok==='good'?'급여명세서를 완벽하게 읽었어요. 세전과 실수령의 차이를 알면 월급 계획이 정확해져요.'
+          : ok==='mid'?'한 번 헷갈렸지만 핵심은 잡았어요. 월급 계획은 언제나 실지급액 기준으로!'
+          : `${w}번 틀렸어요. 연봉 계약서 숫자가 아니라 공제 후 실지급액이 월급 계획의 출발점이에요.`);
+      };
+      $('qnext').scrollIntoView({behavior:'smooth',block:'center'});
+    } else {
+      r.classList.remove('no'); void r.offsetWidth; r.classList.add('no');
+      if(ch().id==='plan' && !s.forgiven){ s.forgiven=true; toast('⭐ 원칙 노트 마스터 발동! 이번 실수는 봐줄게요'); }
+      else { s.wrong++; toast(`틀렸어요 (실수 ${s.wrong}번)`); }
+    }
+  });
+}
+
+/* 상단 바 */
+let homeHinted=false;
+function homeHint(barId){
+  if(homeHinted) return; homeHinted=true;
+  setTimeout(()=>{const b=$(barId).querySelector('.homebtn'); if(!b||$(barId).hidden) {homeHinted=false;return;}
+    b.classList.add('pulse'); const tip=document.createElement('span'); tip.className='hometip';
+    tip.innerHTML='<b>🏠 목차</b>를 누르면 언제든 처음 메뉴로 돌아가 ②탐정단, ③자료실로 갈 수 있어요.'; b.appendChild(tip);
+    const off=()=>{tip.remove();b.classList.remove('pulse');}; setTimeout(off,6000); tip.onclick=e=>{e.stopPropagation();off();};
+  },400);
+}
+function hud(flash){
+  homeHint('bar');
+  $('mini').innerHTML=avatar(look(),mood());
+  $('hearts').innerHTML=[0,1,2].map(i=>`<span class="${i>=s.hearts?'lost':''}">❤️</span>`).join('');
+  $('scount').textContent=`스탬프 ${s.stamps.length} / ${STAGES.length}`;
+  $('notebtn').hidden=!s.noteOn; $('notedot').hidden=!s.noteNew;
+  const set=(id,v)=>{const m=$(id),b=m.querySelector('b'); if(flash&&b.textContent!==v){m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash');} b.textContent=v;};
+  set('m-cash',won(s.cash)); set('m-emerg',won(s.emerg)); set('m-debt',won(s.loan+s.rev)); set('m-stress',String(s.stress));
+  $('m-stress').querySelector('i').style.width=s.stress+'%';
+  $('ledger').innerHTML=s.log.map(r=>`<tr><td>${r.when}</td><td>${r.memo}</td><td class="o">${r.out?r.out.toLocaleString('ko-KR'):''}</td><td class="i">${r.inn?r.inn.toLocaleString('ko-KR'):''}</td><td>${r.bal.toLocaleString('ko-KR')}</td></tr>`).join('');
+}
+
+/* ===== 화면: 결산 ===== */
+function resultScreen(){
+  $('bar2').hidden=true; $('bar').hidden=false; $('book').hidden=false; hud();
+  const leak=(3-Math.max(0,s.hearts))*15+(s.rev>0?10:0);
+  const monthly=Math.max(0,SET.save-leak);
+  const now=s.cash+s.emerg+s.sav;
+  const sim=m=>{let b=Math.max(0,s.loan),extra=0;for(let k=1;k<m;k++){if(b>0){const due=b*(1+LOAN_RATE/12),pay=Math.min(SET.loanPay,due);b=due-pay;extra+=SET.loanPay-pay;if(b<1e-9)b=0;}else extra+=SET.loanPay;}return {b,extra};};
+  const at=m=>now+monthly*(m-1)+sim(m).extra;
+  const loanAt=m=>sim(m).b;
+  const plan={1:140,36:3640,60:6215};
+  const P=[[1,'첫 급여'],[36,'3년'],[60,'5년']];
+  const mine=m=>m===0?now:at(m);
+  const max=Math.max(...P.map(([m])=>Math.max(plan[m],mine(m))));
+  const debt3=loanAt(36)+s.rev, a3=at(36), burden=a3>0?(debt3/a3*100):0;
+  const p=points(), tier=tierOf(p);
+  const title=s.over?'여정 중단':tier.n;
+  const msg=s.over?'하트를 모두 잃었어요. 아래 놓친 포인트를 보고 다시 도전해 보세요.'
+    :{새싹:'여러 번 흔들렸어요. 놓친 포인트를 꼭 확인해 보세요.',여행자:'큰 흐름은 지켰지만 아쉬운 순간이 있었어요.',탐험가:'대부분의 갈림길에서 좋은 선택을 했어요.',개척자:'공백 대비, 부채 정리, 월급 배분, 비상금까지 보고서의 흐름대로 해냈어요.'}[tier.n];
+  $('stage').innerHTML=`<section class="resgrid">
+    <div class="res-top"><small>${ch().emoji} ${ch().type} A씨의 ${s.over?'퀘스트':'퀘스트 등급'}</small>
+      <h2 class="disp" style="color:${s.over?'var(--red)':'var(--green-d)'}">${title}</h2>
+      <div class="who">${avatar(look(),s.over?'sad':s.hearts>=2?'happy':'flat')}</div></div>
+    <p style="margin-top:14px">${msg}</p>
+    <div class="card"><b class="disp" style="font-size:20px;font-weight:400">모은 스탬프 (${p}점)</b>
+      <div class="shelf">${STAGES.map((_,i)=>stampHTML(i,s.stamps[i],'sh')).join('')}</div></div>
+    ${s.over?'':`<div class="card"><b class="disp" style="font-size:20px;font-weight:400">A씨의 금융자산 로드맵</b>
+      <p class="hint">보고서 계획(월 ${SET.save}만 원 저축)과 내 플레이 결과를 비교해요. 단위 만 원</p>
+      <div class="proj">${P.map(([m,l])=>`<div class="col"><div class="bars">
+        <i class="plan" data-h="${plan[m]/max*100}" title="보고서 ${plan[m]}"></i><i class="me" data-h="${mine(m)/max*100}" title="내 플레이 ${mine(m)}"></i></div><span>${l}</span></div>`).join('')}</div>
+      <div class="leg2"><span><i style="background:var(--line)"></i>보고서 계획</span><span><i style="background:var(--green)"></i>내 플레이</span></div>
+      <div class="tbl" style="margin-top:8px"><table style="min-width:0"><thead><tr><th>시점</th><th>보고서</th><th>내 플레이</th></tr></thead>
+        <tbody>${P.map(([m,l])=>`<tr><td>${l}</td><td>${plan[m].toLocaleString('ko-KR')}</td><td>${Math.round(mine(m)).toLocaleString('ko-KR')}</td></tr>`).join('')}</tbody></table></div>
+      <div class="cmp">
+        <div><span>3년 후 학자금 잔액</span><b>${won(loanAt(36))}</b></div>
+        <div><span>카드 이월잔액</span><b style="color:${s.rev>0?'var(--red)':'var(--green-d)'}">${won(s.rev)}</b></div>
+        <div><span>부채/자산 비율</span><b>636.4% → ${burden.toFixed(1)}%</b></div>
+        <div><span>월 저축 여력</span><b>${monthly}만</b></div>
+      </div>
+      <p class="note">예금이자·투자수익·물가는 제외하고, 학자금대출은 연 1.7% 가정으로 계산했어요(보고서 표19와 같은 기준). 보고서 금액은 목적자금을 쓰기 전 기준이에요. 실수할수록 매달 새는 돈이 늘어나는 모델이라, 하트를 잃으면 저축 여력이 줄어요.</p></div>`}
+    ${s.misses.length?`<div class="card"><b class="disp" style="font-size:20px;font-weight:400">놓친 포인트</b><ul class="list">${s.misses.map(m=>`<li>${m}</li>`).join('')}</ul></div>`:''}
+    <div class="card"><b class="disp" style="font-size:20px;font-weight:400">나도 알아보기</b>
+      <ul class="list">
+        <li>내 카드 명세서에 결제비율 약정이나 이월 잔액이 있나요?</li>
+        <li>내 가계수지지표(월 지출 ÷ 월 소득)는 50% 이하인가요?</li>
+        <li>바로 쓸 수 있는 비상금이 월 지출의 3개월분 있나요?</li>
+        <li>관심 있는 정책의 2026년 공식 요건을 확인했나요?</li>
+      </ul></div>
+    <div class="card" style="text-align:center"><span class="part">2부</span>
+      <p class="disp" style="font-size:22px;margin:8px 0 2px">첫걸음 탐정단</p>
+      <p class="hint">여정을 마친 A씨에게 사건 파일 ${CASES.length}건이 도착했어요. 탐정단이 조사한 제도 ${LIB.length}건도 함께 볼 수 있어요.</p>
+      <button class="btn orange" id="to2">2부 시작하기</button></div>
+    <button class="btn" id="again" style="background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)">다시 여정 떠나기</button>
+    <button class="homebtn big" id="reshome">🏠 목차로 돌아가기</button>
+  </section>`;
+  $('again').onclick=()=>{reset();pickScreen();};
+  $('reshome').onclick=home;
+  $('to2').onclick=p2Office;
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('[data-h]').forEach(e=>e.style.height=Math.max(2,e.dataset.h)+'%'),60));
+  scrollTo({top:0});
+}
+
+/* ===================== 2부: 첫걸음 탐정단 ===================== */
+const PROFILE=[
+  {k:'age', t:'만 25세'},
+  {k:'region', t:'경기도 수원시, 부모님과 동거'},
+  {k:'family', t:'4인 가구 첫째, 아버지 돌봄 분담'},
+  {k:'job', t:'미래내일 일경험 참여 중 (종료 후 정규직 목표)'},
+  {k:'move', t:'대중교통으로 출퇴근'},
+  {k:'income', t:()=>`일경험 활동수당 / 취업 후 예상 월 ${SET.pay}만 원`}
+];
+const CASES=[
+  {no:'사건 001', rel:'counsel', cat:'금융', name:'청년미래적금', ex:'정부기여금 + 비과세 청년 적금', sum:'3년 만기로 목돈을 모으면 정부기여금과 비과세 혜택이 붙는 적금.',
+   conds:[{t:'나이: 만 19~34세',k:'age',r:'ok'},{t:'개인소득·가구소득 요건',k:'income',r:'check'},{t:'모집 시기: 2026년 2차 모집(10/7~10/16) 마감, 다음 일정 미정',k:null,r:'check'}],
+   ans:'check', why:'나이는 맞지만 소득 요건은 공고와 대조해야 하고, 다음 모집 일정도 아직 정해지지 않았어요.',
+   verify:'AI(Claude)가 “6월·12월 모집”이라고 답했지만, 금융위원회 공지사항으로 확인해 2차 모집 마감·다음 일정 미정으로 바로잡았어요.'},
+  {no:'사건 002', rel:'hrd', cat:'훈련', name:'국민내일배움카드', ex:'직업훈련비 지원 카드', sum:'직무 역량을 키우는 훈련 과정의 수강료를 지원하는 카드.',
+   conds:[{t:'구직자·재직자 모두 발급 가능',k:'job',r:'ok'},{t:'공무원 등 일부 제외 대상에 해당하지 않을 것',k:'job',r:'ok'}],
+   ans:'yes', why:'일경험 중에도, 끝난 뒤 구직 중에도 쓸 수 있어요. 재무·회계 자격 준비 과정을 찾아보기 좋아요.'},
+  {no:'사건 003', rel:'kuji', cat:'일자리', name:'국민취업지원제도', ex:'구직촉진수당 + 취업 지원', sum:'구직자에게 수당과 취업상담·알선을 지원하는 제도.',
+   conds:[{t:'청년 특례: 만 18~34세',k:'age',r:'ok'},{t:'중위소득 120% 이하, 재산 5억 원 이하',k:'income',r:'check'},{t:'미취업 상태로 구직 중일 것',k:'job',r:'check'}],
+   ans:'check', why:'지금은 일경험 참여 중이지만, 일경험이 끝나고 미취업 상태로 구직하면 청년 특례로 검토할 수 있어요. 가구소득·재산 요건과 중복참여 제한은 확인이 필요해요.'},
+  {no:'사건 004', rel:'kpass', cat:'교통', name:'K-패스', ex:'대중교통비 환급', sum:'대중교통 이용금액의 일부를 돌려주는 교통카드 제도.',
+   conds:[{t:'청년: 만 19~34세',k:'age',r:'ok'},{t:'월 15회 이상 대중교통 이용',k:'move',r:'ok'}],
+   ans:'yes', why:'대중교통으로 출퇴근하면 청년 환급률이 적용돼요. 한시 상향된 환급률은 현재 적용 여부를 확인해야 해요.'},
+  {no:'사건 005', rel:'#verify', cat:'금융', name:'청년도약계좌', ex:'청년 자산형성 계좌', sum:'청년의 중장기 자산형성을 돕던 정책 계좌.',
+   conds:[{t:'나이: 만 19~34세',k:'age',r:'ok'},{t:'신규 가입 가능 여부',k:null,r:'no'}],
+   ans:'no', why:'나이는 맞지만 지금은 신규 가입을 받지 않는 운영 종료 상품이에요.',
+   verify:'퓨봇(AI)이 추천했지만 확인해 보니 신규 가입이 불가능해 추천 목록에서 삭제했어요.'},
+  {no:'사건 006', rel:'#verify', cat:'복지', name:'경기도 청년기본소득', ex:'경기도 청년 대상 지원', sum:'경기도에 사는 청년에게 지급하는 기본소득.',
+   conds:[{t:'경기도 거주',k:'region',r:'ok'},{t:'연령: 만 24세 대상',k:'age',r:'no'}],
+   ans:'no', why:'경기도 거주는 맞지만 만 24세 대상이라, 만 25세인 A씨는 연령 요건을 충족하지 못해요.',
+   verify:'퓨봇(AI) 추천 목록에 있었지만 연령 요건을 확인하고 삭제했어요.'},
+  {no:'사건 007', rel:'#verify', cat:'주거', name:'수원시 청년 월세 지원', ex:'청년 월세 부담 완화', sum:'월세로 사는 청년의 주거비 부담을 덜어주는 지원.',
+   conds:[{t:'수원시 거주',k:'region',r:'ok'},{t:'무주택 독립 거주(월세 계약)',k:'region',r:'no'}],
+   ans:'no', why:'수원시에 살지만 부모님과 동거 중이라 월세 지원 대상이 아니에요. 나중에 독립하면 다시 검토할 수 있어요.',
+   verify:'퓨봇(AI) 추천 목록에 있었지만 부모님 동거 조건을 확인하고 삭제했어요.'},
+  {no:'사건 008', rel:'care', cat:'복지', name:'가족돌봄청년 지원', ex:'돌봄 부담 완화', sum:'아픈 가족을 직접 돌보는 청년의 부담을 덜어주는 지원.',
+   conds:[{t:'청년 연령일 것',k:'age',r:'ok'},{t:'가족을 직접 돌보고 있을 것',k:'family',r:'ok'},{t:'돌봄 정도·가구소득 요건',k:'income',r:'check'}],
+   ans:'check', why:'돌봄을 분담하는 건 맞지만, 실제 돌봄 정도와 가구 상황이 요건에 맞는지는 확인이 필요해요.'}
+];
+const LIB=[{"id": "p01","cat": "교육·직업훈련","org": "교육부 고등평생정책실","name": "한국형 온라인 공개강좌(K-MOOC)","kw": "교육지원","sub": "교육비지원","one": "대학, 연구기관 등이 제작한 우수한 강좌를 온라인 플랫폼으로 제공","desc": "대학, 연구기관 등이 제작한 우수한 강좌를 온라인 플랫폼으로 제공","ben": "대학, 공공기관 등이 개발한 온라인 강좌를 K-MOOC 플랫폼에 탑재하고, 모든 국민에게 무료 개방하여 누구나 학습할 수 있도록 지원","who": "","limit": "","how": "","review": "","docs": "","when": "2015년~계속","etc": "","url": "https://www.kmooc.kr/","rec": 0},{"id": "p02","cat": "금융·복지·문화","org": "금융위원회","name": "청년 자금지원을 위한 햇살론유스 운영","kw": "대출","sub": "취약계층 및 금융지원","one": "저소득 청년층을 위한 보증부대출","desc": "저소득 청년층을 위한 보증부대출","ben": "대학생·청년층의 금융애로를 해소하고 향후 제도권 금융으로 안착할 수 있도록 지원","who": "","limit": "","how": "서민금융진흥원 앱에서 보증신청을 먼저 진행한 뒤, 협약은행에서 대출신청·실행을 진행\n(상세사항은 서민금융진흥원 홈페이지 참조)","review": "","docs": "","when": "상시진행","etc": "","url": "https://www.kinfa.or.kr/financialProduct/hessalLoanYoos.do","rec": 0},{"id": "p03","cat": "금융·복지·문화","org": "금융위원회","name": "청년 미래이음 대출","kw": "대출","sub": "취약계층 및 금융지원","one": "고졸자·미취업자 등 청년의 사회진입 준비자금을 지원하는 미소금융 청년상품","desc": "고졸자·미취업자 등 청년의 사회진입 준비자금을 지원하는 미소금융 청년상품","ben": "➊ (지원대상) 사회 진입을 위한 자금이 필요한 미취업 또는 취업초기 청년*\n* (개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자) & [34세 이하&취·창업 1년 이내]\n➋ (대출·상환조건) 금리 年 4.5%\n대출한도 최대 500만원 /거치 6년, 상환 5년 이내 원리금분할상환\n➌ (대출심사) 미취업 또는 취업초기 청년인 만큼 현재의 상환능력보다는 자금용도*·상환의지에 중점을 두어 심사\n* 취업(자격증 취득 등)자금, 창업자금, (취업 후) 초기 정착자금 등","who": "소득: 명시적 소득요건은 없으나, 차상위계층 이하 등 저소득 청년 대상 지원","limit": "","how": "","review": "","docs": "","when": "상시","etc": "","url": "https://www.kinfa.or.kr/financialProduct/youngFutureLinkLoan.do","rec": 0},{"id": "p04","cat": "교육·직업훈련","org": "교육부 고등평생정책실 평생교육지원관","name": "취업 후 상환 학자금대출_생활비대출","kw": "대출","sub": "교육비지원","one": "학자금 지원 8구간 이하* 학부생(만35세 이하) 및 학자금 지원 6구간 이하 대학원생(만40세 이하)에게 학자금(…","desc": "학자금 지원 8구간 이하* 학부생(만35세 이하) 및 학자금 지원 6구간 이하 대학원생(만40세 이하)에게 학자금(생활비)을 대출해주고, 취업 등 소득이 발생한 시점부터 소득수준에 따라 원리금을 상환하는 제도\n*9구간 중 긴급생계곤란자는 지원 가능","ben": "교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점은행제 교육기관, 외국대학 제외)이 학기 중 필요한 숙식비, 교재비, 교통비 등을 위해 학기당 200만원('26년 2학기 기준)까지 대출 가능하며, 취업 등 소득이 발생한 시점부터 소득수준에 따라 원리금을 상환하는 제도","who": "소득: 학부생 학자금지원8구간 이하(긴급생계곤란자는 9구간 이하), 대학원생 학자금지원6구간이하\n학부생 만35세 이하(선취업 후학습자의 경우 만45세까지)\n대학원생 만40세이하까지 지원 가능\n직전학기 12학점 이상 이수(또는 소속대학의 학기당 최소 이수학점 이상 이수)","limit": "2026학년도 2학기 취업 후 상환 학자금대출의 자격요건 등에 관한 고시 제9조에 따른 대출제한 대상","how": "한국장학재단 누리집 및 모바일 앱에서 신청\n1. 대출준비 : 학자금대출 신청을 위해 본인 명의의 전자서명수단 발급\n2. 대출신청 : 일반/취업후/농촌 학자금대출 신청서 작성\n3. 금융교육 : 학자금대출 신청 시 온라인 금융교육 이수(필수)\n4. 신청완료 : 학부생 및 학자금지원구간 산정에 동의한 대학원생의 경우 학자금 지원구간 확인을 위해 가구원 정보제공 동의 필요\n5. 서류제출 : 학자금 지원구간 파악을 위한 가족정보 관련 서류 제출(필요 시 제출)\n6. 대출승인 : 대출심사 결과 확인 및 심사요건미달자 특별승인\n7. 대출실행 : 전자서명을 통해 등록금/생활비 대출금 개별 지급실행","review": "","docs": "○ 개인(신용)정보 수집·이용·제공 및 조회 동의서\n○ 학자금 지원 소득·재산 확인 정보제공 동의","when": "","etc": "","url": "https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_01_01","rec": 0},{"id": "p05","cat": "교육·직업훈련","org": "교육부 고등평생정책실 평생교육지원관","name": "취업 후 상환 학자금대출_등록금대출","kw": "대출","sub": "교육비지원","one": "학부생(만35세 이하) 및 대학원생(만40세 이하)에게 학자금(등록금)을 대출해주고, 취업 등 소득이 발생한 시점부…","desc": "학부생(만35세 이하) 및 대학원생(만40세 이하)에게 학자금(등록금)을 대출해주고, 취업 등 소득이 발생한 시점부터 소득수준에 따라 원리금을 상환하는 제도","ben": "교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점은행제 교육기관, 외국대학 제외)에게 대출 심사요건을 충족할 경우, 변동금리 연 1.7%('26년 2학기 기준) 대출금리로 대출금액 총 한도 내 등록금 대출 지원\n※ 소득금액이 상환기준소득금액 이하일 경우 원리금 상환 유예, 초과 시 의무상환 개시","who": "학부생 만35세 이하(선취업 후학습자의 경우 만45세까지)\n대학원생 만40세이하까지 지원 가능\n직전학기 12학점 이상 이수(또는 소속대학의 학기당 최소 이수학점 이상 이수)","limit": "2026학년도 2학기 취업 후 상환 학자금대출의 자격요건 등에 관한 고시 제9조에 따른 대출 제한 대상","how": "한국장학재단 누리집 및 모바일 앱에서 신청\n1. 대출준비 : 학자금대출 신청을 위해 본인 명의의 전자서명수단 발급\n2. 대출신청 : 일반/취업후/농촌 학자금대출 신청서 작성\n3. 금융교육 : 학자금대출 신청 시 온라인 금융교육 이수(필수)\n4. 신청완료 : 학부생 및 학자금지원구간 산정에 동의한 대학원생의 경우 학자금 지원구간 확인을 위해 가구원 정보제공 동의 필요\n5. 서류제출 : 학자금 지원구간 파악을 위한 가족정보 관련 서류 제출(필요 시 제출)\n6. 대출승인 : 대출심사 결과 확인 및 심사요건미달자 특별승인\n7. 대출실행 : 전자서명을 통해 등록금/생활비 대출금 개별 지급실행","review": "","docs": "자세한 내용은 한국장학재단 홈페이지 참조","when": "","etc": "","url": "https://www.kosaf.go.kr/ko/tuition.do?pg=tuition04_01_01","rec": 0},{"id": "p06","cat": "주거","org": "국토교통부","name": "청년 주택드림 디딤돌 대출","kw": "대출,주거지원","sub": "전월세 및 주거급여 지원","one": "청년의 주거사다리 지원을 위해 청년 주택드림 통장으로 청약 당첨 시 주택구입자금을 대출","desc": "청년의 주거사다리 지원을 위해 청년 주택드림 통장으로 청약 당첨 시 주택구입자금을 대출","ben": "□ 대출금리 : 2.4% ~ 4.15%\n□ 대출한도 : 다음 중 작은 금액으로 산정\n- 미혼 3억원, 신혼 4억원 이내(LTV 70%, 생애최초 주택구입자는 LTV 80%, DTI 60% 이내)\n- 분양가격 이내로 하되, 대출총액은 (본건 내집마련 디딤돌 대출 + 국민주택건설자금 + 중도금대출 + 기금대출)은 매매가격 초과 불가\n- 대출금액 = [(담보주택 평가액 × LTV) – 선순위채권 – 임대보증금 및 최우선변제소액임차보증금]\n□ 대출기간 : 10년, 15년, 20년, 30년(연소득 4천만원 이하는 만기 40년 이용 가능)(거치 1년 또는 비거치)","who": "대출 대상주택*을 구입하고자 하는 자로서 아래의 요건을 모두 충족하는 자\n* 대상주택 : 주거 전용면적이 85㎡(수도권을 제외한 도시지역이 아닌 읍 또는 면 지역 100㎡) 이하 주택으로, 대출 접수일 현재 담보주택의 평가액이 6억원 이하인 주택\n□ 청년 주택드림 통장 청약 당첨자\n입주자모집공고일 이전 보유한 청년 주택드림 통장으로 청약 당첨(당첨시 만39세 이하)되어 분양계약을 체결하고,\n아래 조건을 모두 충족하여 청년 주택드림 통장과 연계하여 디딤돌 대출을 신청하는 자 (상속, 증여, 재산분할로 주택을 취득하는 경우 불가)\n가. 청년 주택드림 통장 가입일(전환일)로부터 대출접수일까지 1년 이상 가입\n나. 대출접수일 기준 1천만원 이상 납입\n(단, 월 납입실적은 최대 100만원까지만 인정하며, 담보목적물(해당주택)의 계약금 납입 목적으로 1회에 한하여 청년 주택드림 통장 납입금액을 인출한 경우에는 대출접수일 기준 1천만원 이상 잔고가 확인되어야 함)\n<청년 주택드림 통장 월 납입실적 예외사항>\n(1) 후분양 등의 사유로 월 100만원 납입만으로는 1천만원 이상 납입요건 충족이 어려운 경우 부족분만큼 대출 신청 전 일시납하는 금액 인정\n(2) 종합저축에서 청년 주택드림 통장으로 전환가입한 경우 기존 통장의 잔고는 최대 500만원까지 인정(단, 청년우대형 종합저축에서 청년 주택드림 통장으로 전환된 경우 기존 잔고 모두 인정)\n(3) 청년도약계좌, 청년희망적금, 군장병 내일적금 등 만기 일시납액을 청년 주택드림 통장으로 예치한 경우 최대 500만원까지 인정\n(4) 이 기준에서 달리 정하고 있지 않은 사항에 대해서는 별도로 정한 지침에 따름\n□ 세대주 : 대출접수일 현재 민법상 성년인 세대주\n□ 무주택 : 세대주를 포함한 세대원 전원이 무주택인 자\n- 분양권 및 조합원 입주권도 주택 보유로 간주\n□ 중복대출 금지 : 주택도시기금대출 및 은행재원 주택담보대출 미이용자 등\n- (주택도시기금대출) 성년인 세대원 전원이 기금 대출을 이용 중이면 대출 불가\n단, 기금의 전세자금 대출을 받은 경우에는 실행일 당일 상환조건부로 대출 가능\n- (주택담보대출) 차주 및 배우자(결혼예정 또는 분리된 배우자 포함)가 다른 목적물로 주택담보(중도금)대출을 이용 중이면 대출 불가\n□ 소득 : 미혼인 경우 연간 총소득 7천만원, 신혼가구인 경우 대출신청인과 배우자의 합산 총소득이 연간 1억원 이하인 자\n□ 자산 : 대출신청인 및 배우자의 합산 순자산 가액이 통계청에서 발표하는 최근년도 가계금융복지조사의 ‘소득 5분위별 자산 및 부채현황’ 중 소득 4분위 전체가구 평균값 이하(십만원 단위에서 반올림)인 자→2026년도 기준 5.11억원\n□ 신용도 : 아래 요건을 모두 충족하는 자\n- 신용정보회사의 개인신용평가가 일정점수 이상인 경우\n- 신청인이 한국신용정보원 “신용정보관리규약”에서 정하는 아래의 신용정보 및 해제 정보가 남아있는 경우 대출 불가능\n1) 연체, 대위변제·대지급, 부도, 관련인 정보\n2) 금융질서문란정보, 공공기록정보, 특수기록정보\n3) 신용회복지원등록정보\n- 그 외, 부부에 대하여 대출취급기관 내규로 대출을 제한하고 있는 경우에는 대출 불가능","limit": "","how": "□ 신청시기 : 소유권이전등기를 하기 전에 신청. 단, 소유권이전등기를 한 경우에는 이전등기 접수일로부터 3개월 이내까지 신청\n□ 신청방법\n○ 온라인 신청 : 기금e든든 홈페이지(https://enhuf.molit.go.kr)\n- 이용 가능 은행 : 우리, 신한, 국민, 농협, 하나은행\n○ 은행 방문 신청 : 기금 수탁은행인 우리, 신한, 국민, 농협, 하나은행에서 가능\n- 이용 가능 지점은 은행 상황에 따라 다를 수 있습니다.","review": "자산심사 관련 자세한 사항은 기금포탈 [고객서비스]-[자산심사 및 금리안내]-[자산 심사 안내]*를 참고\n* https://nhuf.molit.go.kr/FP/FP08/FP0813/FP081301.jsp?id=20&mode=S¤tPage=1&articleId=1160","docs": "","when": "상시","etc": "□ 대출 심사 관련한 상담 : 주택도시보증공사 콜센터 1566-9009 및 기금 수탁은행 지점\n□ 자산 심사 관련한 상담 : 자산심사 전용 상담센터 1551-3119 및 심사 진행 중 안내된 담당자 번호","url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030901.jsp","rec": 0},{"id": "p07","cat": "주거","org": "국토교통부","name": "청년전용 저리대출상품 운영","kw": "대출,주거지원,중소기업","sub": "전월세 및 주거급여 지원","one": "전세자금이 부족한 청년들에게 청년전용 버팀목 전세자금을 대출","desc": "전세자금이 부족한 청년들에게 청년전용 버팀목 전세자금을 대출","ben": "□ 대출금리 : 연 2.2~3.3%\n※ 지방소재 주택은 0.2%p 인하\n□ 대출한도\n○ 호당대출한도: 1.5억원 이하(단, 만25세미만 단독세대주인 경우 1.2억원 이하)\n○ 소요자금에 대한 대출비율\n- 신규계약 : 전세금액의 80% 이내\n- 갱신계약 : 증액금액 이내에서 증액 후 총 보증금의 80% 이내\n□ 대출기간 : 최초 2년(최장 10년 이용가능)\n○ 주택도시보증공사 전세금안심대출 보증서 : 최대 2년 1개월(최장 10년 5개월 가능)","who": "□ 대상주택\n○ 임차 전용면적: 임차 전용면적 85㎡ 이하 주택(주거용 오피스텔 포함) 및 채권양도협약기관 소유의 기숙사(호수가 구분되어 있고 전입신고가 가능한 경우에 한함)\n(단, 만25세미만 단독세대주인 경우 60㎡ 이하 주택)\n※ 단, 쉐어하우스(채권양도협약기관 소유주택에 한함)에 입주하는 경우 예외적으로 면적 제한 없음","limit": "","how": "□ 기금 e든든 사이트(enhuf.molit.go.kr) 및 은행 영업점에 방문하여 신청접수\n□ 전화상담이 필요한 경우 담당자한테 문의\n- 대출 심사 관련한 상담 우리은행(1599-0800), 국민은행(1599-1771), 하나은행(1599-1111), 신한은행(1599-8000), 농협은행(1599-1771), iM뱅크(1566-5050), 부산은행(1800-1333)\n- 자산 심사 관련한 상담 주택도시보증공사 콜센터 1566-9009","review": "","docs": "","when": "상시","etc": "□ 유의사항\n○ 대출 취급 후 주택취득이 확인된 경우에는 본 대출금을 상환하여야 함\n○ 주택도시보증공사 보증서를 담보로 취급된 대출의 경우 추가대출 불가(전체 수탁은행) 및 대출이용기간 중도 목적물 변경 불가(하나은행)\n○ 주택도시기금대출은 「금융소비자보호법」의 위법계약해지권 적용대상이 아님\n□ 상담문의\n○ 대출 심사 관련한 상담은 아래의 콜센터 번호 및 기금 수탁은행 지점에서 가능\n○ 자산심사 관련한 상담은 주택도시보증공사 콜센터 1566-9009 및 심사 진행 중 안내된 담당자 번호로 문의","url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp","rec": 0},{"id": "p08","cat": "금융·복지·문화","org": "인구아동정책관","name": "자립준비청년 자립지원 사업","kw": "맞춤형상담서비스","sub": "취약계층 및 금융지원","one": "아동복지시설(아동양육시설,공동생활가정), 가정위탁 보호대상 아동이 보호종료된 후에 사후 관리 및 개인별 맞춤형 사례…","desc": "아동복지시설(아동양육시설,공동생활가정), 가정위탁 보호대상 아동이 보호종료된 후에 사후 관리 및 개인별 맞춤형 사례관리 지원","ben": "자립준비청년의 안정적 사회정착 지원을 위해 보호종료 5년이내 자립준비청년을 대상으로 정기적 사후관리 상담 및 개인별 맞춤형 사례관리 서비스 지원","who": "- 아동복지시설, 가정위탁 보호종료 5년 이내 자립준비청년(18세 또는 연장 보호종료된 경우 보호종료로부터 5년간 지원)\n- 15세 이후 조기 보호종료된 경우 18세가 된 때로부터 5년간 지원(단, 개정된 아동복지법 시행일('24.2.9.)이후 18세가 된 자부터 적용)\n- 재보호조치 대상자로 결정 후 재보호조치 종료된 경우, 5년 중 재보호조치 결정 이전 동안 진행된 사후관리 기간을 제외한 잔여기간 지원","limit": "","how": "","review": "","docs": "","when": "상시","etc": "","url": "https://www.mohw.go.kr/menu.es?mid=a10711041000","rec": 0},{"id": "p09","cat": "일자리","org": "고용노동부","name": "첨단산업·디지털 핵심 실무인재 양성훈련(K-디지털 트레이닝)","kw": "바우처","sub": "취업","one": "AI, 빅데이터, 반도체 등 첨단산업·디지털 분야에서 핵심적인 역할을 담당할 인재를 양성하기 위해 고용노동부가 지원…","desc": "AI, 빅데이터, 반도체 등 첨단산업·디지털 분야에서 핵심적인 역할을 담당할 인재를 양성하기 위해 고용노동부가 지원하는 훈련 과정","ben": "훈련비 전액 지원","who": "소득: 참여 제한 대상 참고\n일반과정 또는 단기과정에 최초 참여하는 경우 각각 1회에 한하여 전액 지원","limit": "현직 공무원, 사립학교 교직원, 졸업예정자 이외 재학생, 연 매출 4억원 이상의 자영업자, 월 임금 300만원 이상인 대규모기업종사자(45세 미만), 월 소득 500만원 이상의 특수형태근로종사자 등 국민내일배움카드 발급이 불가능한 자는 제외","how": "국민내일배움카드 발급 후 고용센터 방문 또는 고용24 홈페이지(www.work24.go.kr)를 통해  수강신청","review": "국민내일배움카드 발급 신청 - 고용센터 심사 후 카드 발급 - 훈련 과정 수강신청- 훈련 기관 훈련생 선발 후 개별 안내","docs": "","when": "","etc": "","url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&upprSystClId=SC00000031&systClId=SC00000197&systId=SI00000423","rec": 1},{"id": "kdb","cat": "일자리","org": "고용노동부","name": "K-디지털 기초역량훈련","kw": "바우처","sub": "취업","one": "노동시장 참여자가 디지털 역량 부족으로 노동시장 진입/적응에 어려움을 겪지 않도록 디지털 기초역량 개발 지원","desc": "노동시장 참여자가 디지털 역량 부족으로 노동시장 진입/적응에 어려움을 겪지 않도록 디지털 기초역량 개발 지원","ben": "□ 국민내일배움카드 훈련비 지원 한도(5년간 300~500만원) 외 50만원(지급 후 1년 한도)의 크레딧 추가 지급\n※ 추가 지급된 크레딧은 정해진 K-디지털 기초역량훈련(K-Digital Credit) 훈련과정 수강에만 사용 가능하며, 훈련생 개인은 훈련비의 10퍼센트를 부담해야 함","who": "소득: 참여 제한 대상 참고","limit": "현직 공무원, 사립학교 교직원, 졸업예정자 이외 재학생, 연 매출 4억원 이상의 자영업자, 월 임금 300만원 이상인 대규모기업종사자(45세 미만), 월 소득 500만원 이상의 특수형태근로종사자 등 국민내일배움카드 발급이 불가능한 자는 제외","how": "국민내일배움카드 발급 후 고용센터 방문 또는 고용24 홈페이지(www.work24.go.kr)를 통해  수강신청","review": "국민내일배움카드 발급 신청 - 고용센터 심사 후 카드 발급 - 훈련 과정 수강신청- 훈련 기관 훈련생 선발 후 개별 안내","docs": "","when": "상시","etc": "","url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&upprSystClId=SC00000031&systClId=SC00000047&systId=SI00000356","rec": 1},{"id": "hrd","cat": "일자리","org": "고용노동부","name": "국민내일배움카드","kw": "바우처,교육지원,보조금","sub": "취업","one": "급격한 기술발전에 적응하고 노동시장 변화에 대응하는 사회안전망 차원에서 생애에 걸친 역량계발 향상 등을 위해 국민…","desc": "급격한 기술발전에 적응하고 노동시장 변화에 대응하는 사회안전망 차원에서 생애에 걸친 역량계발 향상 등을 위해 국민 스스로 직업능력개발훈련을 실시할 수 있도록 훈련비 등 지원","ben": "- 1인당 300~500만원까지, 훈련비의 45~85퍼센트 지원\n*국민취업지원제도Ⅰ유형 및 Ⅱ형 특정계층 참여자는 훈련비의 100퍼센트 또는 80퍼센트를, 국민취업지원제도 Ⅱ유형 중 청/중장년층 참여자는 50~85퍼센트를, 근로장려금(EITC) 수급자는 72.5~92.5퍼센트 지원 등\n- 140시간 이상 훈련과정을 수강하는 실업자 등에게 월 최대 11.6만원 지급(단위기간 1개월 출석률 80퍼센트 이상 시)\n*실업급여 수급 중이거나 소득이 있는 경우 등에는 일부 또는 전액 부지급","who": "소득: 참여 제한 대상 참고","limit": "현직 공무원, 사립학교 교직원, 졸업예정자 이외 재학생, 연 매출 4억원 이상의 자영업자, 월 임금 300만원 이상인 대규모기업종사자(45세 미만), 월 소득 500만원 이상의 특수형태근로종사자 등 제외","how": "국민내일배움카드 발급 후 고용센터 방문 또는 고용24 홈페이지(www.work24.go.kr)를 통해 수강신청 신청 후, 각 관할고용센터 심사후 개별 연락","review": "","docs": "","when": "상시","etc": "","url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&upprSystClId=SC00000015&systClId=SC00000004&systId=SI00000351","rec": 1},{"id": "intern","cat": "일자리","org": "고용노동부","name": "미래내일 일경험 사업","kw": "인턴","sub": "취업","one": "직무역량을 중시하는 채용 트렌드 변화에 대응하여 민·관협업을 기반으로 미취업 청년에게 다양한 일경험 기회를 제공하여…","desc": "직무역량을 중시하는 채용 트렌드 변화에 대응하여 민·관협업을 기반으로 미취업 청년에게 다양한 일경험 기회를 제공하여 원활한 노동시장 진입을 지원","ben": "① 기업탐방형 일경험\n청년이 기업에 방문하여 직무체험, 현직자 멘토링, CEO·인사담당자 대화 등을 통해 진로 설정 및 직무탐색을 지원받습니다(5일 내외) 기업에는 참여청년 1인당 3만원을 지원합니다.\n② 프로젝트형 일경험\n기업이 제안한 현업·직무 기반 프로젝트를 청년이 팀을 이뤄 수행하고 그 결과를 제출합니다.(2개월 내외) 프로젝트 결과 평가를 통해 청년의 직무역량 향상을 지원합니다. 참여기업에는 참여청년 1인당 5만원(월)을 지원합니다. 참여청년에는 참여수당 30만원(월), 팀수당 120만원(월)을 지원합니다.\n- 프로젝트형 일경험에 참여하려는 청년은 4인 내외로 팀을 구성하는 것에 동의해야 합니다. 사전에 프로젝트 팀을 구성하는 경우에도 팀원이 개별적으로 참여신청하여야 합니다. 사전에 팀을 구성하지 않고 신청하는 경우, 운영기관에서 팀을 구성합니다.\n③ 인턴형 일경험\n기업에서 직접 현업을 수행하여 청년의 직무경험, 직무역량 향상을 지원합니다.(1~5개월 내외) 기업에는 참여청년 1인당 5만원(주)을 지원합니다. 참여청년에는 참여수당 35만원(주)을 지원합니다.\n④ ESG지원형 일경험\n기업이 ESG경영 차원에서 새롭게 수행하거나 기존에 비해 개선·확대하여 자율적으로 운영하는 일경험, 직무역량향상 프로그램 등에 참여합니다. 기업은 단독 또는 컨소시엄 방식으로 참여할 수 있으며 프로그램 개발·운영비 등 소요비용을 프로그램별 최대 50억원까지 지원(참여기업별 최대 20억원 지원)합니다. 단, 소요비용에 대한 지원비율은 기업 규모에 따라 달리 적용됩니다.\n* 중소·중견기업(국비지원비율 최대 100%), 대기업(국비지원 비율 최대 50%)","who": "◦(참여청년) 15세 이상 34세 이하 미취업청년\n- 군필자의 경우 의무복무기간에 비례하여 최고 만39세까지 지원합니다.\n- 신청일 현재 취업 중이거나 사업자 등록중인 자는 지원대상에서 제외합니다.\n- 취업여부는 고용보험 피보험자 자격기준으로 확인합니다. 단, 주30시간 미만 일자리에 근무하는 경우 미취업으로 간주합니다.\n- 더 자세한 자격기준은 청년‧기업 일경험포털(https://yw.work24.go.kr)에서 확인할 수 있습니다.\n◦(참여기업) 고용보험 피보함자 10인 이상 기업, 공공기관, 비영리단체 등\n- 고용보험 피보험자 수는 일경험 사업 참여신청 직전 월말을 기준으로 합니다. 단, 고용보험 피보험자 10인 미만 기업이라도 ①「벤처기업육성에 관한 특별조치법」에 따른 벤처기업 ②「기술혁신형 중소기업(Ino-Biz) 제도 운영규정」 및 「경영혁신형 중소기업(Main-Biz) 제도 운영규정」에 따른 기술혁신형 및 경영혁신형 중소기업 ③「사회적기업 육성법」에 따른 사회적 기업은 참여할 수 있습니다.\n- 더 자세한 자격기준은 청년‧기업 일경험포털(https://yw.work24.go.kr)에서 확인할 수 있습니다.","limit": "◦ 청년은 같은 연도(사업기간)에 최대 2회까지 일경험 프로그램에 참여할 수 있습니다. 단, 기업탐방형 일경험은 인턴형, 프로젝트형, ESG지원형과 별도로 2회까지 참여가능합니다.\n- (예) 기업탐방형 2회, ESG지원형 1회, 인턴형 1회 참여가능\n◦ 실업급여 수급자는 수급기간동안 일경험에 참여시 미래내일일경험사업의 청년지원금을 받을 수 없습니다. 단, 프로젝트형 일경험의 팀 단위 지원금은 사용할 수 있습니다.\n◦ 국민취업지원제도, 재학생 맞춤형 고용서비스 등 타 지원사업에서 참여수당을 지급받고 있는 청년은 일경험 프로그램 참여수당과 타지원사업 참여수당 중 1개 수당을 선택하여야 합니다.\n◦ 거짓으로 참여자로 선정되거나 지원을 받은 자는 법률에 따라 부정수급으로 제재를 받을 수 있습니다.\n- 더 자세한 내용은 청년‧기업 일경험포털에서 확인할 수 있습니다.","how": "미래내일 일경험 포털(https://yw.work24.go.kr)에서 회원가입 후 프로그램정보 탭에서 원하는 지역, 직무, 유형(인턴형,프로젝트형,ESG지원형,기업탐방형) 선택 후 일경험 프로그램 신청","review": "사업수행 운영기관에서 서류 및 면접을 통해 선발\n※자세한 사항은 모집공고를 통해 확인","docs": "","when": "상시","etc": "문의처: 미래내일일경험 상담센터\n1811-8447","url": "https://yw.work24.go.kr/main.do","rec": 1,"note": "A씨가 지금 참여 중인 사업이에요. 종료 후 공백에 대비해야 해요."},{"id": "challenge","cat": "일자리","org": "고용노동부","name": "청년도전지원사업","kw": "장기미취업청년","sub": "취업","one": "구직단념청년 등에게 구직의욕 고취 및 자신감 강화를 위한 맞춤형 프로그램 제공, 참여자에게 참여수당.인센티브 지급","desc": "구직단념청년 등에게 구직의욕 고취 및 자신감 강화를 위한 맞춤형 프로그램 제공, 참여자에게 참여수당.인센티브 지급","ben": "□ 단기프로그램\nㅇ 사업운영기간: 5주 이상\nㅇ 참여수당: 1인당 50만원\nㅇ 이수 인센티브, 취업 인센티브: 없음\n□ 중기 프로그램\nㅇ 사업운영기간: 15주 이상\nㅇ 참여수당: 1인당 150만원(50만원x3회)\nㅇ 이수 인센티브: 이수 시 20만원\nㅇ취(창)업 인센티브: 이수 후 6개월 이내 취(창)업하고 3개월 근속 시 50만원\n□ 장기 프로그램\nㅇ 사업운영기간: 25주 이상\nㅇ 참여수당: 1인당 250만원(50만원×5회)\nㅇ 이수 인센티브: 이수 시 20만원, 취업관련 활동 시 30만원\nㅇ취(창)업 인센티브: 이수 후 6개월 이내 취(창)업하고 3개월 근속 시 50만원","who": "□ (구직단념청년) 사업 신청일 이전 6개월 이상 취업·교육·직업훈련 참여 이력이 없고*, 구직단념청년 상담원 문답표(붙임 1) 21점 이상(30점 만점)인 만 18~34세 청년\n* 취업은 고용보험DB 상용직 기준, 창업은 사업증등록증 소지자 기준(고유번호증 소지자 포함), 교육은 초·중등교육법, 고등교육법에 따른 교육과자정,   직업훈련은 HRD-Net 기준으로 자격 확인\n※ 다만, 고등학교 졸업 또는 졸업 예정자로 상급학교에 진학하지 않거나, 취업 의지가 낮은 자는 사업 신청일 이전 6개월 이상 취업·교육·직업훈련 참여 이력이 있어도 참여 가능\n※ 6개월 이내 의무복무 예정자 또는 군인(사회복무요원) 참여 불가\n※ 군 경력자는 복무기간에 비례하여 참여 제한 연령을 연동하여 적용(최고 만 39세로 한정)\n□ (자립준비청년*) 아동복지시설 등**에서 보호받고 퇴소한 자 중 퇴소 5년 이내의 청년 또는 퇴소 대상자임에도 불구하고 퇴소일을연장한 만 18~34세 청년\n* 「보호종료아동 지원강화 방안(′21.7)」에 따라 향후 보호종료아동의 명칭을 ‘자립준비청년’ 등으로 변경\n** 아동양육시설, 공동생활가정, 가정위탁, 아동보호치료시설, 자립지원시설 등\n□ (청소년복지시설 입·퇴소 청년) ?청소년복지 지원법? 제31조에 따른 청소년복지시설*에서 보호한 만 18~34세 청년\n* 청소년쉼터, 청소년자립지원관, 청소년회복지원시설 등\n□ (북한 이탈 청년) 북한을 이탈한 자*로서 만 18~34세 청년\n* 군사분계선 이북지역(“북한”)에 주소, 직계가족, 배우자, 직장 등을 두고 있는 자로서 북한을 벗어난 후 외국 국적을 취득하지 아니한 사람\n□ (가습기살균제 피해 청년) 가습기살균제 피해구제를 위한 특별법에 따른 피해 청년(만 18~34세)\n□ (지역특화청년) 위 참여자에 해당하지 않는 청년 또는 지자체 조례 등에서 지원의 필요성이 있다고 인정하는 청년(단기, 중기, 장기 프로그램별 참여인원의 최대 30%까지 참여 가능)\n※ 사업계획 수립 시 지역특화의 기준을 작성,제출하고 심사 시 적정성 여부를 확인 및 보완하며, 추후 주요 내용 변경 시 고용노동(지)청에 변경 승인을 받아 운영","limit": "□ (공통) 참여자에 해당하더라도 다음의 어느 하나에 해당하는 자는 청년도전지원사업 참여를 제한\nㅇ 고용보험법에 따른 구직급여를 받고 있거나 구직급여의 지급이 끝난 날부터 6개월이 지나지 아니한 자*\n* 다만, 고용보험에 가입되어 구직급여 수급자격을 갖춘 경우라도 구직급여를 수급하지 않으면 참여 가능\nㅇ 국민취업지원제도에 참여하여 수혜 중인 자\nㅇ 사이버대학교, 대학원, 방송통신고등(대)학교 등 재학생(졸업예정자 및 휴학생 포함)\nㅇ 사업자등록으로 개업하여 매출에 상관업이 사업을 영위하는 창업자(고유번호증에 의한 사업 포함)\n정부 또는 지자체로부터 유사한 성격의 사업에 참여하여 수당*을 지급받고 지급이 끝난 날부터 6개월이 지나지 아니한 자\n* 월평균 50만원 이상 또는 총 300만원 이상(6개월 산정시점은 신청일 기준)\nㅇ 외국인으로 한국 국적을 미취득한 자\n□ (프로그램 재참여) 인정 기준\n- 참여요건 충족 시 재참여 가능\n- 단기프로그램은 횟수 제한 없이 재참여 가능하나, 참여수당은 1회만 지급\n- 중기, 장기 프로그램은 이수, 미이수(참여중단) 포함하여 총 3회만 참여 가능\n(단, 미이수 중 참여수당 지급받은 이력이 없으면 횟수에서 제외)","how": "신청방법\n① 고용24 홈페이지 접속하여 회원가입 후 구직회원 전환\n* 구직회원 전환 방법: 회원가입 후 [마이페이지] ▷ [이력서관리/구직신청] ▷ [워크넷 구직신청] ▷ [나의 구직신청정보 입력 후 구직신청하기]\n② 고용24 홈페이지 접속하여 로그인 후 ‘고용복지정책’ 탭 내 ‘청년도전지원사업’ 클릭 또는 아래 신청하기 클릭 → [고용24 청년도전 신청하기]\n③ 지원대상 및 청년센터 확인 후 신청 누르기\n④ 개인정보 입력 및 계좌번호 입력하기\n⑤ 개인정보동의 및 통장사본 등록\n⑥ 신청기관 선택하기","review": "사업수행 지자체 운영기관 개별 신청 후, 운영기관 별 심사 연락","docs": "","when": "사업 운영기간: 단기 프로그램 5주 이상, 중기 프로그램 15주 이상, 장기 프로그램  25주 이상","etc": "문의처: 거주지역의 25년 사업수행 지자체 운영기관을 검색 후 문의가능\n※사업수행자치단체 운영기관 목록확인: 사업관련 참고사이트2 참고","url": "https://www.work24.go.kr/wk/g/b/1100/busiIntro.do","rec": 1},{"id": "leap","cat": "일자리","org": "고용노동부","name": "청년일자리 도약장려금","kw": "장기미취업청년","sub": "취업","one": "기업의 청년고용 확대를 지원하고, 취업애로 청년의 취업을 촉진함으로써, 청년고용 활성화를 목적으로 하는 정책","desc": "기업의 청년고용 확대를 지원하고, 취업애로 청년의 취업을 촉진함으로써, 청년고용 활성화를 목적으로 하는 정책\nㅇ (유형Ⅰ) 5인 이상 중소기업에서 취업애로청년을 정규직으로 채용하고 6개월 이상 고용유지시 기업지원금 지급\nㅇ (유형Ⅱ) 빈일자리 업종 중소기업에서 청년을 정규직으로 채용 후 6개월 이상 고용유지시 기업지원금 지급하고, 해당 기업에서 18개월 이상 재직한 청년에게 청년장기근속인센티브 지급","ben": "ㅇ (유형Ⅰ) 5인 이상 우선지원대상기업에서 취업애로청년을 정규직으로 채용시 1년간 최대 720만원 지원\n* 취업애로청년:   만 15~34세의 ▴4개월 이상 실업, ▴고졸 이하 청년 등\nㅇ(유형Ⅱ) 5인 이상의 제조업 등 빈일자리 업종 중소기업에서 청년을 정규직으로 채용시 1년간 최대 720만원 지원 및 해당 기업에 취업 후 18개월 이상 재직한 청년 근로자에게 최대 480만원 지원(18.24개월차 각 240만원)","who": "소득: (기업)매출액 기준 (청년)해당없음\n① 근로조건\n- 정규직 채용 후 6개월 이상 고용유지\n* 계약직 채용시 채용일로부터 3개월 이내 정규직 전환\n- 주 30시간 이상 근로 및 최저임금 이상 지급\n- 고용보험 가입 필수\n② 채용요건\n- ‘25.1.1. 이후 채용된 청년\n- 원칙적으로 사업 참여신청 후 채용된 청년을 지원\n* 단, ’25.1.1. 이후 채용된 청년 중 채용일로부터 3개월 이내에 참여신청한 경우 지원 가능\n③ 인위적 감원 방지\n- 사업참여 신청 직전 3개월부터 청년의 지원금 지급기간까지 인위적 감원 금지\n* 단, 예산 사정에 따라 참여신청 및 지원대상 선정은 조기에 마감될 수 있으며, 먼저 채용하여 사업을 신청한 기업에 우선 지원\n* 구체적인 요건 및 자격은 운영지침 반드시 확인필요","limit": "사업주의 배우자, 직계 존비속, 외국인, 중앙부처 또는 지방자치단체로부터 다른 인건비 지원을 받는 청년, 채용일 기준 고등학교 또는 대학교재학 중인자 등은 지원 제외\n* 구체적인 요건 및 자격은 운영지침 반드시 확인필요","how": "신청방법 및 지원절차\n(참여신청) 기업이 운영기관에 채용계획 제출(전산시스템 활용)-> 운영기관의 검토 및 승인-> 운영기관-기업 간 지원협약 체결\n(채용) 기업은 청년 채용 후 운영기관에 채용명단 제출, 6개월 간 고용 유지하며 임금지급\n(장려금 신청) 최소 근속기간 도래 후 운영기관에 장려금 신청\nㅇ (유형Ⅰ_기업지원금) 6개월 이상 고용유지시 기업지원금 신청\nㅇ (유형Ⅱ_기업지원금) 6개월 이상 고용유지시 기업지원금 신청\nㅇ (유형Ⅱ_청년인센티브)186개월 이상 근속시 청년 장기근속인센티브 신청\n(지원금 지급) 운영기관은 사전 심사 후 고용센터에 지급 검토보고서 제출, 고용센터에서 최종 심사 후 기업에 지원금 지급","review": "","docs": "","when": "","etc": "","url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=9&upprSystClId=&systClId=SC00000117&systId=SI00000318","rec": 1},{"id": "kuji","cat": "일자리","org": "고용노동부","name": "국민취업지원제도","kw": "장기미취업청년,맞춤형상담서비스","sub": "취업","one": "15~69세 이하 저소득 구직자, 청년, 중장년층 등 취업취약계층을 대상으로 취업지원서비스와 소득지원을 함께 제공하…","desc": "15~69세 이하 저소득 구직자, 청년, 중장년층 등 취업취약계층을 대상으로 취업지원서비스와 소득지원을 함께 제공하는 ‘한국형 실업부조’ 제도","ben": "ㅇ소득·재산·취업경험에 따라 취업지원서비스와 구직촉진수당을 지원하는 Ⅰ유형, 취업지원서비스와 취업활동비용을 지원하는 Ⅱ유형으로 구분\n(공통) 심층상담, 직업훈련, 일자리정보 제공 등 취업지원서비스\n(Ⅰ유형) 구직촉진수당 : 취업활동계획에 따른 구직활동 이행시 월 60~100만원*, 6개월 지원\n*부양가족(18세이하, 70세 이상, 중증장애인)1인당 10만원씩 추가\n(Ⅱ유형) 참여수당 : 취업활동비용 최대 35만원 지원\n(취업성공수당) 중위소득 60%이하인 자 및 특정계층 참여자, 최대 150만원 지원","who": "소득: Ⅰ유형 중위소득60%이하, 중위소득120%이하\nⅡ유형 소득,재산무관\n∙ I유형\n-(요건심사형) 15세~69세 구직자 중 중위소득 60% 이하, 재산 4억 이하(15~34세 청년은 재산 5억원 이하)이면서, 최근 2년 이내 100일 또는 800시간 이상의 취업경험이 있는 분\n-(선발형) 15세~69세 구직자 중 요건심사형 중 취업경험 요건을 충족하지 못한 분( 15~34세 청년은 중위소득 120% 이하, 재산 5억원 이하, 취업경험은 선발시 고려)\n∙ II유형: 15세~69세 구직자 중 I유형에 해당하지 않는 가구단위 중위소득 100% 이하(청년은 소득 무관)","limit": "","how": "ㅇ (오프라인)  주소지 관할 고용센터 방문\nㅇ (온라인) 고용24홈페이지-취업지원-국민취업지원제도-취업지원신청","review": "","docs": "","when": "상시","etc": "ㅇ 소득·재산·취업경험에 따라 참여요건(Ⅰ·Ⅱ유형)이 있으며, 최근2년이내 100일 이상 취업경험이 없거나, 청년 중 중위소득 60~초과~120%이하 가구일 경우 예산상황에 따라 Ⅰ유형으로 지원되지 않을 수 있음.\nㅇ 참여제한대상 : 현재 취업 중인 자 (단, 불완전 취업자는 예외), 실업급여 수급 중인 자, 상급학교 진학 목적의 재학생","url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/149200005007","rec": 1},{"id": "cheonga","cat": "주거","org": "국토교통부","name": "청년주택드림청약통장","kw": "주거지원","sub": "주택 및 거주지","one": "저소득 무주택 청년의 주택구입과 자산형성을 지원하기 위하여 위해 재형 기능을 강화한 청약통장 도입","desc": "저소득 무주택 청년의 주택구입과 자산형성을 지원하기 위하여 위해 재형 기능을 강화한 청약통장 도입","ben": "□ 이자율: 최대 4.5%\n□ 소득기준: 연 5,000만원(직전년도 신고소득이 있는 자 기준), 무주택자\n□ 납입한도: 월 100만원\n□ 소득공제 : 현 주택청약종합저축과 동일(무주택세대주에 대해 연 300만원 한도로 40%까지 소득공제 제공)\n□ 주택청약에 당첨된 경우 청년주택드림 대출 연계\nㅇ 청년주택드림 청약통장 1년 이상 가입\nㅇ 통장요건 : 가입(전환) 후 1년 이상, 1,000만원 이상 납입(예외 인정 가능)\nㅇ 당첨 시 분양가 80%까지 대출\nㅇ 금리 :  2.4% ~ 4.15% (소득·만기 등 차등)\nㅇ 한도 : 미혼 3억원, 신혼 4억원 이내(LTV 70%, 생애최초 80%, DTI 60% 이내)\nㅇ 대상주택 : 분양가 6억원 이하, 전용 85㎡ 이하(읍·면 일부 100㎡)\nㅇ 생애주기별 금리 인하: 결혼 0.1%p 인하, 첫째 출산: 0.5%p 인하, 다자녀: 0.2%p 인하\n(하한선 : 연 1.5%p 미만으로는 1.5% 적용)","who": "","limit": "","how": "","review": "","docs": "","when": "상시","etc": "□ 업무 취급 은행\n○ 우리은행 : 1599-0800\n○ KB 국민은행 : 1599-1771\n○ IBK 기업은행 : 1566-2566\n○ NHBank : 1588-2100\n○ 신한은행 : 1599-8000\n○ 하나은행 : 1599-1111\n○ iM뱅크 : 1588-0956\n○ 부산은행 : 1800-1333\n○ 경남은행 : 1600-8585","url": "https://nhuf.molit.go.kr/FP/FP07/FP0701/FP07010301.jsp","rec": 0},{"id": "p17","cat": "주거","org": "국토교통부","name": "청년 맞춤형 공적 임대주택 공급(공공지원민감임대)","kw": "주거지원","sub": "주택 및 거주지","one": "공공지원 민간임대 특별공급 등을 통해 청년층 대상 임대주택 공급","desc": "공공지원 민간임대 특별공급 등을 통해 청년층 대상 임대주택 공급","ben": "임대의무기간(10년), 임대료 증액(5%이하), 초기임대료(시세 이하), 입주자격(무주택자 우선) 등","who": "소득: 무주택자, 도시근로자 월평균 소득 120% 이하","limit": "","how": "","review": "","docs": "","when": "18년~계속","etc": "","url": "https://www.myhome.go.kr/hws/portal/cont/selectIntegratedPubRentalHouseView.do","rec": 0},{"id": "p18","cat": "주거","org": "국토교통부","name": "청년 맞춤형 공적 임대주택 공급(매입임대)","kw": "주거지원","sub": "주택 및 거주지","one": "청년층의 주거 안정을 위해 공공주택사업자가 도심 내 다가구 주택 등 기존주택 매입 후 개보수 하여 저소득층 청년층에…","desc": "청년층의 주거 안정을 위해 공공주택사업자가 도심 내 다가구 주택 등 기존주택 매입 후 개보수 하여 저소득층 청년층에게 저렴하게 임대","ben": "저렴한 보증금과 임대료로 도심 내에서 안정적으로 거주할 수 있도록 저소득 청년에 매입임대주택 공급","who": "소득: (1순위) 생계,주거,의료수급자 가구, 한부모가족, 차상위 계층 가구 (2순위) 본인+부모 월평균 소득 100%이하 (3순위) 본인 월평균소득 100%이하","limit": "","how": "","review": "","docs": "","when": "17년~계속","etc": "","url": "https://www.myhome.go.kr/hws/portal/cont/selectBuyRentalHouseView.do","rec": 0},{"id": "p19","cat": "주거","org": "국토교통부","name": "청년 맞춤형 공적 임대주택 공급(전세임대)","kw": "주거지원","sub": "주택 및 거주지","one": "저렴하고 빠르게 도심에 전세임대주택을 공급하여 저소득 청년들의 주거안정을 도모","desc": "저렴하고 빠르게 도심에 전세임대주택을 공급하여 저소득 청년들의 주거안정을 도모","ben": "입주대상자가 원하는 전세주택을 물색해오면 공공주택사업자가 해당 주택을 임차하여 입주대상자에게 저렴한 임대조건으로 재임대","who": "소득: (1순위) 생계,의료,주거급여 수급자, 차상위계층 가구, 한무보가정 가구, 자립준비청년, 청소년복지시설퇴소청소년 (2순위) 본인+부모 월평균소득 100%이하 (3순위) 본인 월평균소득 100%이하","limit": "","how": "","review": "","docs": "","when": "05년~계속","etc": "","url": "https://www.myhome.go.kr/hws/portal/cont/selectCharterRentalHouseView.do","rec": 0},{"id": "p20","cat": "주거","org": "국토교통부","name": "[마이홈포털] 온라인 기반 주거 정보 전달 및 상담서비스 제공","kw": "주거지원,맞춤형상담서비스,공공임대주택","sub": "주택 및 거주지","one": "청년을 포함한 국민이 다양한 주거수요를 반영한 맞춤형 주거지원정보를 한 눈에 모아볼 수 있는 서비스 제공정책(마이홈…","desc": "청년을 포함한 국민이 다양한 주거수요를 반영한 맞춤형 주거지원정보를 한 눈에 모아볼 수 있는 서비스 제공정책(마이홈포털)","ben": "국민들을 위한 다양한 주거복지정보(공공임대주택, 긴급주거지원, 주거취약계층 등)의 접근성을 높이기 위해, 정보를 한눈에 찾을 수 있는 마이홈포털 시스템 제공('15~)\n* 청년 뿐만 아니라 전국민에게 도움이 되는 주거복지정보 제공 중","who": "","limit": "","how": "마이홈포털 홈페이지 접속(별도 신청절차 없음)","review": "","docs": "","when": "마이홈포털의 경우, 홈페이지를 지속운영 중이므로 사업기간 해당 없음","etc": "","url": "https://www.myhome.go.kr/hws/portal/main/getMgtMainHubPage.do","rec": 0},{"id": "gangso","cat": "일자리","org": "중소벤처기업부","name": "참 괜찮은 강소기업 선정 및 취업연계","kw": "중소기업,벤처,장기미취업청년","sub": "취업","one": "구직자들이 선호할만한 우수 중소기업을 발굴하고 채용 정보 제공 및 매칭 지원을 통해 중소기업 일자리 미스매치 완화","desc": "구직자들이 선호할만한 우수 중소기업을 발굴하고 채용 정보 제공 및 매칭 지원을 통해 중소기업 일자리 미스매치 완화","ben": "기업정보 제공 및 매칭지원","who": "","limit": "","how": "","review": "","docs": "","when": "계속","etc": "","url": "https://www.smes.go.kr/gsmb/main","rec": 1,"note": "중소기업까지 지원 범위를 넓힌 A씨의 취업전략과 연결돼요."},{"id": "p22","cat": "일자리","org": "고용노동부","name": "해외취업알선","kw": "해외진출","sub": "취업","one": "대한민국 인재채용을 희망하는 해외업체에 구인서비스, 해외취업을 희망하는 구직자에게 일자리정보 제공","desc": "대한민국 인재채용을 희망하는 해외업체에 구인서비스, 해외취업을 희망하는 구직자에게 일자리정보 제공","ben": "□ 구직자 지원내용\n○ 해외 일자리 정보 제공\n○ 필요 시 상담제공(홈페이지 해외취업상담에서 별도 신청)\n□ 구인기업 지원내용\n○ 구인조건에 적합한 구직자 모집, 알선 서비스 제공\n○ 요청 시 면접 지원서비스 제공(면접장소)","who": "","limit": "","how": "□ 구직자 : 개인회원 기업 및 구직회원 등록 > 구인공고 지원 > 서류심사 및 면접 등 채용전형 진행 > 결과 통보 및 출국수속 진행 > 근무시작\n□ 구인기업 : 기업회원 등록 > 구인공고작성 > 구직자 모집 및 지원자 이력서 전달 > 서류심사 및 면접등 채용전형 진행 > 결과 통보 및 출국수속 진행 > 근무시작","review": "","docs": "□ 구직자 : 월드잡플러스 이력서 등록, 공개로 설정\n□ 구인기업 : 월드잡플러스 구인공고 등록","when": "","etc": "","url": "https://www.worldjob.or.kr/new_index.do","rec": 1},{"id": "p23","cat": "일자리","org": "고용노동부","name": "K-Move 스쿨","kw": "해외진출","sub": "취업","one": "청년과 구인기업이 요구하는 어학 및 직무능력, 생활문화 등에 대한 맞춤형 교육(연수)과정 제공 후 해외취업 연계","desc": "청년과 구인기업이 요구하는 어학 및 직무능력, 생활문화 등에 대한 맞춤형 교육(연수)과정 제공 후 해외취업 연계","ben": "□ 교육 프로그램 제공\n○ (현지 실무 교육) 어학, 직무, 현장실습 및 기타교육 등 현지 실무 교육 제공\n○ (전문 직무 교육) IT, 경영사무, 의료, 패션, 디자인, 호텔서비스, 조리, 기계설계 등 다양한 직무 교육\n□ 프로그램별 지원자 부담 수준\n○ 대학과정: 지원자 부담 없음\n○ 일반과정: 지원자 부담 일부 가능(정부지원금의 10~20% 수준)\n□ 프로그램별 참여 비용 지원(교육비 등을 포함하여 1인당 최대 1,300만원(연수기관 지급))\n○ 트랙Ⅰ 과정(300시간 이상): 1인당 최대 800만원 지원\n○ 트랙Ⅱ 과정(800시간 이상): 1인당 최대 1,300만원 지원\n○ 패스트트랙 과정(150시간 이하): 1인당 최대 390만원 지원\n○ 新청해진대학 과정(600시간 이상): 1인당 최대 1,000만원 지원","who": "□ 연수생 선발 절차\n○ 연수기관 공개 모집\n○ 연수기관 심사 및 선정\n○ 선정된 연수기관별 연수생 공개 모집\n- 최종 확정된 운영 기관의 사업 계획(연수비, 연수 기간, 연수지역, 취업처, 경력 경로 등 근무조건) 공개 후 모집\n- 월드잡플러스를 통한 온라인 접수\n○ 접수된 구직자 대상, 서류심사 및 면접 실시\n○ 다만, 선발 과정의 공정성을 위해 필요하면 공단 및 유관기관 담당자 참여\n□ 구인업체, 취업 시기, 취업조건에 따라서 단계별 추진\n○ 연수과정 운영기관에서 적격자 선발 및 통보","limit": "□ 연수 개시일 기준 최근 1년 이내에 공단의 해외취업 연수과정에 참여한 적이 있는자\n※ 기준일자는 수료일(수료자) 또는 중도탈락일(중도탈락자)부터 기산함\n□ 해외취업 연수과정에 2회이상 참여한 자(국가, 직종, 과정, 참여연도 무관)\n□ 연수 종료 후 취업률 산정 기간 내 졸업 및 해외취업이 불가능한 자\n□ 연수 참여(예정)일 기준 고용보험 가입 또는 개인사업자 등록 중인 자(단, 이사장이 필요하다고 인정하는 경우, 일용직 단시간근로자 시간제근로자 군전역예정자등은 예외로 할 수 있음)\n□ 해외 연수 및 취업을 위한 해외 출입국 및 비자 발급이 불가한 자\n□ 참여하는 연수 과정의 취업예정국가에 연수개시일 1년 이내에 8개월 이상 해외체류사실이 있는 자 (단,국내교육구성이연수과정의50%이상인과정, 교환학생프로그램및청해진대학연수생은예외인정)","how": "□ 월드잡플러스 홈페이지에서 연수과정 검색 후 온라인 신청 (1644-8000)\n○ 연수신청(월드잡플러스)-> 서류심사 및 몇접(운영기관)-> 연수생 선발(운영기관)-> 연수실시(운영기관)-> 취업지원-> 사후관리, 출국지원, 현지정착지원, K-Move 멘토","review": "신청 과정에 따라 상이함","docs": "공고 시 별도 안내","when": "","etc": "","url": "https://www.worldjob.or.kr/new_index.do","rec": 1},{"id": "p24","cat": "일자리","org": "고용노동부","name": "해외 K-Move 센터 운영","kw": "해외진출","sub": "취업","one": "코트라 해외무역관 등을 활용하여 양질의 해외일자리 발굴 및 취업알선, 헬프데스크 운영을 통한 취업자 사후관리 및 애…","desc": "코트라 해외무역관 등을 활용하여 양질의 해외일자리 발굴 및 취업알선, 헬프데스크 운영을 통한 취업자 사후관리 및 애로사항 해소 지원, 현지 취업 박람회 개최를 통한 취업 지원 등","ben": "코트라 해외무역관 등을 활용하여 양질의 해외일자리 발굴 및 취업알선, 헬프데스크 운영을 통한 취업자 사후관리 및 애로사항 해소 지원, 현지 취업 박람회 개최를 통한 취업 지원 등","who": "","limit": "","how": "월드잡플러스를 통해 해외 K-Move 센터 정보 확인","review": "","docs": "","when": "","etc": "","url": "https://www.worldjob.or.kr/new_index.do","rec": 1},{"id": "p25","cat": "교육·직업훈련","org": "행정안전부","name": "디지털인력 해외진출 사업","kw": "해외진출,교육지원","sub": "미래역량강화","one": "한국의 인공지능정부, 국제개발협력, AI·클라우드 등 ICT 기본소양을 함양할 수 있는 교육과정 제공","desc": "한국의 인공지능정부, 국제개발협력, AI·클라우드 등 ICT 기본소양을 함양할 수 있는 교육과정 제공","ben": "○ 미래형 디지털정부 해외진출 인재 양성을 위한 기본교육 과정 설계\n- (AI·디지털정부) 전자정부 발전사와 주요 사업 분석을 통해 성공 요인 도출, 현장 견학 병행으로 정책과 기술의 실무 구현 체계 학습\n- (ICT 동향) 생성형 AI 등 최신 트렌드를 넘어, 문제를 AI로 해결하는 실무 역량 배양, 프로젝트를 통한 창의적 문제해결 프로세스 체득\n- (국제개발협력) 국제개발협력 및 ODA 사례 교육을 통해 개도국 협력 모델 이해, 국제 전문가로서의 진로 탐색 및 역량 개발 지원","who": "","limit": "","how": "○ 신청방법\n- 한국지능정보사회진흥원 홈페이지 온라인 신청\n- https://www.nia.or.kr","review": "","docs": "","when": "2016년 ~ 계속","etc": "","url": "https://www.nia.or.kr/site/nia_kor/main.do","rec": 0},{"id": "loanrelief","cat": "금융·복지·문화","org": "국세청 복지세정관리단","name": "청년층 학자금 대출자 상환부담 완화","kw": "장기미취업청년,대출,맞춤형상담서비스,금리혜택","sub": "취약계층 및 금융지원","one": "청년층 학자금 대출자의 상환부담 경감을 위해 제도개선을 추진하고 청년들에게 도움이 되는 실질적인 지원방안 마련･실시","desc": "청년층 학자금 대출자의 상환부담 경감을 위해 제도개선을 추진하고 청년들에게 도움이 되는 실질적인 지원방안 마련･실시","ben": "ㅇ(상환유예) 근로소득 또는 사업소득이 발생하여 상환의무를 부담하게 된 채무자가 일정한 사유에 해당하는 경우 상환을 유예\n※ 상환유예 신청요건 및 유예기간\n① 신청요건\n-(대학(원)생)대학(원) 재학\n-(폐업 등으로 경제적 사정이 곤란한 경우) 폐업·실(퇴)직·육아휴직자, 재난사태·특별재난지역으로 선포된 지역의 거주자(선포된 이후 2년이내 거주자만 가능)\n② 유예 기간\n-(대학(원)생) 신청일부터 4년이 되는 날이 속하는 해의 12월 31일까지\n-(폐업 등으로 경제적 사정이 곤란한 경우) 신청일부터 2년이 되는 날이 속하는 해의 12월 31일까지\n* 폐업 등으로 경제적 사정이 곤란한 경우 : 상환유예 기간에 발생하는 이자 면제(취업 후 학자금상환 특별법 제16조의2 제4항)\nㅇ(상환유예 신청 간소화) 폐업 및 실·퇴직 사유로 상환유예 신청시 폐업(퇴직)증명서 등의 증빙서류 제출없이 상환유예 신청이 가능하도록 개선\n⇒ 국세청 폐업자료, 건강보험공단 자격상실자료를 활용하여 신청인의 폐업 및 실·퇴직 여부를 자동으로 확인\nㅇ(상환유예 사전안내) 의무상환 대상자 중 재학생·퇴직자·재난피해자 정보를 미리 수집하여 상환유예 신청안내문을 발송하는 등 선제적으로 안내","who": "","limit": "","how": "국세청 취업 후 학자금상환 홈페이지 또는 관할 세무서로 방문･우편신청","review": "","docs": "상환유예 신청 증빙서류 등","when": "취업 후 학자금상환 특별법 제2조와 동법 제5조 제2항에 따라 운영","etc": "","url": "https://www.icl.go.kr/websquare/websquare.jsp?w2xPath=/xml/index.xml","rec": 0,"note": "학자금대출 700만 원을 상환 중인 A씨가 소득 공백 시 확인해 볼 제도예요."},{"id": "kpass","cat": "금융·복지·문화","org": "국토교통부","name": "K-패스(K패스)","kw": "보조금","sub": "취약계층 및 금융지원","one": "○ 국민 교통비 절감 및 대중교통 이용 활성화를 위해 정기적 대중교통 이용시 교통비 지출액의 일정비율 환급","desc": "○ 국민 교통비 절감 및 대중교통 이용 활성화를 위해 정기적 대중교통 이용시 교통비 지출액의 일정비율 환급\n○ 월15회 이상 K-패스 교통카드 사용 시 청년(19~34세) 대중교통비 30% 환급","ben": "○ 월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회까지)\n- 일반층 : 20%\n- 청년층 : 30% , ㆍ 청년기본법에 따른 만19~34세\n- 저소득층 : 53%, ㆍ 기초생활보장법에 따른 기초생활수급자 및 차상위계층\n- 2자녀가구 : 30%\n- 3자녀 이상 가구 : 50%","who": "","limit": "","how": "○ 신청방법 : K-패스 모바일 앱(App) 혹은 누리집(korea-pass.kr)을 통해 회원가입(회원가입 전 K-패스 카드 발급 필요)\n1. K-패스 카드 발급\n2. K-패스 회원가입\n3.  K-패스 대중교통 이용\n4. 익월 초 7영업일, 가장큰 환급 혜택을 카드사로 지급(기본형, 일반형, 플러스형 중 환급액이 큰 방식으로 자동 계산)\n* 자세한 사항은 누리집(korea-pass.kr)에서 확인","review": "","docs": "","when": "연중","etc": "○ 전화문의 :  (국토교통부) K-패스 고객센터 (031-427-4415)\n○ 2026.04.01 ~ 2026.09.30 한시 적용 정책으로, 시차 출퇴근 일반 혜택 20% → 50% 확대\n○ K-패스 혜택과 함께 지자체 별 추가 혜택 있을 수 있음(인천, 경기, 세종, 충남, 전남광주통합특별시, 광주, 울산, 부산, 경남 등)","url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/161300000104","rec": 0},{"id": "counsel","cat": "금융·복지·문화","org": "금융위원회","name": "청년 모두를 위한 재무상담 운영","kw": "맞춤형상담서비스,교육지원","sub": "취약계층 및 금융지원","one": "청년 개개인의 재무상황 등을 반영한 맞춤형 재무상담을 제공하여, 청년들이 안정적인 금융생활을 영위할 수 있도록 지원","desc": "청년 개개인의 재무상황 등을 반영한 맞춤형 재무상담을 제공하여, 청년들이 안정적인 금융생활을 영위할 수 있도록 지원","ben": "ㅁ(신청방법)\nㅇ재무상담을 희망하는 청년은 ‘청년 모두를 위한 재무상담’ 웹페이지(www.kinfa.or.kr/fill4young)에서 본인인증을 거쳐 온라인 재무진단을 실시한 후, 동일한 웹페이지에서 재무상담을 신청\nㅇ청년이 원하는 시간·장소에 전문가가 찾아가서 상담을 제공하는 ‘찾아가는 재무상담’과 금융기관(은행·증권·보험) 지점을 방문하여 상담을 받는 ‘금융권 재무상담’, '온라인 재무상담' 중 원하는 유형을 선택 가능\nㅁ(재무상담)\nㅇ재무상담 신청은 신청일을 기준으로 차주 목요일부터 2주간의 일정 중 원하는 일정을 선택*하여 신청 가능\n- 구체적인 상담 시간은 상담 신청 후 영업일 기준 2일(찾아가는 재무상담) 또는 약 1주일 내(금융권 재무상담)로 상담사가 청년에게 유선으로 연락하여 구체적으로 조율\n- 이에 따라, 재무상담을 신청한 청년은 상담 시간 조율을 위한 상담사의 유선 연락을 받을 수 있도록 유의하여야 한다.\n* 예) 7월 6일(월)~12일(일)에 상담을 신청하는 청년은 신청일 기준 차주 목요일인 7월 16일부터 2주에 해당하는 7월 29일까지의 일정 중 원하는 일정에 재무상담 신청 가능\nㅁ(사후상담)\nㅇ재무상담이 완료된 이후에는 재무상담 시에 상담사와 조율한 일정(약 3~5주 후)에 맞춰 유선으로 사후상담이 시행 상담사가 청년에게 유선으로 연락하여 상담내용 이행을 함께 확인하고, 추가적인 궁금증과 애로사항 등을 해소할 수 있도록 지원\nㅁ(온라인 재무상담)\nㅇ청년 모두를 위한 재무상담’ 웹페이지(온라인 재무상담 항목)에 재무상황·목표 파악 등을 위한 구체적인 질문에 대한 내용을 작성하여 등록하게 되면, 청년의 재무진단 결과와 등록 내용을 확인한 전문 재무상담사로부터 재무관리 방향과 세부적인 실천방안 등에 대해 상세히 답변을 받을 수 있음\nㅁ(청년미래적금 우대금리)\nㅇ ‘청년 모두를 위한 재무상담’을 받은 청년에게는 ‘청년미래적금’ 우대금리 0.2%p를 제공.\n-‘청년미래적금’ 만기일이 속하는 월의 3개월 전 말일까지* ‘찾아가는 재무상담’, ‘금융권 재무상담’, ‘온라인 재무상담’ 중 하나를 완료한 경우, 별도의 신청이나 증빙서류 제출 없이 우대금리 혜택을 받을 수 있음","who": "","limit": "","how": "","review": "","docs": "","when": "","etc": "","url": "https://www.kinfa.or.kr/financialLife/youthFinancialCounseling.do","rec": 0,"note": "상담을 받으면 청년미래적금 우대금리(0.2%p)도 받을 수 있어요."},{"id": "license","cat": "일자리","org": "고용노동부","name": "청년 국가기술자격 응시료 지원 사업","kw": "보조금","sub": "취업","one": "구직활동을 하거나 경력을 개발하는 청년들의 경제적 부담을 완화하고, 국가기술자격 취득을 통한 취업 경쟁력 강화를 도…","desc": "구직활동을 하거나 경력을 개발하는 청년들의 경제적 부담을 완화하고, 국가기술자격 취득을 통한 취업 경쟁력 강화를 도모","ben": "34세 이하 청년*이(소득 및 취업 여부 무관) 한국산업인력공단이 시행하는 국가기술자격 시험(’26년 기준 491종목)에 응시하는 경우 응시료의 50%를 선 지원\n(1인당 年 3회 지원, 단 예산 242억 원 소진시 마감)\n* ’26년 기준 ’91.1.1. 이후 출생자","who": "","limit": "","how": "한국산업인력공단 Q-Net(https://www.q-net.or.kr) 원서접수 결제 단계에서, 34세 이하 청년인 경우 별도의 신청 절차 없이 50% 할인 자동 적용","review": "","docs": "","when": "상시","etc": "","url": "https://www.q-net.or.kr/man004.do?id=man00402&gSite=Q&gId=","rec": 0,"note": "재무·회계 자격을 준비하는 A씨의 시험 비용 부담을 덜 수 있어요."},{"id": "p30","cat": "금융·복지·문화","org": "농림축산식품부","name": "대학생 천원의 아침밥 지원 확대","kw": "바우처","sub": "건강","one": "아침식사 결식률이 높은 대학생에게 양질의 쌀·쌀가공식품 식단을 제공하여 청년층의 건강한 식습관 형성 지원 및 쌀 소…","desc": "아침식사 결식률이 높은 대학생에게 양질의 쌀·쌀가공식품 식단을 제공하여 청년층의 건강한 식습관 형성 지원 및 쌀 소비 촉진","ben": "대학생들을 대상으로 쌀을 활용한 아침식사를 1천원에 제공","who": "","limit": "","how": "농림축산식품부 사업 추진일정에 따라 운영\n- (농식품부) 전국 대학 신청접수(전년도 ~12월) → 사업대상자 확정(전년도 12월 중)\n→ 사업대상 대학교 천원의 아침밥 운영(1.1.~12.18.) → 사업 결과 및 정산(당해년도 12월)","review": "농림축산식품부(업무대행: 농림수산식품교육문화정보원) 일정에 따라 참여 학교 선정(전년도 12월)","docs": "","when": "","etc": "","url": "https://www.mafra.go.kr/home/5248/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5NSUyRjU3NjAxNiUyRmFydGNsVmlldy5kbyUzRg%3D%3D","rec": 0},{"id": "care","cat": "금융·복지·문화","org": "보건복지부·지자체","name": "가족돌봄청년 지원","sub": "돌봄 지원","one": "가족을 돌보는 청년의 부담 완화","desc": "아픈 가족을 직접 돌보는 청년의 부담을 덜어주는 지원","ben": "돌봄 부담 완화 지원과 상담 연계","who": "아픈 가족을 직접 돌보는 청년","how": "복지로, 거주지 행정복지센터","when": "지자체·사업별 상이","url": "https://www.bokjiro.go.kr","rec": 0,"note": "실제 돌봄 정도와 가구 상황이 요건에 맞는지 확인이 필요해요."},{"id": "loanint","cat": "금융·복지·문화","org": "경기도·수원시","name": "학자금대출 이자지원","sub": "취약계층 및 금융지원","one": "지자체가 학자금대출 이자 일부를 지원","desc": "지자체가 학자금대출 이자 일부를 지원하는 제도","ben": "대출 유형에 따라 이자 일부 지원","who": "학자금대출을 상환 중인 청년 (거주지 요건)","how": "경기도·수원시 공고, 한국장학재단","when": "해당 연도 공고 확인","url": "","rec": 0},{"id": "checkcard","cat": "금융 기초","org": "각 카드사","name": "청년 우대형 체크카드","sub": "소비 관리","one": "통장 잔액 안에서만 결제되는 소비 관리용 카드","desc": "통장 잔액 안에서만 결제되는 소비 관리용 카드","ben": "청년 우대 혜택이 붙은 상품이 있고, 잔액 안에서만 결제돼 이월·리볼빙이 생기지 않아요","who": "과소비를 경계해야 하는 사회초년생","how": "각 카드사","when": "상시","url": "","rec": 0,"note": "탐정단 판단: 카드 이월잔액이 있었던 A씨에게는 신용카드보다 체크카드가 적합해 추천도를 더 높게 줬어요."},{"id": "parking","cat": "금융 기초","org": "은행·증권사","name": "파킹통장·CMA","sub": "비상금 관리","one": "비상금을 잠깐 세워두는 이자 붙는 통장","desc": "수시입출금이 되면서 이자가 붙는 통장","ben": "수시입출금이 되면서 일반 입출금 통장보다 이자가 붙는 경우가 많아요","who": "쓰는 통장과 비상금을 분리하고 싶은 사회초년생","how": "각 금융사","when": "상시","url": "","rec": 0,"note": "금리는 수시로 바뀌고, CMA는 상품에 따라 예금자보호 여부가 달라요."},{"id": "isa","cat": "금융 기초","org": "은행·증권사","name": "ISA (개인종합자산관리계좌)","sub": "자산형성","one": "예금·펀드·ETF를 한 바구니에 담는 절세 계좌","desc": "한 계좌에서 여러 금융상품을 운용하는 절세 계좌","ben": "한 계좌에서 여러 상품을 운용하고, 요건을 채우면 세제 혜택을 받아요","who": "비상자금 확보 후 저축과 투자를 함께 시작하려는 사람","how": "가입 금융사","when": "상시","url": "","rec": 0,"note": "의무 가입기간과 한도는 2026년 기준 확인이 필요해요. 투자는 원금 손실 가능성이 있어요."}];
+const MINE=['intern','gangso','hrd','kuji','kpass','counsel','license','loanrelief','care','loanint','checkcard','parking'];
+const VERIFY={
+  steps:['퓨봇(온통청년 AI)에 A씨 상황을 설명하고 쓸 수 있는 정책을 물었어요','추천된 7개를 고용24·정부24·금융위원회 공지로 하나씩 대조했어요','틀린 정보는 고치고, 대상이 아닌 제도는 삭제했어요','제도 모음 사이트를 추가로 탐색해 A씨에게 맞는 제도와 상품을 더 찾았어요'],
+  cut:[['청년도약계좌','신규 가입이 불가능한 운영 종료 상품'],['청년내일채움공제','신규 가입 불가'],['경기도 청년기본소득','만 24세 대상이라 만 25세 A씨는 연령 미충족'],['수원시 청년 월세 지원','무주택 독립 거주자 대상, 부모님과 동거 중이라 이용 불가']],
+  fix:['청년미래적금 모집 시기','AI 답변 “6월·12월 모집” → 2026년 2차 모집(10/7~10/16) 마감, 다음 일정 미정'],
+  judge:['신용카드 vs 체크카드','과소비를 경계해야 하는 A씨에게는 체크카드가 적합하다고 판단해 추천도를 더 높게 줬어요']
+};
+const LABEL={yes:'신청 가능',no:'불가',check:'확인 필요'};
+const LCLS={yes:'ok',no:'ng',check:'chk'};
+const RES={ok:['✓ 해당','ok'],no:['✗ 해당 없음','ng'],check:['? 확인 필요','chk']};
+const CATIC={'일자리':'💼','교육·직업훈련':'🎓','금융·복지·문화':'🏦','주거':'🏠','금융 기초':'💳','훈련':'🎓','금융':'🏦','교통':'🚇','복지':'🤝'};
+const solved={}; let libSeen=false;
+let libCat='전체';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const allDone=()=>Object.keys(solved).length===CASES.length;
+const ptext=p=>typeof p.t==='function'?p.t():p.t;
+const libCTA=()=>`<button class="cta" id="p2cta"><small>${allDone()?'사건 조사 끝!':'조사하다 막히면'}</small><b>수사 자료실 열기</b>
+  탐정단이 직접 조사하고 검증한 청년정책·금융 자료 ${LIB.length}건이 정리되어 있어요.<br><span class="go">자료실로 이동 →</span></button>`;
+
+function p2Show(tab){
+  homeHint('bar2');
+  $('bar').hidden=true; $('book').hidden=true; $('bar2').hidden=false;
+  $('mini2').innerHTML=avatar(look(),'happy',true);
+  const n=Object.values(solved).filter(d=>d.right).length;
+  $('rank2').textContent=n>=7?'명탐정':n>=4?'정식 탐정':'견습 탐정';
+  document.querySelectorAll('.p2-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  if(tab==='lib') libSeen=true; $('libdot').hidden=libSeen;
+}
+function p2Office(){
+  p2Show('case');
+  $('stage').innerHTML=`<section class="p2office"><div class="cols"><div class="col">
+    <div class="office"><span class="part">2부</span>
+      <h2 class="disp">A씨, 정책 탐정이 되다</h2>
+      <p>${ch().emoji} ${ch().type} A씨에게 사건 파일 ${CASES.length}건이 도착했다.</p>
+      <div class="who">${avatar(look(),'happy',true)}</div><div class="desk"></div></div>
+    </div><div class="col">
+    ${s.stamps.length?'':`<div class="card"><b class="disp" style="font-size:19px;font-weight:400">🧑 조사 대상: A씨 요약</b>
+      <div class="mini-prof"><div><b>만 25세</b>수원, 부모님 동거</div><div><b>4인 가구</b>첫째, 아버지 돌봄</div><div><b>일경험 중</b>종료 후 정규직 목표</div>
+      <div><b>150만</b>자산</div><div><b>740만</b>부채</div><div><b style="color:var(--red)">−590만</b>순자산</div></div>
+      <button class="rel" id="p2brief" style="margin-top:10px">📊 A씨 브리핑 자세히 보기 →</button></div>`}
+    <div class="card memo-tilt"><b class="disp" style="font-size:20px;font-weight:400">📌 탐정 수칙</b>
+      <ol class="list"><li>사건 파일(정책)을 연다.</li><li>돋보기로 조건을 하나씩 조사한다.</li><li>A씨에게 해당되는지 도장으로 판정한다.</li><li>소득처럼 확인이 필요한 조건은 “확인 필요”도 정답이다.</li></ol>
+      ${ch().id==='info'?'<p class="note">💡 정책 레이더: 사건마다 조건 하나를 먼저 찾아줘요.</p>':''}</div>
+    <button class="btn" id="p2go">사건 파일 열기</button>
+    <button class="rel" id="p2lib" style="display:block;margin:14px auto 0">📚 사건 조사 없이 자료실 바로 보기</button>
+    <button class="btn" id="p2back" style="background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)">${s.stamps.length===STAGES.length?'1부 결과 다시 보기':'① 머니 퀘스트 하러 가기'}</button>
+  </div></div></section>`;
+  $('p2go').onclick=p2List; $('p2lib').onclick=()=>p2Lib();
+  $('p2back').onclick=s.stamps.length===STAGES.length?resultScreen:()=>s.stamps.length?mapScreen():pickScreen();
+  if($('p2brief')) $('p2brief').onclick=()=>brief(0);
+  scrollTo({top:0});
+}
+function p2List(){
+  p2Show('case');
+  $('stage').innerHTML=`<section><h2 class="disp pick-h">사건 파일 ${CASES.length}건</h2><p class="hint">파일을 눌러 A씨에게 해당되는지 조사하세요. 해결 ${Object.values(solved).filter(d=>d.right).length} / ${CASES.length}</p>
+  <div class="files">${CASES.map((c,i)=>{const d=solved[c.no];
+    return `<button class="folder" data-no="${c.no}" data-i="${i}"><span class="clip"></span><small>${CATIC[c.cat]||''} ${c.cat}</small><b>${c.name}</b>
+    ${d?`<span class="st ${d.right?'ok':'ng'}">${d.right?'해결':'재조사'}</span>`:''}</button>`}).join('')}</div>
+  ${libCTA()}</section>`;
+  document.querySelectorAll('.folder').forEach(f=>f.onclick=()=>p2Case(+f.dataset.i));
+  $('p2cta').onclick=()=>p2Lib();
+  scrollTo({top:0});
+}
+function p2Case(i){
+  p2Show('case');
+  const c=CASES[i]; let seen=0; const links=[];
+  $('stage').innerHTML=`<section>
+  <button class="rel" id="p2l" style="margin-top:16px">← 사건 목록</button>
+  <article class="dossier" data-no="${c.no}" id="dos"><div class="d-in">
+    <small style="color:var(--muted)">분류: ${c.cat}</small>
+    <h2 class="disp">${c.name}</h2><div class="ex">${c.ex}</div><p style="margin:8px 0 0;font-size:15px">${c.sum}</p>
+    <div class="board" id="board"><svg class="yarn" id="yarn"></svg>
+      <div><h4>🧑 A씨 프로필</h4>${PROFILE.map(p=>`<div class="pin" data-k="${p.k}">${ptext(p)}</div>`).join('')}</div>
+      <div><h4>🔍 정책 조건</h4>${c.conds.map((d,j)=>`<button class="cond" data-j="${j}" aria-label="조건 조사하기"><div class="txt">${d.t}</div><div class="res ${RES[d.r][1]}">${RES[d.r][0]}</div><span class="lens">🔍</span></button>`).join('')}</div>
+    </div>
+    <div class="judge"><p id="jq">돋보기로 조건을 모두 조사하세요 (0 / ${c.conds.length})</p>
+      <div class="jbtns"><button class="jbtn ok" data-v="yes" disabled>신청 가능</button><button class="jbtn ng" data-v="no" disabled>불가</button><button class="jbtn chk" data-v="check" disabled>확인 필요</button></div></div>
+    <div id="verdict"></div>
+  </div></article></section>`;
+  $('p2l').onclick=p2List;
+  const reveal=b=>{
+    if(!b||b.classList.contains('on')) return;
+    const d=c.conds[+b.dataset.j];
+    b.classList.add('on'); const sc=document.createElement('span'); sc.className='scan'; b.appendChild(sc);
+    if(d.k){ const n=document.querySelector(`.pin[data-k="${d.k}"]`); n.classList.add('linked'); links.push([n,b,d.r]); yarn(links); }
+    seen++;
+    $('jq').textContent=seen<c.conds.length?`돋보기로 조건을 모두 조사하세요 (${seen} / ${c.conds.length})`:'판정 도장을 찍어주세요';
+    if(seen===c.conds.length) document.querySelectorAll('.jbtn').forEach(x=>x.disabled=false);
+  };
+  document.querySelectorAll('.cond').forEach(b=>b.onclick=()=>reveal(b));
+  window.onresize=()=>yarn(links);
+  document.querySelectorAll('.jbtn').forEach(b=>b.onclick=()=>p2Judge(c,b.dataset.v));
+  if(ch().id==='info') setTimeout(()=>{reveal(document.querySelector('.cond'));toast('💡 정책 레이더가 조건 하나를 먼저 찾았어요');},500);
+  scrollTo({top:0});
+}
+function yarn(links){
+  const box=$('board'); if(!box) return; const R=box.getBoundingClientRect();
+  $('yarn').innerHTML=links.map(([a,b,r])=>{
+    const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+    const x1=A.right-R.left-4,y1=A.top-R.top+A.height/2,x2=B.left-R.left+4,y2=B.top-R.top+B.height/2;
+    const col=r==='no'?'#8E2A20':r==='check'?'var(--orange)':'var(--red)';
+    return `<path d="M${x1} ${y1} C${x1+18} ${y1+14} ${x2-18} ${y2+14} ${x2} ${y2}" style="stroke:${col}" stroke-width="2.5" fill="none" ${r==='check'?'stroke-dasharray="5 4"':''}/>`;
+  }).join('');
+}
+function p2Judge(c,v){
+  document.querySelectorAll('.jbtn').forEach(x=>x.disabled=true);
+  const right=v===c.ans; solved[c.no]={pick:v,right}; p2Show('case');
+  const st=document.createElement('div'); st.className='bigstamp '+LCLS[v]; st.textContent=LABEL[v]; $('dos').appendChild(st);
+  const done=allDone();
+  $('verdict').innerHTML=`<div class="verdict"><b class="v ${right?'ok':'ng'}">${right?'명추리!':'추리 실패…'}</b>
+    <p style="margin:4px 0 0">정답은 <b>${LABEL[c.ans]}</b>. ${c.why}</p>
+    ${c.verify?`<div class="vmemo">🔎 <b>탐정단 검증 메모</b><br>${c.verify}</div>`:''}
+    <button class="rel" id="p2rel">📚 ${c.rel==='#verify'?'검증 기록 보기':'자료실에서 자세히 보기'} →</button></div>
+    <button class="btn ${done?'orange':''}" id="p2nx">${done?'수사 자료실로 이동':'사건 목록으로'}</button>`;
+  $('p2rel').onclick=()=>p2Lib(c.rel); $('p2nx').onclick=done?()=>p2Lib():p2List;
+  $('p2nx').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function p2Lib(focus){
+  p2Show('lib');
+  if(focus) libCat='전체';
+  const cats=[...new Set(LIB.map(x=>x.cat))];
+  const filters=['전체','⭐ A씨 맞춤','✅ 센터 추천',...cats];
+  const items=LIB.filter(x=>libCat==='전체'||(libCat==='⭐ A씨 맞춤'&&MINE.includes(x.id))||(libCat==='✅ 센터 추천'&&x.rec)||x.cat===libCat);
+  $('stage').innerHTML=`<section><div class="libhead"><span class="part">탐정단 조사 파일</span>
+    <h2 class="disp">📚 수사 자료실</h2><p>사회초년생에게 필요한 청년정책과 금융상품을 탐정단이 직접 조사하고, AI 답변까지 공식 자료로 검증해 정리했어요.</p>
+    <div class="libstats"><div><b>${LIB.length}</b><span>조사 자료</span></div><div><b>${cats.length}</b><span>분야</span></div><div><b>${VERIFY.cut.length}</b><span>검증 후 제외</span></div><div><b>${MINE.length}</b><span>A씨 맞춤</span></div></div></div>
+  <article class="vsec ${focus==='#verify'?'flash':''}" id="verify"><b class="disp" style="font-size:21px;font-weight:400">🔎 탐정단 검증 기록</b>
+    <ol class="vsteps">${VERIFY.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p class="vlab">AI가 추천했지만 검증 후 제외</p>
+    ${VERIFY.cut.map(([n,w])=>`<div class="vrow"><s>${n}</s><span>${w}</span></div>`).join('')}
+    <p class="vlab">AI 답변을 바로잡은 부분</p><div class="vrow"><b>${VERIFY.fix[0]}</b><span>${VERIFY.fix[1]}</span></div>
+    <p class="vlab">탐정단의 판단</p><div class="vrow"><b>${VERIFY.judge[0]}</b><span>${VERIFY.judge[1]}</span></div>
+  </article>
+  <div class="chips">${filters.map(c=>`<button class="chip ${c===libCat?'on':''}" data-c="${c}">${c}</button>`).join('')}</div>
+  <p class="hint" style="margin-top:6px">${items.length}건 · 카드를 눌러 펼쳐보세요</p>
+  <div class="doclist">${items.map(x=>`<article class="doc ${x.id===focus?'open flash':''}" id="d-${x.id}">${MINE.includes(x.id)?'<span class="tagA">A씨 맞춤</span>':''}
+    <button class="doc-h" aria-expanded="${x.id===focus}"><span class="ic">${CATIC[x.cat]||'📄'}</span><span><small>${x.org}${x.sub?' · '+x.sub:''}</small><b>${x.name}</b><small>${x.one}</small>${x.rec?'<span class="recb">✅ 대학일자리플러스센터 추천</span>':''}</span><span class="ar">▾</span></button>
+    <div class="doc-b"><div><dl>
+      ${[['정책 설명',x.desc],['지원 내용',x.ben],['자격 조건',x.who],['참여 제한',x.limit],['신청 방법',x.how],['심사 방법',x.review],['제출 서류',x.docs],['사업 기간',x.when],['기타',x.etc]].filter(([_,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+      ${x.url?`<dt>공식 링크</dt><dd><a href="${x.url}" target="_blank" rel="noopener">${x.url.replace('https://','')}</a></dd>`:''}
+      ${x.note?`<dt>탐정단 메모</dt><dd class="warn">${x.note}</dd>`:''}
+    </dl></div></div>
+  </article>`).join('')}</div>
+  <p class="note">※ 2026년 탐정단 조사 기준. 금액·요건·시기는 바뀔 수 있으니 신청 전 공식 공고를 꼭 확인하세요.</p></section>`;
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{libCat=b.dataset.c;p2Lib();});
+  document.querySelectorAll('.doc-h').forEach(h=>h.onclick=()=>{const d=h.parentElement;d.classList.toggle('open');h.setAttribute('aria-expanded',d.classList.contains('open'));});
+  const tg=focus?(focus==='#verify'?$('verify'):$('d-'+focus)):null;
+  if(tg) setTimeout(()=>tg.scrollIntoView({behavior:'smooth',block:'center'}),60); else scrollTo({top:0});
+}
+document.querySelectorAll('.p2-tabs button').forEach(b=>b.onclick=()=>{b.dataset.t==='case'?p2List():p2Lib();});
+
+$('notelist').innerHTML=PRINCIPLES.map(p=>`<li>${p}</li>`).join('');
+$('notebtn').onclick=()=>{s.noteNew=false;hud();$('note').showModal();};
+$('noteclose').onclick=()=>$('note').close();
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>$('leave').showModal());
+$('leave-no').onclick=()=>$('leave').close();
+$('leave-yes').onclick=()=>{$('leave').close();home();};
+reset(); home();
+</script>
+</body>
+</html>

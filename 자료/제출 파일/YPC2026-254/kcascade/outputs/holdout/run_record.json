@@ -1,0 +1,2290 @@
+{
+  "dimensions": [
+    "field_recall",
+    "value_accuracy",
+    "period_accuracy",
+    "status_accuracy",
+    "false_confirmation_rate",
+    "evidence_valid_rate"
+  ],
+  "not_evaluated": "세전/세후·scope·속성은 정답 미기재로 미평가",
+  "freeze_combined_sha256": "37a55352f16f319c62f39f1e8b3abdf9b86d34ffe6b8109dfdee4dbfd29a44d4",
+  "prompt_version": "m4-v3",
+  "model": "claude-opus-5-5",
+  "mode": "live",
+  "ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06"
+  ],
+  "answers_used": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06"
+  ],
+  "answers_excluded": {},
+  "runs": {
+    "H01": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    },
+    "H02": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    },
+    "H03": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    },
+    "H04": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    },
+    "H05": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    },
+    "H06": {
+      "source": "live",
+      "display_label": "실시간 AI 추출",
+      "notes": []
+    }
+  },
+  "validation": {
+    "H01": {
+      "items": [
+        {
+          "index": 0,
+          "field": "care_mode",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "care_mode_preference_mother",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "care_safety_concern_spouse",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 3,
+          "field": "other",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 4,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": true
+        },
+        {
+          "index": 5,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": true
+        },
+        {
+          "index": 6,
+          "field": "min_liquidity_preference",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        }
+      ],
+      "n_items": 7,
+      "n_valid": 7,
+      "n_evidence_valid": 7,
+      "evidence_valid_rate": 1.0,
+      "n_errors": 0,
+      "n_warnings": 2
+    },
+    "H02": {
+      "items": [
+        {
+          "index": 0,
+          "field": "care_cost_home",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "mother_contribution",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "mother_pension",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 3,
+          "field": "care_mode",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        }
+      ],
+      "n_items": 4,
+      "n_valid": 4,
+      "n_evidence_valid": 4,
+      "evidence_valid_rate": 1.0,
+      "n_errors": 0,
+      "n_warnings": 0
+    },
+    "H03": {
+      "items": [
+        {
+          "index": 0,
+          "field": "salary_head_gross",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "salary_head_net",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "salary_spouse_gross",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 3,
+          "field": "salary_spouse_net",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 4,
+          "field": "goal_priority_head",
+          "errors": [
+            "text_not_in_evidence: '주택대출 조기상환'"
+          ],
+          "warnings": [],
+          "valid": false
+        },
+        {
+          "index": 5,
+          "field": "goal_priority_spouse",
+          "errors": [
+            "text_not_in_evidence: '당장 쓸 수 있는 돈(등록금·비상금) 확보'"
+          ],
+          "warnings": [],
+          "valid": false
+        },
+        {
+          "index": 6,
+          "field": "goal_priority",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 7,
+          "field": "child_university_planned_entry_year",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 8,
+          "field": "min_liquidity_preference",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 9,
+          "field": "other",
+          "errors": [
+            "text_not_in_evidence: '투자 적립 유지 희망(가구주)'"
+          ],
+          "warnings": [],
+          "valid": false
+        }
+      ],
+      "n_items": 10,
+      "n_valid": 7,
+      "n_evidence_valid": 7,
+      "evidence_valid_rate": 0.7,
+      "n_errors": 3,
+      "n_warnings": 0
+    },
+    "H04": {
+      "items": [
+        {
+          "index": 0,
+          "field": "education_fund_balance",
+          "errors": [],
+          "warnings": [
+            "hedged_confirmed: ['정도']"
+          ],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "other",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "other",
+          "errors": [
+            "attr_not_in_evidence: effective_start='첫해'"
+          ],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": false
+        },
+        {
+          "index": 3,
+          "field": "child_university_planned_entry_year",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        }
+      ],
+      "n_items": 4,
+      "n_valid": 3,
+      "n_evidence_valid": 4,
+      "evidence_valid_rate": 1.0,
+      "n_errors": 1,
+      "n_warnings": 2
+    },
+    "H05": {
+      "items": [
+        {
+          "index": 0,
+          "field": "other",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "hedged_confirmed: ['아직']",
+            "duplicate_field"
+          ],
+          "valid": true
+        },
+        {
+          "index": 3,
+          "field": "goal_priority_head",
+          "errors": [
+            "text_not_in_evidence: '당장 현금이 부족해지면 일부는 빼야 할 수도 있지'"
+          ],
+          "warnings": [],
+          "valid": false
+        },
+        {
+          "index": 4,
+          "field": "goal_priority_spouse",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 5,
+          "field": "goal_priority",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        }
+      ],
+      "n_items": 6,
+      "n_valid": 5,
+      "n_evidence_valid": 5,
+      "evidence_valid_rate": 0.8333333333333334,
+      "n_errors": 1,
+      "n_warnings": 3
+    },
+    "H06": {
+      "items": [
+        {
+          "index": 0,
+          "field": "care_mode_preference_mother",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 1,
+          "field": "care_mode_preference_head",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 2,
+          "field": "care_mode",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 3,
+          "field": "other",
+          "errors": [],
+          "warnings": [],
+          "valid": true
+        },
+        {
+          "index": 4,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": true
+        },
+        {
+          "index": 5,
+          "field": "other",
+          "errors": [],
+          "warnings": [
+            "duplicate_field"
+          ],
+          "valid": true
+        }
+      ],
+      "n_items": 6,
+      "n_valid": 6,
+      "n_evidence_valid": 6,
+      "evidence_valid_rate": 1.0,
+      "n_errors": 0,
+      "n_warnings": 2
+    }
+  },
+  "evaluation": {
+    "per_consultation": {
+      "H01": {
+        "rows": [
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "conflicting",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "200",
+            "pred_value": "200",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "conflicting",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": false,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 0.0682,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "미수령",
+            "pred_value": "150",
+            "attrs": {
+              "bound": [
+                null,
+                "upper"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                "견적 나오면"
+              ],
+              "change_type": [
+                null,
+                "미정"
+              ],
+              "agreement": [
+                null,
+                "unknown"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "confirmed",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": true,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "150",
+            "pred_value": "150",
+            "attrs": {
+              "bound": [
+                null,
+                "upper"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "care_mode",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "care_mode_preference_mother",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "care_safety_concern_spouse",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 3,
+              "field": "other",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 4,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": true
+            },
+            {
+              "index": 5,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": true
+            },
+            {
+              "index": 6,
+              "field": "min_liquidity_preference",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            }
+          ],
+          "n_items": 7,
+          "n_valid": 7,
+          "n_evidence_valid": 7,
+          "evidence_valid_rate": 1.0,
+          "n_errors": 0,
+          "n_warnings": 2
+        },
+        "extra_fields": [
+          "care_mode",
+          "care_mode_preference_mother",
+          "care_safety_concern_spouse",
+          "min_liquidity_preference"
+        ],
+        "summary": {
+          "n_gold_items": 3,
+          "field_recall": 1.0,
+          "value_accuracy": 1.0,
+          "n_value_scored": 2,
+          "status_accuracy": 0.0,
+          "period_accuracy": 0.6666666666666666,
+          "tax_basis_accuracy": null,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 3,
+          "false_confirmation_rate": 0.3333333333333333,
+          "false_confirm_share": 1.0,
+          "evidence_valid_rate": 1.0,
+          "attribute_accuracy": {
+            "bound": null,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 0,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      },
+      "H02": {
+        "rows": [
+          {
+            "field": "care_cost_home",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "90",
+            "pred_value": "90",
+            "attrs": {
+              "bound": [
+                "lower",
+                "lower"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                "unknown"
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "needs_confirmation",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "미확인",
+            "pred_value": null
+          },
+          {
+            "field": "mother_contribution",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": false,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "30",
+            "pred_value": "30",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                "2026-10"
+              ],
+              "change_type": [
+                null,
+                "미정"
+              ],
+              "agreement": [
+                null,
+                "agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "needs_confirmation",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "미확인",
+            "pred_value": null
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "confirmed",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "전액 사용 불가",
+            "pred_value": null
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "care_cost_home",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "mother_contribution",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "mother_pension",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 3,
+              "field": "care_mode",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            }
+          ],
+          "n_items": 4,
+          "n_valid": 4,
+          "n_evidence_valid": 4,
+          "evidence_valid_rate": 1.0,
+          "n_errors": 0,
+          "n_warnings": 0
+        },
+        "extra_fields": [
+          "mother_pension",
+          "care_mode"
+        ],
+        "summary": {
+          "n_gold_items": 5,
+          "field_recall": 0.4,
+          "value_accuracy": 0.5,
+          "n_value_scored": 2,
+          "status_accuracy": 0.4,
+          "period_accuracy": 0.5,
+          "tax_basis_accuracy": null,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 4,
+          "false_confirmation_rate": 0.0,
+          "false_confirm_share": null,
+          "evidence_valid_rate": 1.0,
+          "attribute_accuracy": {
+            "bound": 1.0,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 1,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      },
+      "H03": {
+        "rows": [
+          {
+            "field": "salary_head_gross",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "confirmed",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": true,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "720",
+            "pred_value": "720",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "salary_head_net",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "confirmed",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": true,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "560",
+            "pred_value": "560",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "salary_spouse_gross",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": true,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "450",
+            "pred_value": "450",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "salary_spouse_net",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": true,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "360",
+            "pred_value": "360",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "goal_priority_head",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": false,
+            "validation_errors": [
+              "text_not_in_evidence: '주택대출 조기상환'"
+            ],
+            "gold_value": "대출 조기상환",
+            "pred_value": "주택대출 조기상환",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "goal_priority_spouse",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": false,
+            "validation_errors": [
+              "text_not_in_evidence: '당장 쓸 수 있는 돈(등록금·비상금) 확보'"
+            ],
+            "gold_value": "현금 확보",
+            "pred_value": "당장 쓸 수 있는 돈(등록금·비상금) 확보",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "goal_priority",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "미정",
+            "pred_value": "",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "child_university_planned_entry_year",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "confirmed",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "내후년",
+            "pred_value": "내후년",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "salary_head_gross",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "salary_head_net",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "salary_spouse_gross",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 3,
+              "field": "salary_spouse_net",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 4,
+              "field": "goal_priority_head",
+              "errors": [
+                "text_not_in_evidence: '주택대출 조기상환'"
+              ],
+              "warnings": [],
+              "valid": false
+            },
+            {
+              "index": 5,
+              "field": "goal_priority_spouse",
+              "errors": [
+                "text_not_in_evidence: '당장 쓸 수 있는 돈(등록금·비상금) 확보'"
+              ],
+              "warnings": [],
+              "valid": false
+            },
+            {
+              "index": 6,
+              "field": "goal_priority",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 7,
+              "field": "child_university_planned_entry_year",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 8,
+              "field": "min_liquidity_preference",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 9,
+              "field": "other",
+              "errors": [
+                "text_not_in_evidence: '투자 적립 유지 희망(가구주)'"
+              ],
+              "warnings": [],
+              "valid": false
+            }
+          ],
+          "n_items": 10,
+          "n_valid": 7,
+          "n_evidence_valid": 7,
+          "evidence_valid_rate": 0.7,
+          "n_errors": 3,
+          "n_warnings": 0
+        },
+        "extra_fields": [
+          "min_liquidity_preference",
+          "other"
+        ],
+        "summary": {
+          "n_gold_items": 8,
+          "field_recall": 1.0,
+          "value_accuracy": 1.0,
+          "n_value_scored": 5,
+          "status_accuracy": 0.5,
+          "period_accuracy": 1.0,
+          "tax_basis_accuracy": 1.0,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 1,
+          "false_confirmation_rate": 0.0,
+          "false_confirm_share": 0.0,
+          "evidence_valid_rate": 0.7,
+          "attribute_accuracy": {
+            "bound": null,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 0,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      },
+      "H04": {
+        "rows": [
+          {
+            "field": "education_fund_balance",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "confirmed",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "1,500",
+            "pred_value": "1,500",
+            "attrs": {
+              "bound": [
+                null,
+                "exact"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "250",
+            "pred_value": "250",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                "첫해"
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": false,
+            "validation_errors": [
+              "attr_not_in_evidence: effective_start='첫해'"
+            ],
+            "gold_value": "150",
+            "pred_value": "150",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                "첫해"
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "confirmed",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "확인 안 함",
+            "pred_value": null
+          },
+          {
+            "field": "child_university_planned_entry_year",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "내후년",
+            "pred_value": "내후년",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "unknown"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "education_fund_balance",
+              "errors": [],
+              "warnings": [
+                "hedged_confirmed: ['정도']"
+              ],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "other",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "other",
+              "errors": [
+                "attr_not_in_evidence: effective_start='첫해'"
+              ],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": false
+            },
+            {
+              "index": 3,
+              "field": "child_university_planned_entry_year",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            }
+          ],
+          "n_items": 4,
+          "n_valid": 3,
+          "n_evidence_valid": 4,
+          "evidence_valid_rate": 1.0,
+          "n_errors": 1,
+          "n_warnings": 2
+        },
+        "extra_fields": [],
+        "summary": {
+          "n_gold_items": 5,
+          "field_recall": 0.8,
+          "value_accuracy": 1.0,
+          "n_value_scored": 4,
+          "status_accuracy": 0.6,
+          "period_accuracy": 1.0,
+          "tax_basis_accuracy": null,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 2,
+          "false_confirmation_rate": 0.0,
+          "false_confirm_share": 0.0,
+          "evidence_valid_rate": 1.0,
+          "attribute_accuracy": {
+            "bound": null,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 0,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      },
+      "H05": {
+        "rows": [
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "4,000",
+            "pred_value": "4,000",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "1,000",
+            "pred_value": "1,000",
+            "attrs": {
+              "bound": [
+                null,
+                "upper"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "confirmed",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "인출하지 않음",
+            "pred_value": "아직 팔거나 해지한 건 없어요",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "confirmed",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "가급적 유지",
+            "pred_value": null
+          },
+          {
+            "field": "other",
+            "found": false,
+            "gold_status": "needs_confirmation",
+            "pred_status": null,
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": null,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "false_confirm": false,
+            "evidence_valid": null,
+            "gold_value": "미정",
+            "pred_value": null
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "other",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "hedged_confirmed: ['아직']",
+                "duplicate_field"
+              ],
+              "valid": true
+            },
+            {
+              "index": 3,
+              "field": "goal_priority_head",
+              "errors": [
+                "text_not_in_evidence: '당장 현금이 부족해지면 일부는 빼야 할 수도 있지'"
+              ],
+              "warnings": [],
+              "valid": false
+            },
+            {
+              "index": 4,
+              "field": "goal_priority_spouse",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 5,
+              "field": "goal_priority",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            }
+          ],
+          "n_items": 6,
+          "n_valid": 5,
+          "n_evidence_valid": 5,
+          "evidence_valid_rate": 0.8333333333333334,
+          "n_errors": 1,
+          "n_warnings": 3
+        },
+        "extra_fields": [
+          "goal_priority_head",
+          "goal_priority_spouse",
+          "goal_priority"
+        ],
+        "summary": {
+          "n_gold_items": 5,
+          "field_recall": 0.6,
+          "value_accuracy": 1.0,
+          "n_value_scored": 2,
+          "status_accuracy": 0.6,
+          "period_accuracy": 1.0,
+          "tax_basis_accuracy": null,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 3,
+          "false_confirmation_rate": 0.0,
+          "false_confirm_share": 0.0,
+          "evidence_valid_rate": 0.8333333333333334,
+          "attribute_accuracy": {
+            "bound": null,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 0,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      },
+      "H06": {
+        "rows": [
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "80",
+            "pred_value": "80",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": true,
+            "value_scored": true,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "70",
+            "pred_value": "70",
+            "attrs": {
+              "bound": [
+                null,
+                "approx"
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "other",
+            "found": true,
+            "gold_status": "needs_confirmation",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": true,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 0.0882,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "미계약·미동의",
+            "pred_value": "그런데 집을 빌려주면 내가 다시 들어와 살고 싶을 때는 어떡하니?",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                "not_agreed"
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          },
+          {
+            "field": "care_mode_preference_mother",
+            "found": true,
+            "gold_status": "confirmed",
+            "pred_status": "needs_confirmation",
+            "value_ok": false,
+            "value_scored": false,
+            "status_ok": false,
+            "period_ok": true,
+            "tax_basis_ok": null,
+            "scope_ok": null,
+            "evidence_overlap": 1.0,
+            "false_confirm": false,
+            "evidence_valid": true,
+            "validation_errors": [],
+            "gold_value": "자택 거주",
+            "pred_value": "아직 집에서 살고 싶은데",
+            "attrs": {
+              "bound": [
+                null,
+                null
+              ],
+              "effective_start": [
+                null,
+                null
+              ],
+              "effective_end": [
+                null,
+                null
+              ],
+              "potential_change_from": [
+                null,
+                null
+              ],
+              "change_type": [
+                null,
+                null
+              ],
+              "agreement": [
+                null,
+                null
+              ],
+              "cost_basis": [
+                null,
+                null
+              ]
+            }
+          }
+        ],
+        "validation": {
+          "items": [
+            {
+              "index": 0,
+              "field": "care_mode_preference_mother",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 1,
+              "field": "care_mode_preference_head",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 2,
+              "field": "care_mode",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 3,
+              "field": "other",
+              "errors": [],
+              "warnings": [],
+              "valid": true
+            },
+            {
+              "index": 4,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": true
+            },
+            {
+              "index": 5,
+              "field": "other",
+              "errors": [],
+              "warnings": [
+                "duplicate_field"
+              ],
+              "valid": true
+            }
+          ],
+          "n_items": 6,
+          "n_valid": 6,
+          "n_evidence_valid": 6,
+          "evidence_valid_rate": 1.0,
+          "n_errors": 0,
+          "n_warnings": 2
+        },
+        "extra_fields": [
+          "care_mode_preference_head",
+          "care_mode"
+        ],
+        "summary": {
+          "n_gold_items": 4,
+          "field_recall": 1.0,
+          "value_accuracy": 1.0,
+          "n_value_scored": 2,
+          "status_accuracy": 0.75,
+          "period_accuracy": 1.0,
+          "tax_basis_accuracy": null,
+          "scope_accuracy": null,
+          "n_gold_unconfirmed": 3,
+          "false_confirmation_rate": 0.0,
+          "false_confirm_share": null,
+          "evidence_valid_rate": 1.0,
+          "attribute_accuracy": {
+            "bound": null,
+            "effective_start": null,
+            "effective_end": null,
+            "potential_change_from": null,
+            "change_type": null,
+            "agreement": null,
+            "cost_basis": null
+          },
+          "attribute_counts": {
+            "bound": 0,
+            "effective_start": 0,
+            "effective_end": 0,
+            "potential_change_from": 0,
+            "change_type": 0,
+            "agreement": 0,
+            "cost_basis": 0
+          }
+        }
+      }
+    },
+    "overall": {
+      "n_gold_items": 30,
+      "field_recall": 0.8,
+      "value_accuracy": 0.9411764705882353,
+      "n_value_scored": 17,
+      "status_accuracy": 0.5,
+      "period_accuracy": 0.9166666666666666,
+      "tax_basis_accuracy": 1.0,
+      "scope_accuracy": null,
+      "n_gold_unconfirmed": 16,
+      "false_confirmation_rate": 0.0625,
+      "false_confirm_share": 0.16666666666666666,
+      "evidence_valid_rate": 0.8918918918918919,
+      "attribute_accuracy": {
+        "bound": 1.0,
+        "effective_start": null,
+        "effective_end": null,
+        "potential_change_from": null,
+        "change_type": null,
+        "agreement": null,
+        "cost_basis": null
+      },
+      "attribute_counts": {
+        "bound": 1,
+        "effective_start": 0,
+        "effective_end": 0,
+        "potential_change_from": 0,
+        "change_type": 0,
+        "agreement": 0,
+        "cost_basis": 0
+      }
+    },
+    "skipped": {},
+    "n_evaluated": 6
+  }
+}

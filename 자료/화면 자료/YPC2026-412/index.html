@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자영업자 실수령 계산기</title>
+<style>
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url('fonts/Pretendard-Regular.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url('fonts/Pretendard-Medium.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url('fonts/Pretendard-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url('fonts/Pretendard-Bold.woff2') format('woff2')}
+/* 레이아웃: 왼쪽 장부(입력) · 오른쪽 결과. 요약 한 줄 → 판정 → 연도표 → 차트 → 달력 순 */
+:root{
+  /* 레이아웃: 가운데 정렬 큰 제목, 넓은 여백, 연회색 바탕 위 흰 카드, 파란 텍스트 링크와 알약 버튼 */
+  --bg:#f3f6f5; --panel:#ffffff; --ink:#1e293b; --ink2:#475569; --ink3:#64748b; --line:#e2e8f0;
+  --accent:#059669; --accent-soft:#e7f6f0; --navy:#334155;
+  --down:#f0603c; --up:#059669; --total:#334155;
+  --warn-bg:#fdf3dc; --warn-ink:#92400e; --ok-bg:#e7f6f0; --ok-ink:#047857;
+  --pillbg:#334155; --pillink:#ffffff; --field:#f3f6f5; --hero:transparent;
+  --display:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b1110; --panel:#151d1b; --ink:#eef3f1; --ink2:#c2ccc9; --ink3:#8b9894; --line:#27322f;
+    --accent:#34d399; --accent-soft:#12302a; --navy:#cbd5e1;
+    --down:#f27a5b; --up:#34d399; --total:#cbd5e1;
+    --warn-bg:#3a2714; --warn-ink:#f5c08a; --ok-bg:#12302a; --ok-ink:#86efc4;
+    --pillbg:#e2e8f0; --pillink:#0f172a; --field:#1d2724; --hero:transparent;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1110; --panel:#151d1b; --ink:#eef3f1; --ink2:#c2ccc9; --ink3:#8b9894; --line:#27322f;
+  --accent:#34d399; --accent-soft:#12302a; --navy:#cbd5e1;
+  --down:#f27a5b; --up:#34d399; --total:#cbd5e1;
+  --warn-bg:#3a2714; --warn-ink:#f5c08a; --ok-bg:#12302a; --ok-ink:#86efc4;
+  --pillbg:#e2e8f0; --pillink:#0f172a; --field:#1d2724; --hero:transparent;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-size:clamp(24px,4vw,34px);margin:0;text-wrap:balance;line-height:1.25}
+header p{margin:6px 0 0;color:var(--ink2);max-width:65ch}
+.notice{font-size:13px;color:var(--warn-ink);background:var(--warn-bg);padding:8px 12px;border-radius:6px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.inputs{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;display:flex;flex-direction:column;gap:8px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font-weight:600;font-size:13px;color:var(--accent);padding:0 8px 0 0;float:left;width:100%;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row.stack{flex-direction:column;align-items:stretch}.row.stack select{width:100%;font-size:13.5px}
+.row label{font-size:13.5px;color:var(--ink2);flex:1}
+.row input[type=number],.row select{width:112px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;text-align:right}
+.row select{width:150px;text-align:left}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.unit{font-size:12px;color:var(--ink3)}
+.range-set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2)}
+.range-set input{width:72px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:var(--field);color:var(--ink);font:inherit;text-align:right;font-variant-numeric:tabular-nums}
+.range-set #rangeOut{margin-left:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns button{flex:1}
+button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover{background:var(--accent-soft)}
+.results{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hero{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px}
+.hero .big{word-break:keep-all;font-family:var(--display);font-size:clamp(20px,3.4vw,30px);line-height:1.3;text-wrap:balance}
+.hero .big b{color:var(--accent)}
+.hero .sub{color:var(--ink2);margin-top:6px;font-size:14px}
+.slider{display:flex;flex-direction:column;gap:6px}
+.slider .row label{font-weight:600;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+h2{font-size:16px;margin:0 0 10px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.pill.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.judge{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.judge div{display:flex;flex-direction:column;gap:4px}
+.judge .k{font-size:12.5px;color:var(--ink3)}
+.judge .v{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:12.5px;color:var(--ink2);font-weight:600}
+tr.total td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
+td small,th small{display:block;color:var(--ink3);font-weight:400;font-size:11.5px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink2);font-size:12px}
+svg .val{fill:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+svg .grid{stroke:var(--line);stroke-width:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cal{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cal li{display:grid;grid-template-columns:86px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal li:last-child{border-bottom:0}
+.cal .when{font-weight:600;font-variant-numeric:tabular-nums}
+.cal .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.cal .what small{display:block;color:var(--ink3)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile .k{font-size:12.5px;color:var(--ink3)}
+.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600}
+details .body{margin-top:10px;color:var(--ink2);font-size:13.5px}
+details li{margin-bottom:4px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--panel);padding:6px 9px;border-radius:6px;font-size:12.5px;display:none;z-index:5;white-space:nowrap}
+footer{font-size:12.5px;color:var(--ink3);max-width:80ch}
+.pass{color:var(--ok-ink);font-weight:600}.fail{color:var(--down);font-weight:600}
+
+/* 템플릿 스타일 */
+body{letter-spacing:-0.015em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;gap:24px;padding-top:56px}
+header{text-align:center;padding:40px 16px 48px;display:flex;flex-direction:column;align-items:center}
+header svg.shop{display:block;width:64px;height:auto;margin:0 auto 12px}
+header .tag{font-size:17px;font-weight:600;color:var(--accent);margin-bottom:10px}
+header h1{font-weight:700;font-size:clamp(36px,6vw,64px);color:var(--ink);letter-spacing:-0.035em;line-height:1.08}
+header,.hero,.notice{word-break:keep-all}
+header p{color:var(--ink2);font-size:clamp(17px,2vw,21px);line-height:1.5;margin:18px auto 0;max-width:46ch}
+header .hash{display:none}
+.tiles{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.tiles a{color:var(--accent);text-decoration:none;font-size:17px}
+.tiles a::after{content:" ›"}
+.tiles a:hover{text-decoration:underline}
+.tiles a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.notice{background:transparent;color:var(--ink3);text-align:center;font-size:12.5px;padding:0 16px;max-width:820px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
+.hero{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:4px 4px 12px 12px;padding:32px;text-align:center}
+.hero .big{font-family:var(--display);font-weight:700;letter-spacing:-0.03em;font-size:clamp(24px,3.4vw,36px)}
+.hero .big b{color:var(--accent);font-weight:700}
+.hero .sub{color:var(--ink3);font-size:15px;max-width:60ch;margin:10px auto 0}
+h2{font-size:24px;font-weight:700;letter-spacing:-0.025em;margin-bottom:18px}
+legend{color:var(--ink);font-weight:600;font-size:15px}
+fieldset{border-top-color:var(--line)}
+.row label{color:var(--ink2)}
+.row input[type=number],.row select{background:var(--field);border:1px solid transparent;border-radius:6px;padding:8px 10px}
+.row input[type=number]:focus,.row select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+button{border-radius:999px;padding:10px 18px;font-weight:500;border:0;background:var(--field);color:var(--accent)}
+button:hover{background:var(--accent-soft)}
+#blankBtn{background:var(--pillbg)!important;color:var(--pillink)!important}
+.btns button{white-space:nowrap;font-size:14px;padding:10px 12px;border-radius:8px}
+.tile{background:var(--bg);border:0;border-left:3px solid var(--accent);border-radius:0;padding:14px 18px}
+.tile .v{color:var(--ink);font-weight:700;font-size:26px}
+.judge .v{font-weight:700}
+.pill{border-radius:4px;padding:3px 10px;font-weight:500}
+th,td{border-bottom-color:var(--line)}
+tr.total td{border-top:1px solid var(--ink);color:var(--ink)}
+input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+input[type=checkbox]{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <svg class="shop" width="64" height="55" viewBox="0 0 56 48" aria-hidden="true"><path d="M4 16 L10 4 H46 L52 16 Z" fill="var(--accent)"/><path d="M4 16 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><rect x="9" y="22" width="38" height="24" rx="2" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="15" y="29" width="10" height="17" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="30" y="29" width="12" height="9" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg>
+    <span class="tag">자영업자 재무 점검</span>
+    <h1>자영업자 실수령 계산기</h1>
+    <nav class="tiles" aria-label="바로가기">
+    <a href="#compare">연도별 비교</a><a href="#calendar">세금 달력</a>
+    <a href="#breakdown">항목별 증감</a><a href="#reserve-sec">모아 둘 돈</a>
+  </nav>
+    <p>매출이 같아도 실수령액은 달라집니다. 과세유형 전환, 종합소득세, 건강보험료, 직원 퇴직금을 반영해 앞으로 3년의 월 실수령액을 계산합니다. 5월 세금 고지서에 당황하지 않도록 언제 얼마를 내야 하는지, 지금부터 매달 얼마를 모아 두면 되는지 함께 알려 드립니다.</p>
+    <div class="hash">#부가세 #종합소득세 #건강보험료 #퇴직금</div>
+  </div>
+</header>
+<div class="notice">단위는 만 원입니다. 2026년 현행 법령 기준의 근사 계산이며, 세금 효과는 가정에 따른 추정으로 보장되지 않습니다. 실제 신고는 세무사 확인이 필요합니다. 처음 값은 미용실 예시(2025년 7월 개업)입니다. 내 사업장으로 계산하려면 왼쪽 위 "직접 입력하기"를 누르세요.</div>
+
+<div class="grid">
+<form class="panel inputs" id="form" onsubmit="return false">
+  <div class="btns"><button type="button" id="reset">미용실 예시 보기</button><button type="button" id="blankBtn" style="background:var(--accent);color:var(--panel)">직접 입력하기</button></div>
+  <div class="unit" id="modeNote">지금은 미용실 예시(2025년 7월 개업) 값입니다.</div>
+  <fieldset><legend>업종과 매출</legend>
+    <div class="row stack"><label for="vaRate">업종</label><select id="vaRate">
+      <option value="0.15">음식점·카페·소매 (15%)</option>
+      <option value="0.2">제조·농어업·소화물 운송 (20%)</option>
+      <option value="0.25">숙박 (25%)</option>
+      <option value="0.3">미용·세탁·수리·운송 등 기타 서비스 (30%)</option>
+      <option value="0.4">부동산임대·전문서비스·사업지원 (40%)</option></select></div>
+    <div class="unit">괄호 안은 간이과세 업종별 부가가치율입니다 (부가가치세법 시행령 제111조). 학원·병원 같은 면세사업자는 부가세가 없어 이 계산기 대상이 아닙니다.</div>
+    <div class="row"><label for="sales">월 평균 매출 <span class="unit">(부가세 포함)</span></label><input type="number" id="sales" step="10" min="0"></div>
+    <div class="row"><label for="cardShare">매출 중 카드 결제 비중 %</label><input type="number" id="cardShare" min="0" max="100"></div>
+    <div class="row"><label for="feeRate">카드 수수료율 %</label><input type="number" id="feeRate" step="0.05" min="0"></div>
+    <div class="row"><label for="baseYear">올해 연도</label><input type="number" id="baseYear" step="1" min="2026"></div>
+  </fieldset>
+  <fieldset><legend>작년 실적과 과세유형</legend>
+    <div class="row"><label for="curType">올해 과세유형</label><select id="curType"><option value="simple">간이과세자</option><option value="general">일반과세자</option></select></div>
+    <div class="row"><label for="prevSales">작년 매출 합계 <span class="unit">(부가세 포함)</span></label><input type="number" id="prevSales" step="100" min="0"></div>
+    <div class="row"><label for="prevMonths">작년 영업 개월수</label><input type="number" id="prevMonths" step="1" min="1" max="12"></div>
+    <div class="unit">1년 내내 영업했다면 12, 작년에 개업했다면 영업한 개월수를 넣으세요. 신규사업자는 12개월로 환산해 판정합니다.</div>
+    <div class="row"><label for="prevTax">작년 소득세 결정세액</label><input type="number" id="prevTax" step="0.1" min="0"></div>
+  </fieldset>
+  <fieldset><legend>월 운영비 <span class="unit">(세금계산서를 받는 비용)</span></legend>
+    <div class="row"><label for="rent">임대료</label><input type="number" id="rent" min="0"></div>
+    <div class="row"><label for="mgmt">관리비</label><input type="number" id="mgmt" min="0"></div>
+    <div class="row"><label for="mat">재료·상품 매입비</label><input type="number" id="mat" min="0"></div>
+    <div class="row"><label for="plat">플랫폼·배달 수수료</label><input type="number" id="plat" min="0"></div>
+    <div class="row"><label for="book">세무 기장료</label><input type="number" id="book" min="0"></div>
+    <div class="row"><label for="etc">기타 경비</label><input type="number" id="etc" min="0"></div>
+  </fieldset>
+  <fieldset><legend>인건비</legend>
+    <div class="row"><label for="wage">직원 급여 합계 (월) <span class="unit">(없으면 0)</span></label><input type="number" id="wage" min="0"></div>
+    <div class="row"><label for="insRate">사업주 4대보험 부담률 %</label><input type="number" id="insRate" step="0.0001" min="0"></div>
+    <div class="row"><label for="retireOn">퇴직금 적립 반영 <span class="unit">(2년차부터)</span></label><input type="checkbox" id="retireOn"></div>
+  </fieldset>
+  <fieldset><legend>인테리어·장비 투자</legend>
+    <div class="row"><label for="capex">취득가</label><input type="number" id="capex" step="100" min="0"></div>
+    <div class="row"><label for="life">감가상각 내용연수 <span class="unit">(년)</span></label><input type="number" id="life" min="1"></div>
+  </fieldset>
+  <fieldset><legend>보험료·연금 납입</legend>
+    <div class="row"><label for="pension">국민연금 기준소득월액</label><input type="number" id="pension" step="0.1" min="0"></div>
+    <div class="row"><label for="health">현재 건보료 (월) <span class="unit">(지역가입자)</span></label><input type="number" id="health" step="0.01" min="0"></div>
+    <div class="row"><label for="irp">IRP·연금저축 연 납입</label><input type="number" id="irp" min="0"></div>
+    <div class="row"><label for="yellow">노란우산공제 연 납입</label><input type="number" id="yellow" min="0"></div>
+  </fieldset>
+  <fieldset><legend>추가로 받을 수 있는 공제</legend>
+    <div class="row"><label for="deps">본인 외 부양가족 수 <span class="unit">(자녀 포함)</span></label><input type="number" id="deps" min="0" step="1"></div>
+    <div class="row"><label for="kids">그중 8세 이상 자녀 수</label><input type="number" id="kids" min="0" step="1"></div>
+    <div class="unit">부양가족은 연 소득 100만 원 이하인 배우자·자녀·부모 등입니다. 1명당 150만 원을 소득에서 빼 줍니다.</div>
+    <div class="row"><label for="dbl">복식부기로 장부 작성 <span class="unit">(세무사 기장이면 대부분 해당)</span></label><input type="checkbox" id="dbl"></div>
+    <div class="row"><label for="bookTh">장부 기준 업종</label><select id="bookTh">
+      <option value="30000">도소매 등 3억</option><option value="15000">제조·음식·숙박·운수 등 1.5억</option><option value="7500">서비스·부동산임대 등 7,500만</option></select></div>
+    <div class="unit">작년 매출이 이 기준보다 적은 작은 사업자가 복식부기로 신고하면 소득세의 20%(최대 100만 원)를 깎아 줍니다. 기준 이상이면 원래 복식부기가 의무라 공제가 없습니다.</div>
+  </fieldset>
+</form>
+
+<div class="results">
+  <section class="hero">
+    <div class="big" id="heroLine"></div>
+    <div class="sub" id="heroSub"></div>
+  </section>
+
+  <section class="panel slider">
+    <div class="row"><label for="adj">매출이 늘거나 줄면?</label><span id="adjOut" class="pill ok"></span></div>
+    <input type="range" id="adj" min="720" max="1080" step="1" value="900" aria-label="분석할 월 매출">
+    <div class="range-set"><label for="adjMin">최저 월 매출</label><input type="number" id="adjMin" value="720" min="0" step="10"><span class="unit">만 원</span>
+      <label for="adjMax">최고 월 매출</label><input type="number" id="adjMax" value="1080" min="0" step="10"><span class="unit">만 원</span>
+      <span class="unit" id="rangeOut">월 매출 720 ~ 1,080</span></div>
+    <div class="unit">슬라이더를 움직이면 아래 결과가 모두 바뀝니다. 최저·최고 월 매출을 바꾸면 슬라이더 범위가 달라집니다. 월 매출이 866.7을 넘느냐에 따라 간이과세 유지 여부가 갈립니다.</div>
+  </section>
+
+  <section class="panel"><h2>과세유형 판정</h2><div class="judge" id="judge"></div></section>
+
+  <section class="panel" id="compare"><h2>연도별 비교</h2><div class="scroll"><table id="tbl"></table></div></section>
+
+  <section class="panel" id="breakdown"><h2 id="wfTitle">항목별 실수령액 증감</h2><div id="wf"></div></section>
+
+  <section class="panel" id="calendar"><h2>세금 달력</h2><ul class="cal" id="cal"></ul></section>
+
+  <section class="panel" id="reserve-sec"><h2>지금부터 따로 모아 둘 돈</h2><div class="two" id="reserve"></div></section>
+
+  <section class="panel"><details id="lineSec"><summary>매출 구간별로 보기: 매출에 따른 실수령액 (월)</summary><div style="margin-top:14px">
+    <p class="unit" style="margin:-4px 0 10px;font-size:13px">가로축은 월 매출, 세로축은 월 실수령액입니다. 초록 선(올해)과 빨간 선(2년 뒤)의 간격이 같은 매출에서 덜 받게 되는 금액입니다. 매출이 점선(간이과세 기준) 아래로 내려가면 일반과세로 바뀌지 않아 빨간 선이 위로 꺾입니다. 세로 초록선은 지금 입력한 매출입니다.</p>
+    <div class="legend"><span><i style="background:var(--up)"></i><span id="lg1"></span></span><span><i style="background:var(--down)"></i><span id="lg3"></span></span></div>
+    <div id="line"></div></div></details></section>
+  <section class="panel"><details><summary>계산식과 근거 보기</summary><div class="body"><ul>
+    <li>간이과세 기준: 직전연도 공급대가 1억 400만 원 미만. 신규사업자는 12개월로 환산. 기준을 넘으면 다음 해 7월 1일부터 일반과세 (부가가치세법 제61조, 시행령 제109조). 연 4,800 미만이면 납부 면제.</li>
+    <li>간이 부가세 = 공급대가 × 업종 부가가치율 × 10% − 과세매입 × 0.5% − 신용카드 발행세액공제</li>
+    <li>일반 부가세 = 매출 ÷ 11 − 과세매입 ÷ 11 − 신용카드 발행세액공제</li>
+    <li>신용카드 발행세액공제: 2026년까지 1.3%(연 1,000 한도), 2027년부터 1%(연 500 한도). 개정안 1.2%는 반영하지 않았습니다 (부가가치세법 제46조).</li>
+    <li>간이과세 연도 필요경비 = 사업비(부가세 포함) + 사업주 4대보험 + 카드수수료 + 감가상각 + 납부 부가세 + 본인 지역건보료. 일반과세 연도는 매출과 과세매입을 부가세 제외 금액으로 계산합니다.</li>
+    <li>소득세 = (소득금액 − 본인공제 150 − 국민연금 보험료) × 기본세율 − 표준세액공제 7 − 연금계좌세액공제(납입액의 15%, 소득금액 4,500 초과 시 12%). 지방소득세 10% 가산 (소득세법 제55조, 제59조의3).</li>
+    <li>부양가족 1명당 150 소득공제 (소득세법 제50조). 8세 이상 자녀 세액공제: 1명 25, 2명 55, 3명부터 1명당 40 추가 (소득세법 제59조의2).</li>
+    <li>노란우산공제 소득공제 한도: 사업소득금액 4,000 이하 600, 6,000 이하 500, 1억 이하 400, 초과 200 (조세특례제한법 제86조의3).</li>
+    <li>기장세액공제: 직전연도 매출이 간편장부 기준 미만인 사업자가 복식부기로 신고하면 산출세액의 20%, 한도 100 (소득세법 제56조의2). 2년차부터는 그 전해 매출로 다시 판정합니다.</li>
+    <li>국민연금 보험료 = 기준소득월액 × 9.5%. 이후 연도 인상분은 반영하지 않았습니다.</li>
+    <li>지역건보료 = 전년도 소득금액 ÷ 12 × 7.19% × (1 + 장기요양 13.14%). 재산분 0 가정. 11월부터 전년도 소득이 반영됩니다. 3년차는 1년차 소득이 반영된 보험료를 12개월 적용했습니다.</li>
+    <li>퇴직금 적립 = 월급여 ÷ 12 (근로자퇴직급여 보장법 제8조). 1년차는 적립하지 않는 현재 상태로 계산합니다.</li>
+    <li>중간예납 = 전년도 소득세의 절반. 50만 원 미만이면 고지하지 않습니다 (소득세법 제65조).</li>
+    <li>전환이 연중에 일어나는 해는 반기별로 나눠 계산합니다.</li>
+  </ul></div></details></section>
+
+  <section class="panel"><details><summary>예시 값 검산표</summary><div class="body"><div class="scroll"><table id="chk"></table></div></div></details></section>
+</div>
+</div>
+<footer>이 계산기는 교육·상담 보조용입니다. 재산분 건보료, 각종 감면, 성실신고 여부 등 개별 사정은 반영하지 않았습니다.</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/*CORE-START*/
+var DEFAULTS={sales:900,baseYear:2026,curType:"simple",prevSales:4500,prevMonths:6,vaRate:0.3,
+ rent:230,mgmt:17,mat:13,plat:3,book:10,etc:10,wage:220,insRate:10.6674,retireOn:true,
+ cardShare:80,feeRate:0.5,capex:6500,life:5,pension:87.1,irp:120,health:8.8127,prevTax:56.7355,yellow:0,deps:0,kids:0,dbl:false,bookTh:7500};
+var BLANK={sales:0,baseYear:2026,curType:"simple",prevSales:0,prevMonths:12,vaRate:0.3,rent:0,mgmt:0,mat:0,plat:0,book:0,etc:0,wage:0,insRate:10.6674,retireOn:true,cardShare:80,feeRate:0.5,capex:0,life:5,pension:0,irp:0,health:0,prevTax:0,yellow:0,deps:0,kids:0,dbl:false,bookTh:7500};
+var LIMIT=10400, EXEMPT=4800, HEALTH=0.0719*1.1314, PENSION=0.095;
+function bracket(b){
+  if(b<=0)return 0;
+  if(b<=1400)return b*0.06; if(b<=5000)return b*0.15-126; if(b<=8800)return b*0.24-576;
+  if(b<=15000)return b*0.35-1544; if(b<=30000)return b*0.38-1994; if(b<=50000)return b*0.40-2594;
+  if(b<=100000)return b*0.42-3594; return b*0.45-6594;
+}
+function calc(p){
+  var A=p.sales*12, y0=p.baseYear;
+  var purch=(p.rent+p.mgmt+p.mat+p.plat+p.book+p.etc)*12;
+  var ins=p.wage*p.insRate/100, fee=p.sales*p.cardShare/100*p.feeRate/100;
+  var labor=(p.wage+ins+fee)*12;
+  var cash=purch+labor;
+  var dep=p.life>0?p.capex/p.life:0;
+  var pen=p.pension*PENSION*12;
+  var t=function(a){return a<LIMIT?"simple":"general"};
+  var prevAnn=p.prevMonths>0?p.prevSales/p.prevMonths*12:null;
+  var mid=prevAnn===null?p.curType:t(prevAnn), late=t(A);
+  var halves=[p.curType,mid,mid,late,late,late];
+  function credit(y){var c=A*p.cardShare/100;return y<=2026?Math.min(c*0.013,1000):Math.min(c*0.01,500)}
+  function vatS(y){return A<EXEMPT?0:Math.max(0,A*p.vaRate*0.1-purch*0.005-credit(y))}
+  function vatG(y){return A/11-purch/11-credit(y)}
+  var years=[],prevInc=null,prevIT=p.prevTax;
+  for(var i=0;i<3;i++){
+    var y=y0+i,h=[halves[i*2],halves[i*2+1]];
+    var fs=(h[0]=="simple"?0.5:0)+(h[1]=="simple"?0.5:0);
+    var vh=[(h[0]=="simple"?vatS(y):vatG(y))/2,(h[1]=="simple"?vatS(y):vatG(y))/2],vat=vh[0]+vh[1];
+    var hOld,hNew,healthYr;
+    if(i==0){hOld=hNew=p.health;healthYr=p.health*12}
+    else if(i==1){hOld=p.health;hNew=Math.max(0,years[0].income)/12*HEALTH;healthYr=hOld*10+hNew*2}
+    else{hOld=hNew=years[1].hNew;healthYr=hNew*12}
+    var incS=A-cash-dep-vatS(y)-healthYr;
+    var incG=A/1.1-(purch/1.1+labor)-dep-healthYr;
+    var income=fs*incS+(1-fs)*incG;
+    var yLim=income<=4000?600:income<=6000?500:income<=10000?400:200;
+    var yDed=Math.min(p.yellow,yLim,Math.max(0,income));
+    var base=Math.max(0,income-150*(1+p.deps)-pen-yDed);
+    var calcTax=bracket(base);
+    var prevRev=i==0?p.prevSales:A;
+    var bookCr=(p.dbl&&prevRev<p.bookTh)?Math.min(100,calcTax*0.2):0;
+    var k=Math.min(p.kids,p.deps),kidCr=k<=0?0:k==1?25:55+(k-2)*40;
+    var it=Math.max(0,calcTax-bookCr-kidCr-7-Math.min(p.irp,900)*(income<=4500?0.15:0.12));
+    var tax=it*1.1;
+    var retire=(i>0&&p.retireOn)?p.wage:0;
+    var avail=(A-vat-cash-healthYr-pen-tax-retire)/12;
+    years.push({year:y,bookCr:bookCr,yDed:yDed,halves:h,vh:vh,vat:vat,income:income,base:base,it:it,tax:tax,hOld:hOld,hNew:hNew,
+      healthYr:healthYr,retire:retire,avail:avail,midpay:prevIT/2>=50?prevIT/2:0});
+    prevIT=it;
+  }
+  return {A:A,purch:purch,prevAnn:prevAnn,halves:halves,years:years,pen:pen,dep:dep,be:LIMIT/12};
+}
+/*CORE-END*/
+
+var $=function(id){return document.getElementById(id)};
+var IDS=Object.keys(DEFAULTS);
+function f(n,d){return n.toLocaleString("ko-KR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})}
+function setInputs(v){IDS.forEach(function(k){var e=$(k);if(e.type=="checkbox")e.checked=v[k];else e.value=v[k]})}
+function read(){var p={};IDS.forEach(function(k){var e=$(k);
+  p[k]=e.type=="checkbox"?e.checked:(k=="curType"?e.value:(parseFloat(e.value)||0))});
+  p.sales=+$("adj").value;return p}
+var TYPE={simple:"간이과세",general:"일반과세"};
+var tip=$("tip");
+function bindTip(el,html){el.addEventListener("mousemove",function(e){tip.innerHTML=html;tip.style.display="block";
+  tip.style.left=Math.min(e.clientX+12,window.innerWidth-200)+"px";tip.style.top=(e.clientY+14)+"px"});
+  el.addEventListener("mouseleave",function(){tip.style.display="none"})}
+function S(tag,a,txt){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+function render(){
+  var p=read(),r=calc(p),Y=r.years,y1=Y[0],y3=Y[2],diff=y3.avail-y1.avail;
+  var bs=parseFloat($("sales").value)||0,pc=function(v){var x=bs?Math.round((v/bs-1)*100):0;return (x>0?"+":x<0?"−":"±")+Math.abs(x)+"%"};
+  $("rangeOut").textContent=bs?"입력 매출 대비 "+pc(+$("adj").min)+" ~ "+pc(+$("adj").max):"";
+  $("adjOut").textContent="월 매출 "+f(p.sales,0)+(Math.abs(p.sales-bs)<0.5?" (입력값)":" ("+pc(p.sales)+")");
+  $("heroLine").innerHTML=p.sales<=0?"왼쪽에 매출과 비용을 넣어 보세요":Math.abs(diff)<0.5?"2년 뒤에도 실수령액은 월 <b>"+f(y1.avail,0)+"만 원</b>으로 비슷합니다":
+    "2년 뒤 실수령액, 월 <b>"+f(Math.abs(diff),0)+"만 원</b> "+(diff<0?"줄어듭니다":"늘어납니다");
+  $("heroSub").textContent=p.sales<=0?"월 평균 매출부터 입력하면 2년 뒤 실수령액이 얼마나 달라지는지 바로 계산됩니다.":(function(){var n=[];if(y3.vat-y1.vat>0.5)n.push("부가세");if(y3.tax-y1.tax>0.5)n.push("소득세");if(y3.healthYr-y1.healthYr>0.5)n.push("건보료");if(y3.retire-y1.retire>0.5)n.push("퇴직금 적립");
+  var w=n.join("·"),c=w.charCodeAt(w.length-1);return n.length?"매출이 그대로여도 "+w+((c-44032)%28?"이":"가")+" 늘어납니다. ":"매출이 그대로일 때 ";})()+y1.year+"년 월 "+f(y1.avail,0)+"만 원 → "+y3.year+"년 월 "+f(y3.avail,0)+"만 원. 1년이면 "+f(Math.abs(diff)*12,0)+"만 원 차이입니다.";
+
+  // 판정
+  var sw=null;for(var i=1;i<6;i++){if(r.halves[i]!=r.halves[i-1]){sw=i;break}}
+  var swTxt=sw==null?"3년 안에 전환 없음":(y1.year+Math.floor(sw/2))+"년 "+(sw%2?"7":"1")+"월부터 "+TYPE[r.halves[sw]];
+  $("judge").innerHTML=
+   '<div><span class="k">직전연도 환산 매출</span><span class="v">'+(r.prevAnn==null?"입력 없음":f(r.prevAnn,0))+'</span><span class="k">기준 10,400</span></div>'+
+   '<div><span class="k">올해 연 매출</span><span class="v">'+f(r.A,0)+'</span><span class="pill '+(r.A<LIMIT?"ok":"warn")+'">'+(r.A<LIMIT?"기준 미만":"기준 "+f(r.A-LIMIT,0)+" 초과")+'</span></div>'+
+   '<div><span class="k">과세유형 변화</span><span class="v">'+swTxt+'</span></div>'+
+   '<div><span class="k">간이과세 기준 (월평균 매출)</span><span class="v">'+f(r.be)+' 미만</span></div>';
+
+  // 표
+  var head="<thead><tr><th>항목</th>"+Y.map(function(y){return "<th>"+y.year+"년<small>"+(y.halves[0]==y.halves[1]?TYPE[y.halves[0]]:"7월 "+TYPE[y.halves[1]]+" 전환")+"</small></th>"}).join("")+"</tr></thead>";
+  function row(n,fn,cls){return "<tr"+(cls?' class="'+cls+'"':"")+"><td>"+n+"</td>"+Y.map(function(y){return "<td>"+fn(y)+"</td>"}).join("")+"</tr>"}
+  $("tbl").innerHTML=head+"<tbody>"+
+   row("부가세 (연)",function(y){return f(y.vat)})+
+   row("소득금액 (연)",function(y){return f(y.income)})+
+   row("종합소득세 + 지방세 (연)<small>다음 해 5월 납부</small>",function(y){return f(y.tax)})+
+   row("공제·감면 반영<small>부양가족·노란우산·기장·자녀</small>",function(y){var t=[];if(p.deps)t.push("부양 "+p.deps+"명");if(y.yDed)t.push("노란우산 "+f(y.yDed,0));if(y.bookCr)t.push("기장 −"+f(y.bookCr));if(Math.min(p.kids,p.deps))t.push("자녀 "+Math.min(p.kids,p.deps)+"명");return t.length?t.join("<br>"):"−"})+
+   row("본인 건보료 (월)",function(y){return y.hOld==y.hNew?f(y.hNew):f(y.hOld)+" → "+f(y.hNew)+"<small>11월부터</small>"})+
+   row("국민연금 (월)",function(){return f(r.pen/12)})+
+   row("직원 퇴직금 적립 (월)",function(y){return y.retire?f(y.retire/12):"0<small>"+(p.wage>0?"미적립":"직원 없음")+"</small>"})+
+   row("실수령액 (월)",function(y){return f(y.avail)},"total")+"</tbody>";
+
+  drawWaterfall(Y,r);drawLine(p,r);
+
+  // 달력
+  var ev=[];
+  function add(w,t,s,a){ev.push('<li><span class="when">'+w+'</span><span class="what">'+t+(s?"<small>"+s+"</small>":"")+'</span><span class="amt">'+a+'</span></li>')}
+  add(y1.year+"년 11월","종합소득세 중간예납",y1.midpay?"직전연도 세액의 절반":"50 미만이라 고지 없음",y1.midpay?f(y1.midpay):"−");
+  for(var k=0;k<2;k++){var a=Y[k],b=Y[k+1];
+    add(b.year+"년 1월",a.year+"년분 부가세 신고·납부",a.halves[0]=="simple"&&a.halves[1]=="simple"?"연간 금액. 7월 예정부과분은 빼고 냅니다":"하반기분. 10월 예정고지분 포함 금액",f(a.halves[0]=="simple"&&a.halves[1]=="simple"?a.vat:a.vh[1]));
+    add(b.year+"년 5월",a.year+"년분 종합소득세 + 지방세","한 번에 냅니다"+(a.midpay?". 중간예납 "+f(a.midpay)+" 포함":""),f(a.tax));
+    if(b.halves[0]!=b.halves[1])add(b.year+"년 7월",TYPE[b.halves[1]]+"로 전환","이때부터 부가세 계산 방식이 바뀝니다","전환");
+    add(b.year+"년 11월","종합소득세 중간예납",b.midpay?a.year+"년 세액의 절반":"50 미만이라 고지 없음",b.midpay?f(b.midpay):"−");
+    if(k==0)add(b.year+"년 11월","건보료 변경",a.year+"년 소득 반영","월 "+f(b.hOld)+" → "+f(b.hNew));
+  }
+  $("cal").innerHTML=ev.join("");
+
+  var dv=(y3.vat-y1.vat)/12;
+  $("reserve").innerHTML=
+   '<div class="tile"><div class="k">세금 충당 계좌 (월)</div><div class="v">'+f(y1.tax/12)+'</div><div class="k">'+Y[1].year+'년 5월에 낼 '+f(y1.tax,0)+'을 12개월로 나눈 금액</div></div>'+
+   '<div class="tile"><div class="k">부가세 증가분 유보 (월)</div><div class="v">'+f(Math.max(0,dv))+'</div><div class="k">'+(dv>0?"전환 후 사업 통장에 남겨 둘 금액":"부가세 증가가 없습니다")+'</div></div>'+
+   '<div class="tile"><div class="k">직원 퇴직금 충당 (월)</div><div class="v">'+f(p.wage/12)+'</div><div class="k">'+(p.wage>0?"1년 이상 근무하면 퇴직 후 14일 안에 지급":"직원 없음")+'</div></div>';
+}
+
+function drawWaterfall(Y,r){
+  var a=Y[0],b=Y[2];
+  $("wfTitle").textContent="항목별 실수령액 증감 ("+a.year+"년 → "+b.year+"년, 월)";
+  var steps=[["부가세 증가",-(b.vat-a.vat)/12],["소득세 변화",-(b.tax-a.tax)/12],["건보료 인상",-(b.healthYr-a.healthYr)/12],["퇴직금 적립",-(b.retire-a.retire)/12]];
+  var bars=[{n:a.year+"년 실수령",from:0,to:a.avail,tot:1}],cur=a.avail;
+  steps.forEach(function(s){bars.push({n:s[0],from:cur,to:cur+s[1],d:s[1]});cur+=s[1]});
+  bars.push({n:b.year+"년 실수령",from:0,to:b.avail,tot:1});
+  var W=720,H=300,L=44,R=12,T=26,B=44,pw=W-L-R,ph=H-T-B;
+  var hi=Math.max.apply(null,bars.map(function(x){return Math.max(x.from,x.to)})),lo=Math.min(0,Math.min.apply(null,bars.map(function(x){return Math.min(x.from,x.to)})));
+  var lows=bars.filter(function(x){return !x.tot}).map(function(x){return Math.min(x.from,x.to)}).concat([a.avail,b.avail]);
+  var floor=lo<0?lo:Math.max(0,Math.floor((Math.min.apply(null,lows)-(hi-Math.min.apply(null,lows))*0.8)/50)*50);
+  var top=Math.ceil(hi/50)*50+ (hi%50>35?50:0); if(top<=floor)top=floor+50;
+  var ys=function(v){return T+ph-(v-floor)/(top-floor)*ph};
+  var svg=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"연도 간 실수령액 변화 폭포 차트"});
+  for(var g=0;g<=4;g++){var v=floor+(top-floor)*g/4;svg.appendChild(S("line",{class:"grid",x1:L,x2:W-R,y1:ys(v),y2:ys(v)}));
+    svg.appendChild(S("text",{x:L-6,y:ys(v)+4,"text-anchor":"end"},f(v,0)))}
+  var bw=pw/bars.length;
+  bars.forEach(function(x,i){
+    var x0=L+i*bw+bw*0.2,w=Math.min(bw*0.6,64),f0=x.tot?floor:x.from;
+    var yT=ys(Math.max(f0,x.to)),yB=ys(Math.min(f0,x.to)),h=Math.max(2,yB-yT);
+    var col=x.tot?"var(--total)":(x.d<0?"var(--down)":"var(--up)");
+    var rect=S("rect",{x:x0,y:yT,width:w,height:h,rx:3,fill:col});svg.appendChild(rect);
+    bindTip(rect,x.n+": "+(x.tot?f(x.to):(x.d>=0?"+":"−")+f(Math.abs(x.d))));
+    svg.appendChild(S("text",{class:"val",x:x0+w/2,y:yT-6,"text-anchor":"middle"},x.tot?f(x.to):(x.d>=0?"+":"−")+f(Math.abs(x.d))));
+    svg.appendChild(S("text",{x:x0+w/2,y:H-B+18,"text-anchor":"middle"},x.n));
+    if(i<bars.length-1){var yy=ys(x.to);svg.appendChild(S("line",{class:"grid",x1:x0+w,x2:x0+bw,y1:yy,y2:yy,"stroke-dasharray":"3 3"}))}
+  });
+  if(floor>0)svg.appendChild(S("text",{x:L,y:H-6},"세로축은 "+f(floor,0)+"부터 시작합니다. 빨간 막대는 실수령을 줄이는 항목, 초록 막대는 늘리는 항목입니다."));
+  else svg.appendChild(S("text",{x:L,y:H-6},"빨간 막대는 실수령을 줄이는 항목, 초록 막대는 늘리는 항목입니다."));
+  $("wf").innerHTML="";$("wf").appendChild(svg);
+}
+
+function drawLine(p,r){
+  var base=parseFloat($("sales").value)||0,pts=[];
+  var q={};for(var k in p)q[k]=p[k];
+  var mn=+$("adj").min,mx=+$("adj").max;for(var t=0;t<=40;t++){q.sales=mn+(mx-mn)*t/40;var c=calc(q);pts.push({s:q.sales,a:c.years[0].avail,b:c.years[2].avail})}
+  var y1=r.years[0].year,y3=r.years[2].year;
+  $("lg1").textContent=y1+"년 실수령액 (올해)";$("lg3").textContent=y3+"년 실수령액 (2년 뒤)";
+  var W=720,H=300,L=44,R=70,T=16,B=36,pw=W-L-R,ph=H-T-B;
+  var all=[];pts.forEach(function(x){all.push(x.a,x.b)});
+  var lo=Math.floor(Math.min.apply(null,all)/50)*50,hi=Math.ceil(Math.max.apply(null,all)/50)*50;if(hi==lo)hi=lo+50;
+  var sx=function(s){return L+(s-pts[0].s)/((pts[40].s-pts[0].s)||1)*pw},sy=function(v){return T+ph-(v-lo)/(hi-lo)*ph};
+  var svg=S("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"월 매출에 따른 실수령액"});
+  for(var g=0;g<=4;g++){var v=lo+(hi-lo)*g/4;svg.appendChild(S("line",{class:"grid",x1:L,x2:W-R,y1:sy(v),y2:sy(v)}));
+    svg.appendChild(S("text",{x:L-6,y:sy(v)+4,"text-anchor":"end"},f(v,0)))}
+  [0,10,20,30,40].forEach(function(i){svg.appendChild(S("text",{x:sx(pts[i].s),y:H-B+18,"text-anchor":"middle"},f(pts[i].s,0)))});
+  svg.appendChild(S("text",{x:L+pw/2,y:H-4,"text-anchor":"middle"},"월 매출"));
+  if(r.be>pts[0].s&&r.be<pts[40].s){var bx=sx(r.be);
+    svg.appendChild(S("line",{x1:bx,x2:bx,y1:T,y2:T+ph,stroke:"var(--ink3)","stroke-dasharray":"4 4"}));
+    svg.appendChild(S("text",{x:bx+5,y:T+11},"간이 기준 "+f(r.be)))}
+  function path(key,col){var d=pts.map(function(x,i){return (i?"L":"M")+sx(x.s).toFixed(1)+" "+sy(x[key]).toFixed(1)}).join("");
+    svg.appendChild(S("path",{d:d,fill:"none",stroke:col,"stroke-width":2,"stroke-linejoin":"round"}))}
+  path("a","var(--up)");path("b","var(--down)");
+  var e=pts[40],dy=Math.abs(sy(e.a)-sy(e.b))<14?7:0;
+  svg.appendChild(S("text",{class:"val",x:W-R+6,y:sy(e.a)+4-(e.a>=e.b?dy:-dy)},y1+"년 "+f(e.a,0)));
+  svg.appendChild(S("text",{class:"val",x:W-R+6,y:sy(e.b)+4+(e.a>=e.b?dy:-dy)},y3+"년 "+f(e.b,0)));
+  var cx=sx(p.sales),ca=r.years[0].avail,cb=r.years[2].avail;
+  var guide=S("line",{x1:cx,x2:cx,y1:T,y2:T+ph,stroke:"var(--accent)","stroke-width":1.5});svg.appendChild(guide);
+  var d1=S("circle",{cx:cx,cy:sy(ca),r:5,fill:"var(--up)",stroke:"var(--panel)","stroke-width":2}),d2=S("circle",{cx:cx,cy:sy(cb),r:5,fill:"var(--down)",stroke:"var(--panel)","stroke-width":2});
+  svg.appendChild(d1);svg.appendChild(d2);
+  var hit=S("rect",{x:L,y:T,width:pw,height:ph,fill:"transparent"});svg.appendChild(hit);
+  hit.addEventListener("mousemove",function(ev){var b=svg.getBoundingClientRect(),mx=(ev.clientX-b.left)/b.width*W;
+    var i=Math.max(0,Math.min(40,Math.round((mx-L)/pw*40))),x=pts[i];
+    guide.setAttribute("x1",sx(x.s));guide.setAttribute("x2",sx(x.s));d1.setAttribute("cx",sx(x.s));d2.setAttribute("cx",sx(x.s));
+    d1.setAttribute("cy",sy(x.a));d2.setAttribute("cy",sy(x.b));
+    tip.innerHTML="월 매출 "+f(x.s,0)+"<br>"+y1+"년 "+f(x.a)+" · "+y3+"년 "+f(x.b);tip.style.display="block";
+    tip.style.left=Math.min(ev.clientX+12,window.innerWidth-220)+"px";tip.style.top=(ev.clientY+14)+"px"});
+  hit.addEventListener("mouseleave",function(){tip.style.display="none";guide.setAttribute("x1",cx);guide.setAttribute("x2",cx);
+    d1.setAttribute("cx",cx);d2.setAttribute("cx",cx);d1.setAttribute("cy",sy(ca));d2.setAttribute("cy",sy(cb))});
+  $("line").innerHTML="";$("line").appendChild(svg);
+}
+
+function renderCheck(){
+  var r=calc(DEFAULTS),Y=r.years,a=Y[0],c=Y[2];
+  var rows=[["1년차 간이 부가세",194.7,a.vat],["1년차 소득금액",2838.7,a.income],["1년차 과세표준",2589.4,a.base],
+   ["1년차 소득세",237.4,a.it],["1년차 소득세+지방세",261.2,a.tax],["1년차 실수령액(월)",314.9,a.avail],
+   ["3년차 일반 부가세",586.7,c.vat],["부가세 증가액",392.0,c.vat-a.vat],["3년차 건보료(월)",19.2,c.hNew],
+   ["3년차 소득금액",2235.2,c.income],["3년차 소득세+지방세",161.6,c.tax],["3년차 실수령액(월)",261.7,c.avail],
+   ["간이 유지 월매출",866.7,r.be],["소득세 증가 배수",4.2,a.it/DEFAULTS.prevTax]];
+  $("chk").innerHTML="<thead><tr><th>항목</th><th>보고서 계산표</th><th>이 계산기</th><th>일치</th></tr></thead><tbody>"+
+   rows.map(function(x){var ok=Math.abs(x[1]-x[2])<0.06;return "<tr><td>"+x[0]+"</td><td>"+f(x[1])+"</td><td>"+f(x[2],2)+'</td><td class="'+(ok?"pass":"fail")+'">'+(ok?"일치":"불일치")+"</td></tr>"}).join("")+"</tbody>";
+}
+if(typeof document!="undefined"){
+  setInputs(DEFAULTS);syncRange();
+  $("form").addEventListener("input",function(e){if(e.target.id=="sales")syncRange();render()});$("adj").addEventListener("input",render);
+  var custom=false;
+  function applyRange(lo,hi){var r=$("adj");lo=Math.max(0,Math.round(lo));hi=Math.round(hi);if(hi<lo+10)hi=lo+10;
+    r.min=lo;r.max=hi;$("adjMin").value=lo;$("adjMax").value=hi;var v=+r.value;if(v<lo)r.value=lo;if(v>hi)r.value=hi}
+  function syncRange(){var base=parseFloat($("sales").value)||0;$("adj").value=base;
+    var lo=custom?+$("adjMin").value:base*0.8,hi=custom?+$("adjMax").value:base*1.2;
+    if(base<lo)lo=base;if(base>hi)hi=base;applyRange(lo,hi);$("adj").value=base}
+  function setRange(){custom=true;applyRange(+$("adjMin").value||0,+$("adjMax").value||0);render()}
+  $("adjMin").addEventListener("change",setRange);$("adjMax").addEventListener("change",setRange);
+  $("blankBtn").addEventListener("click",function(){setInputs(BLANK);custom=false;syncRange();$("modeNote").textContent="빈 양식입니다. 내 사업장 숫자를 넣어 보세요.";render()});
+  $("reset").addEventListener("click",function(){setInputs(DEFAULTS);custom=false;syncRange();$("modeNote").textContent="지금은 미용실 예시(2025년 7월 개업) 값입니다.";render()});
+  render();renderCheck();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+{
+  "consultation_id": "C04",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T04:12:31",
+    "approved_sha256": "51157265f3dd2ab8947dcb78664e3916b8756ba2cf8e1994071f454e032f57f9",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "재무목표의 우선순위 상충"
+  ],
+  "items": [
+    {
+      "field": "goal_priority_head",
+      "value": "등록금",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "individual",
+      "evidence": [
+        "저는 애 등록금이 제일 먼저예요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "가구주 개인 선호 (4차 3-2)",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "goal_priority_spouse",
+      "value": "노후",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "individual",
+      "evidence": [
+        "우리 노후가 더 급해요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "배우자 개인 선호 (4차 3-2)",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "goal_priority",
+      "value": "",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "저는 애 등록금이 제일 먼저예요.",
+        "우리 노후가 더 급해요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "자녀 교육과 노후 준비 중 어느 쪽을 먼저 지킬지 두 분이 함께 정해 주실 수 있나요?",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": "not_agreed",
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "서로 다른 사람(가구주 교육, 배우자 노후)의 선호 차이 — conflicting 아님. 가구 합의 필요 (5차 1)",
+      "certainty": null,
+      "stakeholder_disagreement": true,
+      "bound_inclusive": null
+    },
+    {
+      "field": "retirement_age_head",
+      "value": "60",
+      "unit": "세",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "은퇴는 60세에 하고 싶어요"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": null,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "retirement_age_spouse",
+      "value": "60",
+      "unit": "세",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "저도 60까지는 다니려고요"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": null,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "min_liquidity_preference",
+      "value": "6",
+      "unit": "개월",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "생활비 6개월치는 항상 통장에 있었으면 좋겠어요"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": null,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    }
+  ],
+  "missing_info": [
+    "학자금대출 이용 의향에 대한 부부 합의"
+  ]
+}

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈길만 걷자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* 연분홍 다이어리 콘셉트: 말랑한 둥근 카드, 분홍 하이라이트, 완료하면 '참 잘했어요' 도장. 요약 → 실행(5단계) → 점검·재설계(6단계) 단일 컬럼 */
+:root{
+  --paper:#fff4f7; --sheet:#ffffff; --ink:#4a2a36; --muted:#9a7180; --rule:#f7d9e2;
+  --accent:#e0668d; --accent-soft:#ffe3ec; --stamp:#e2557a;
+  --ok:#3f9a74; --ok-soft:#e3f5ec; --warn:#c07a12; --warn-soft:#fff0d6; --bad:#d64561; --bad-soft:#ffe1e6;
+  --display:"Jua", "Gowun Dodum", sans-serif;
+  --body:"Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  --shadow:0 4px 14px rgba(224,102,141,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#22161b; --sheet:#2d1d24; --ink:#fbe9ef; --muted:#c9a3b1; --rule:#4a2f3a;
+    --accent:#ff9bb9; --accent-soft:#4a2635; --stamp:#ff8fb0;
+    --ok:#74d3a8; --ok-soft:#1d3a2e; --warn:#f0c065; --warn-soft:#3f3016; --bad:#ff8f9f; --bad-soft:#482229;
+    --shadow:0 4px 14px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#22161b; --sheet:#2d1d24; --ink:#fbe9ef; --muted:#c9a3b1; --rule:#4a2f3a;
+  --accent:#ff9bb9; --accent-soft:#4a2635; --stamp:#ff8fb0;
+  --ok:#74d3a8; --ok-soft:#1d3a2e; --warn:#f0c065; --warn-soft:#3f3016; --bad:#ff8f9f; --bad-soft:#482229;
+  --shadow:0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:36px;letter-spacing:-.01em;color:var(--accent)}
+h2{font-size:23px}
+h3{font-size:17px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px dotted var(--accent);padding-bottom:14px}
+.sub{font-family:var(--display);font-size:16px;color:var(--ink)}
+.client{font-size:14px;color:var(--muted)}
+.client b{color:var(--ink)}
+.banner{background:var(--accent-soft);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:13px}
+.sheet{background:var(--sheet);border:2px solid var(--rule);border-radius:22px;padding:22px;display:grid;gap:16px;box-shadow:var(--shadow)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.tag{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--sheet);border:2px solid var(--rule);border-radius:20px;padding:16px 18px;display:grid;gap:4px;box-shadow:var(--shadow)}
+.tile .label{font-size:13px;color:var(--muted)}
+.tile .big{font-family:var(--display);font-size:27px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.bar{height:10px;background:var(--rule);border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--accent);border-radius:999px}
+/* checklist */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.col{display:grid;gap:8px;align-content:start}
+.col-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.task{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;border:2px solid var(--rule);border-radius:16px;background:var(--sheet);border-left:6px solid var(--rule)}
+.task.urgent{border-left-color:var(--bad)}
+.task.soon{border-left-color:var(--warn)}
+.task.done{border-left-color:var(--ok)}
+.task.done .t-title{color:var(--muted);text-decoration:line-through}
+.t-title{font-weight:600;font-size:14px}
+.t-meta{grid-column:1/-1;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.stamp-btn{font:inherit;font-size:12px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;align-self:start}
+.stamp-btn:hover{border-color:var(--accent);color:var(--accent)}
+.stamp{position:absolute;right:12px;top:36px;font-family:var(--display);font-size:12px;line-height:1.1;text-align:center;color:var(--stamp);border:2.5px solid var(--stamp);border-radius:50%;width:54px;height:54px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.9;pointer-events:none;background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+@media (prefers-reduced-motion:no-preference){.stamp.fresh{animation:press .35s ease-out}}
+@keyframes press{from{transform:rotate(-12deg) scale(1.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.85}}
+/* forms */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+input,select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:2px solid var(--rule);border-radius:12px;padding:7px 10px;min-width:0}
+input[type=number]{width:110px;font-family:var(--mono)}
+button.primary{font-family:var(--display);font-size:15px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+button.primary:active{transform:translateY(2px);box-shadow:none}
+button.ghost{font:inherit;font-size:13px;background:var(--sheet);color:var(--accent);border:2px solid var(--accent-soft);border-radius:999px;padding:6px 14px;cursor:pointer}
+button.ghost.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+tr.hl td{background:var(--accent-soft)}
+.del{font:inherit;font-size:12px;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline}
+.chart svg{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.chart .plan{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+.chart .actual{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart .area{fill:var(--accent);opacity:.18}
+.chart .goal{stroke:var(--stamp);stroke-width:1.5;stroke-dasharray:2 3}
+.chart .goal-t{fill:var(--stamp);font-size:11px;font-family:var(--body)}
+.chart .dot{fill:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.result{border:2px dashed var(--accent);border-radius:20px;padding:16px;display:grid;gap:6px;background:var(--paper)}
+.result .big{font-family:var(--display);font-size:28px;color:var(--accent)}
+.triggers{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.triggers li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:2px dotted var(--rule)}
+.ai-box{border:2px solid var(--rule);border-radius:18px;padding:14px;background:var(--paper);white-space:pre-wrap;min-height:60px;font-size:14px}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:4px}
+@media (max-width:420px){h1{font-size:25px}.tile .big{font-size:21px}input[type=number]{width:96px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>돈길만 걷자</h1>
+    <div class="sub">결혼과 내 집까지 함께 걷는 재무계획 실행·점검 노트</div>
+  </div>
+  <div class="client" style="display:grid;gap:6px;justify-items:end;text-align:right"><span id="client-line"></span><span id="today"></span><button type="button" class="ghost" id="edit-btn" aria-expanded="false" aria-controls="edit-panel">고객·목표 수정</button></div>
+</header>
+
+<form class="sheet" id="edit-panel" hidden>
+  <div class="sec-head"><h2>고객·목표 정보</h2><span class="tag">바꾸면 아래 내용이 모두 다시 계산돼요</span></div>
+  <div class="row">
+    <label class="f" for="e-name">고객 이름<input type="text" id="e-name" maxlength="20"></label>
+    <label class="f" for="e-age">나이<input type="number" id="e-age" min="0" max="120"></label>
+    <label class="f" for="e-job">직업<input type="text" id="e-job" maxlength="30"></label>
+    <label class="f" for="e-inc">연봉(만원)<input type="number" id="e-inc" min="0"></label>
+  </div>
+  <div class="row">
+    <label class="f" for="e-goal">결혼·주택자금 목표(만원)<input type="number" id="e-goal" min="1"></label>
+    <label class="f" for="e-init">시작 잔액(만원)<input type="number" id="e-init" min="0"></label>
+    <label class="f" for="e-start">적립 시작월<input type="month" id="e-start"></label>
+    <label class="f" for="e-mon">월 적립액(만원)<input type="number" id="e-mon" min="0"></label>
+    <label class="f" for="e-rate">연 수익률(%)<input type="number" id="e-rate" min="0" step="0.1"></label>
+    <label class="f" for="e-months">적립 기간(개월)<input type="number" id="e-months" min="1" max="360"></label>
+  </div>
+  <div class="row">
+    <label class="f" for="e-ref">기준일 (비우면 오늘)<input type="date" id="e-ref"></label>
+    <button class="primary" type="submit">저장하고 다시 계산</button>
+    <button class="ghost" type="button" id="edit-cancel">닫기</button>
+    <span class="small muted" id="edit-msg" role="status"></span>
+  </div>
+</form>
+
+<div class="banner" id="status-banner">저장소에 연결하는 중입니다. 연결되지 않아도 아래 예시 숫자로 계산과 시연은 그대로 됩니다.</div>
+
+<section class="tiles" aria-label="요약">
+  <div class="tile"><span class="label">결혼·주택자금 현재 잔액</span><span class="big" id="t-bal">–</span><div class="bar"><span id="t-bar" style="width:0%"></span></div><span class="small muted" id="t-bal-sub"></span></div>
+  <div class="tile"><span class="label">계획 대비</span><span class="big" id="t-gap">–</span><span id="t-gap-pill"></span></div>
+  <div class="tile"><span class="label">실행 완료</span><span class="big" id="t-done">–</span><span class="small muted">고객·설계사·전문가 할 일</span></div>
+  <div class="tile"><span class="label">가장 가까운 기한</span><span class="big" id="t-dday">–</span><span class="small muted" id="t-dday-sub"></span></div>
+</section>
+
+<section class="sheet" aria-labelledby="h-exec">
+  <div class="sec-head"><h2 id="h-exec">실행 체크리스트</h2><span class="tag">5단계 · 실행</span></div>
+  <p class="muted small" style="margin:0">계획을 누가 언제 실행하는지 나눴습니다. 완료하면 도장을 찍어 기록합니다. 빨간 줄은 30일 이내, 노란 줄은 90일 이내 기한입니다.</p>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section class="sheet" aria-labelledby="h-track">
+  <div class="sec-head"><h2 id="h-track">결혼·주택자금 진행 점검</h2><span class="tag">6단계 · 점검</span></div>
+  <p class="muted small" style="margin:0" id="plan-line"></p>
+  <div class="chart" id="chart" role="img" aria-label="계획 대비 결혼·주택자금 적립 그래프"></div>
+  <div class="legend" id="legend"></div>
+  <form class="row" id="save-form">
+    <label class="f" for="in-month">적립 월<input type="month" id="in-month" required></label>
+    <label class="f" for="in-amt">실제 적립액(만원)<input type="number" id="in-amt" min="0" step="1" value="120" required></label>
+    <button class="primary" type="submit" id="save-btn">이번 달 기록</button>
+    <span class="small muted" id="save-msg" role="status"></span>
+  </form>
+  <div class="scroll"><table id="log"><thead><tr><th>월</th><th class="r">적립액</th><th class="r">실제 잔액</th><th class="r">계획 잔액</th><th class="r">차이</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="sheet" aria-labelledby="h-sim">
+  <div class="sec-head"><h2 id="h-sim">재설계 시뮬레이터</h2><span class="tag">6단계 · 재설계</span></div>
+  <p class="muted small" style="margin:0">상황이 바뀌면 결혼 직전(2033년 12월) 목표 잔액에 언제 닿는지 계산합니다. 출발점은 위의 현재 잔액입니다. 결혼 후 남양우림 매입 시점은 주택 매입 시뮬레이터에서 계산합니다. 모든 계산은 이 페이지의 코드가 하고, 가정값은 직접 바꿀 수 있습니다.</p>
+  <div class="row" id="presets" role="group" aria-label="시나리오"></div>
+  <div class="two">
+    <div style="display:grid;gap:12px">
+      <div class="row">
+        <label class="f" for="s-c">월 적립액(만원)<input type="number" id="s-c" value="120" min="0"></label>
+        <label class="f" for="s-r">연 수익률(%)<input type="number" id="s-r" value="0" step="0.1" min="0"></label>
+        <label class="f" for="s-g">목표액(만원)<input type="number" id="s-g" value="9380" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f" for="s-ls">휴직 시작(몇 개월 뒤)<input type="number" id="s-ls" value="12" min="1"></label>
+        <label class="f" for="s-ll">휴직 기간(개월)<input type="number" id="s-ll" value="0" min="0"></label>
+        <label class="f" for="s-liv">휴직 중 월 생활비(만원)<input type="number" id="s-liv" value="250" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f" for="s-ins">진단비 수령액(만원)<input type="number" id="s-ins" value="0" min="0"></label>
+        <label class="f" for="s-em">비상자금(만원)<input type="number" id="s-em" value="1500" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="f" for="s-lump">보증금 회수금 투입(만원)<input type="number" id="s-lump" value="0" min="0"></label>
+        <label class="f" for="s-lumpm">투입 시점(몇 개월 뒤)<input type="number" id="s-lumpm" value="43" min="1"></label>
+        <label class="f" for="s-raise">1년 뒤 적립 증액(%)<input type="number" id="s-raise" value="0" min="0"></label>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="small muted">이 시나리오의 목표 달성</span>
+      <span class="big" id="r-when">–</span>
+      <span id="r-diff"></span>
+      <span class="small" id="r-detail"></span>
+    </div>
+  </div>
+  <div class="scroll"><table id="cmp"><thead><tr><th>시나리오</th><th class="r">달성 시점</th><th class="r">계획 기한 대비</th><th>메모</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="sheet" aria-labelledby="h-trig">
+  <div class="sec-head"><h2 id="h-trig">재설계 신호</h2><span class="tag">6단계 · 모니터링</span></div>
+  <ul class="triggers" id="triggers"></ul>
+</section>
+
+<section class="sheet" aria-labelledby="h-ai" id="ai-sec">
+  <div class="sec-head"><h2 id="h-ai">AI 월간 점검 요약</h2><span class="tag">설명은 AI · 계산은 코드</span></div>
+  <p class="muted small" style="margin:0">위 화면의 숫자를 그대로 넘겨 이번 분기 점검 요약과 다음 할 일을 문장으로 받습니다. AI는 숫자를 새로 계산하지 않고 설명만 합니다. 내용은 재무설계사가 확인한 뒤 고객에게 전달합니다.</p>
+  <div class="row"><button class="primary" id="ai-btn" type="button">점검 요약 받기</button><span class="small muted" id="ai-msg" role="status"></span></div>
+  <div class="ai-box" id="ai-out">아직 요약을 받지 않았습니다.</div>
+</section>
+
+<footer>
+  <span>이해상충 고지: 이 도구와 재무설계는 특정 금융상품의 판매나 수수료와 무관하며, 상품 선택은 고객이 합니다.</span>
+  <span id="foot-assume"></span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+// ---------- 기본 설정 ----------
+// 본문·부동산 설계 기준: 2027.1~6 비상자금 1,500 완성(6월 20만원은 주택자금), 2027.7~2033.12 월 120만원, 예금 이자 미반영
+// 2033.12 목표 잔액 9,380 = 결혼비용 5,000 + 원룸 월세보증금 500 + 매입 준비금 3,880
+var DEFAULT_PLAN={start:"2027-07",monthly:120,rate:0,goal:9380,months:78,initial:20};
+var DEMO_SAVINGS=[]; // 적립은 2027년 7월부터 시작하므로 예시 기록을 두지 않습니다
+var TASKS=[
+ {id:"c1",who:"client",title:"은행 전세대출 1,000만원 상환(보유 현금)",due:"2026-12-31",basis:"이자 4.2% 부채부터 정리, 상환증명서 보관"},
+ {id:"c2",who:"client",title:"부모님 차용증 작성·서명",due:"2026-12-31",basis:"무이자·2033년까지 원금 거치·회수 시 우선 상환·2034년부터 월 최대 100"},
+ {id:"c3",who:"client",title:"CMA 비상자금·연금저축펀드 계좌 개설(12월 20만원)",due:"2026-12-31",basis:"목적별 계좌 분리(이름표)"},
+ {id:"c4",who:"client",title:"DC 운용상품을 적격 TDF 2060으로 변경",due:"2026-12-31",basis:"퇴직연금 앱 운용지시"},
+ {id:"c5",who:"client",title:"개인실손 중지 신청",due:"2027-01-31",basis:"연계제도: 재개 시 재개 시점 상품으로 바뀜"},
+ {id:"c6",who:"client",title:"3대 진단비 청약·건강 고지",due:"2027-01-31",basis:"고지의무는 고객 책임(상법 제651조)"},
+ {id:"c7",who:"client",title:"전세사기 피해자 결정 결과 확인·후속 지원 신청",due:"2027-05-31",basis:"결정 신청 완료. 특별법 유효기간 2027.5.31"},
+ {id:"c8",who:"client",title:"비상자금 1,500만원 채우기(월 120만원)",due:"2027-06-30",basis:"월 지출 6개월분, 집 사는 데 쓰지 않음"},
+ {id:"c9",who:"client",title:"결혼·주택 적금 월 120만원 자동이체",due:"2027-07-10",basis:"비상자금을 다 채운 뒤 시작"},
+ {id:"c10",who:"client",title:"기숙사 2년 연장 신청",due:"2031-05-31",basis:"기본 5년 만료 전. 연장 안 되면 매입 약 11개월 지연"},
+ {id:"p1",who:"planner",title:"보장 분석표·진단비 대안 비교 제공",due:"2027-01-15",basis:"단체·공적보장과 중복·공백 정리"},
+ {id:"p2",who:"planner",title:"부모 차입금 상환 일정표(회수율별) 작성",due:"2026-12-31",basis:"회수금 우선 상환 / 2034년부터 월 최대 100"},
+ {id:"p3",who:"planner",title:"분기 점검 리포트 전달",due:"quarterly",basis:"분기 말, 계획 경로의 90% 미만이면 원인 분석"},
+ {id:"p4",who:"planner",title:"보증금 회수 결과로 매입 시점 재계산",due:"",dueLabel:"회수 확정 시",basis:"주택 매입 시뮬레이터(기준 2035.3, 회수 0%면 2038.2)"},
+ {id:"e1",who:"expert",title:"세무사: 차용증 조건 검토",due:"2026-12-31",basis:"무상이자 과세 기준, 거치·상환 조건"},
+ {id:"e2",who:"expert",title:"전세피해지원센터·변호사 후속 상담",due:"2027-01-31",basis:"경공매 대응, 피해자 지원"},
+ {id:"e3",who:"expert",title:"보험사: 청약·인수심사",due:"2027-01-31",basis:"보험 모집은 등록 설계사 업무"},
+ {id:"e4",who:"expert",title:"공인중개사: 남양읍 원룸 권리관계·반환보증",due:"2033-11-30",basis:"결혼 전 원룸 계약(보증금 500)"},
+ {id:"e5",who:"expert",title:"은행·법무사: 남양우림 주담대·이전등기",due:"2035-03-31",basis:"기준 시나리오 매입 시점(LTV 70%, 연 5%, 30년)"}
+];
+var WHO={client:"고객",planner:"재무설계사",expert:"다른 전문가"};
+
+// ---------- 상태 ----------
+var DEFAULT_PROFILE={name:"최도현(고객 D)",age:28,job:"대기업 마케팅 사무직(화성)",income:5000,ref:""};
+var state={profile:Object.assign({},DEFAULT_PROFILE),plan:Object.assign({},DEFAULT_PLAN),savings:{},done:{},demo:true,db:null,writable:true,fresh:null};
+DEMO_SAVINGS.forEach(function(p){state.savings[p[0]]=p[1];});
+
+var $=function(id){return document.getElementById(id);};
+var fmt=function(n){return Math.round(n).toLocaleString("ko-KR");};
+var today;
+function setToday(){
+  var r=state.profile.ref; if(r&&/^\d{4}-\d{2}-\d{2}$/.test(r)){var p=r.split("-");today=new Date(+p[0],+p[1]-1,+p[2]);}
+  else{today=new Date();today.setHours(0,0,0,0);}
+}
+setToday();
+function renderHeader(){
+  var pr=state.profile,pl=state.plan;
+  $("client-line").innerHTML="";
+  var b=document.createElement("b");b.textContent=pr.name||"고객";$("client-line").appendChild(b);
+  $("client-line").appendChild(document.createTextNode(" · "+(pr.age?pr.age+"세 ":"")+(pr.job||"")+(pr.income?" · 연봉 "+fmt(pr.income)+"만원":"")+" · 2033.12 결혼·주택자금 목표 "+fmt(pl.goal)+"만원"));
+  $("today").textContent="기준일 "+today.getFullYear()+"."+(today.getMonth()+1)+"."+today.getDate()+(pr.ref?"":" (오늘)");
+  $("legend").innerHTML='<span><i style="border-color:var(--accent)"></i>실제 잔액</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>계획 잔액(월 '+fmt(pl.monthly)+'만원, 연 '+pl.rate+'%)</span><span><i style="border-color:var(--stamp);border-top-style:dotted"></i>목표 '+fmt(pl.goal)+'만원</span>';
+  $("foot-assume").textContent="가정: 결혼·주택자금 계획 시작 잔액 "+fmt(pl.initial||0)+"만원 + 월 "+fmt(pl.monthly)+"만원·연 "+pl.rate+"%·"+pl.months+"개월(재무설계 본문·부동산 설계 기준, 예금 이자 미반영). 목표 9,380만원은 결혼비용 5,000·원룸 월세보증금 500·매입 준비금 3,880입니다. 휴직 시 월 생활비와 비상자금은 시뮬레이터 입력값입니다.";
+  var t=TASKS.filter(function(x){return x.id==="c9";})[0]; if(t)t.title="결혼·주택 적금 월 "+fmt(pl.monthly)+"만원 자동이체";
+}
+function syncSimToPlan(){ $("s-c").value=state.plan.monthly; $("s-r").value=state.plan.rate; $("s-g").value=state.plan.goal; }
+function fillEdit(){var pr=state.profile,pl=state.plan;$("e-init").value=pl.initial||0;
+  $("e-name").value=pr.name;$("e-age").value=pr.age;$("e-job").value=pr.job;$("e-inc").value=pr.income;
+  $("e-goal").value=pl.goal;$("e-start").value=pl.start;$("e-mon").value=pl.monthly;$("e-rate").value=pl.rate;$("e-months").value=pl.months;$("e-ref").value=pr.ref||"";}
+function renderAll(){setToday();renderHeader();renderTasks();renderTrack();}
+
+function ymAdd(ym,k){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+"-"+String(m+1).padStart(2,"0");}
+function ymDiff(a,b){return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7));}
+function ymLabel(ym){return ym.slice(0,4)+"년 "+(+ym.slice(5,7))+"월";}
+function curYM(){return today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");}
+function dueDate(t){
+  if(t.due==="monthly"){return new Date(today.getFullYear(),today.getMonth()+1,0);}
+  if(t.due==="quarterly"){var qm=Math.floor(today.getMonth()/3)*3+3;return new Date(today.getFullYear(),qm,0);}
+  if(!t.due)return null; var p=t.due.split("-");return new Date(+p[0],+p[1]-1,+p[2]);
+}
+function dday(d){return Math.round((d-today)/86400000);}
+
+// ---------- 계산 ----------
+function planBal(n){var i=state.plan.rate/1200,c=state.plan.monthly,b0=state.plan.initial||0;return b0*Math.pow(1+i,n)+(i?c*(Math.pow(1+i,n)-1)/i:c*n);}
+function history(){
+  var keys=Object.keys(state.savings).sort(); if(!keys.length)return [];
+  var start=state.plan.start, last=keys[keys.length-1], i=state.plan.rate/1200, bal=state.plan.initial||0, out=[];
+  var n=ymDiff(start,last)+1; if(n<1)return [];
+  for(var k=0;k<n;k++){var ym=ymAdd(start,k);var a=state.savings[ym]||0;bal=bal*(1+i)+a;out.push({ym:ym,amt:a,has:ym in state.savings,bal:bal,plan:planBal(k+1),n:k+1});}
+  return out;
+}
+function simulate(o){
+  var i=o.r/1200,bal=o.B0,ins=0,em=o.em,debt=false,minBal=bal,path=[bal];
+  for(var m=1;m<=360;m++){
+    bal=bal*(1+i);
+    var onLeave=o.ll>0&&m>=o.ls&&m<o.ls+o.ll;
+    if(m===o.ls&&o.ll>0)ins=o.ins;
+    if(m===o.ls&&o.ll<=0&&o.ins>0)bal+=o.ins; // 휴직 없이 진단비만 받으면 그달 적립금에 더함
+    if(onLeave){
+      var need=o.liv; var a=Math.min(need,ins);ins-=a;need-=a;
+      var b=Math.min(need,em);em-=b;need-=b; bal-=need;
+    }else{
+      var c=o.c*(m>12?1+o.raise/100:1); bal+=c;
+      if(ins>0){bal+=ins;ins=0;}
+    }
+    if(o.lump>0&&m===o.lumpm)bal+=o.lump;
+    if(bal<minBal)minBal=bal; path.push(bal);
+    if(bal>=o.g)return {m:m,minBal:minBal,path:path};
+  }
+  return {m:null,minBal:minBal,path:path};
+}
+
+// ---------- 렌더: 요약·체크리스트 ----------
+function renderTasks(){
+  var cols=$("cols"); cols.innerHTML="";
+  ["client","planner","expert"].forEach(function(w){
+    var list=TASKS.filter(function(t){return t.who===w;});
+    var doneN=list.filter(function(t){return state.done[t.id];}).length;
+    var col=document.createElement("div");col.className="col";
+    col.innerHTML='<div class="col-title"><h3>'+WHO[w]+'</h3><span class="small muted num">'+doneN+' / '+list.length+'</span></div>';
+    list.forEach(function(t){
+      var d=dueDate(t),dd=d?dday(d):null,isDone=!!state.done[t.id];
+      var cls="task"+(isDone?" done":(dd!==null&&dd<=30?" urgent":(dd!==null&&dd<=90?" soon":"")));
+      var el=document.createElement("div");el.className=cls;
+      var dueTxt=t.due==="monthly"?"매월 말":t.due==="quarterly"?"분기 말":(t.due?t.due.replace(/-/g,"."):(t.dueLabel||"사건 발생 시"));
+      var pill="";
+      if(!isDone&&dd!==null){pill=dd<0?'<span class="pill bad">기한 '+(-dd)+'일 지남</span>':'<span class="pill '+(dd<=30?"bad":dd<=90?"warn":"info")+'">D-'+dd+'</span>';}
+      if(isDone){var at=state.done[t.id].at;pill='<span class="pill ok">완료'+(at?" "+at.slice(0,10).replace(/-/g,"."):"")+'</span>';}
+      el.innerHTML='<span class="t-title"></span><button type="button" class="stamp-btn"></button><span class="t-meta"><span>기한 '+dueTxt+'</span>'+pill+'<span class="b"></span></span>';
+      el.querySelector(".t-title").textContent=t.title;
+      el.querySelector(".b").textContent=t.basis;
+      var btn=el.querySelector(".stamp-btn");btn.textContent=isDone?"되돌리기":"완료";
+      btn.setAttribute("aria-pressed",isDone?"true":"false");
+      btn.disabled=!state.writable&&!!state.db;
+      btn.addEventListener("click",function(){toggleTask(t.id);});
+      if(isDone){var s=document.createElement("span");s.className="stamp"+(state.fresh===t.id?" fresh":"");s.textContent="완료";el.appendChild(s);}
+      col.appendChild(el);
+    });
+    cols.appendChild(col);
+  });
+  state.fresh=null;
+  var all=TASKS.length,done=TASKS.filter(function(t){return state.done[t.id];}).length;
+  $("t-done").textContent=done+" / "+all;
+  var next=TASKS.filter(function(t){return !state.done[t.id]&&dueDate(t);}).map(function(t){return {t:t,d:dday(dueDate(t))};}).sort(function(a,b){return a.d-b.d;})[0];
+  if(next){$("t-dday").textContent=next.d<0?"지남 "+(-next.d)+"일":"D-"+next.d;$("t-dday-sub").textContent=next.t.title+" ("+WHO[next.t.who]+")";}
+  else{$("t-dday").textContent="없음";$("t-dday-sub").textContent="";}
+}
+
+function gapStatus(diff,plan){var r=plan?diff/plan:0; if(r>=-0.05)return ["ok","계획대로"]; if(r>=-0.10)return ["warn","점검 필요"]; return ["bad","원인 분석·재설계"];}
+
+function renderTrack(){
+  var h=history(),p=state.plan;
+  $("plan-line").textContent="계획: "+(p.initial?"시작 잔액 "+fmt(p.initial)+"만원에 ":"")+ymLabel(p.start)+"부터 월 "+p.monthly+"만원을 연 "+p.rate+"%로 "+p.months+"개월 적립 → 기한 "+ymLabel(ymAdd(p.start,p.months-1))+", 예상 "+fmt(planBal(p.months))+"만원. 이 돈에서 2033년 12월 결혼비용·월세보증금 5,500만원이 나가고, 남은 돈과 결혼 후 맞벌이 저축(월 약 216만원)으로 2035년 3월 남양우림을 삽니다(기준 시나리오).";
+  var last=h[h.length-1];
+  var bal=last?last.bal:0,plan=last?last.plan:0,diff=bal-plan;
+  $("t-bal").textContent=fmt(bal)+"만원";
+  $("t-bar").style.width=Math.min(100,bal/p.goal*100).toFixed(1)+"%";
+  $("t-bal-sub").textContent="목표의 "+(bal/p.goal*100).toFixed(1)+"%"+(last?" · "+ymLabel(last.ym)+" 기준":"");
+  var st=gapStatus(diff,plan);
+  $("t-gap").textContent=(diff>=0?"+":"")+fmt(diff)+"만원";
+  $("t-gap-pill").innerHTML='<span class="pill '+st[0]+'">'+st[1]+'</span>';
+  // table
+  var tb=document.querySelector("#log tbody");tb.innerHTML="";
+  if(!h.length){tb.innerHTML='<tr><td colspan="6" class="muted">아직 기록이 없습니다. 위에서 이번 달 적립액을 기록하세요.</td></tr>';}
+  h.slice().reverse().forEach(function(r,idx){
+    var tr=document.createElement("tr");if(idx===0)tr.className="hl";
+    var d=r.bal-r.plan;
+    tr.innerHTML='<td>'+ymLabel(r.ym)+'</td><td class="r num">'+(r.has?fmt(r.amt):'<span class="muted">미기록</span>')+'</td><td class="r num">'+fmt(r.bal)+'</td><td class="r num">'+fmt(r.plan)+'</td><td class="r num">'+(d>=0?"+":"")+fmt(d)+'</td><td></td>';
+    if(r.has){var b=document.createElement("button");b.className="del";b.type="button";b.textContent="삭제";b.disabled=!state.writable&&!!state.db;b.addEventListener("click",function(){removeSaving(r.ym);});tr.lastChild.appendChild(b);}
+    tb.appendChild(tr);
+  });
+  renderChart(h);
+  renderTriggers(h);
+  runSim();
+}
+
+function renderChart(h){
+  var p=state.plan,W=720,H=260,L=56,R=16,T=14,B=30,N=p.months;
+  var maxY=Math.max(p.goal,planBal(N),h.length?Math.max.apply(null,h.map(function(r){return r.bal;})):0)*1.06;
+  var x=function(n){return L+(W-L-R)*n/N;},y=function(v){return T+(H-T-B)*(1-v/maxY);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  for(var v=0;v<=maxY;v+=(maxY>12000?2000:1000)){s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="axis" x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>';}
+  for(var n=0;n<=N;n+=12){s+='<text class="axis" x="'+x(n)+'" y="'+(H-10)+'" text-anchor="middle">'+(n===0?"시작":n+"개월")+'</text>';}
+  s+='<line class="goal" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(p.goal)+'" y2="'+y(p.goal)+'"/><text class="goal-t" x="'+(L+4)+'" y="'+(y(p.goal)-5)+'">목표 '+fmt(p.goal)+'만원</text>';
+  var pd="M"+x(0)+" "+y(planBal(0));for(n=1;n<=N;n++)pd+=" L"+x(n).toFixed(1)+" "+y(planBal(n)).toFixed(1);
+  s+='<path class="plan" d="'+pd+'"/>';
+  if(h.length){
+    var ad="M"+x(0)+" "+y(p.initial||0);h.forEach(function(r){ad+=" L"+x(r.n).toFixed(1)+" "+y(r.bal).toFixed(1);});
+    var last=h[h.length-1];
+    s+='<path class="area" d="'+ad+' L'+x(last.n).toFixed(1)+' '+y(0)+' Z"/><path class="actual" d="'+ad+'"/>';
+    s+='<circle class="dot" cx="'+x(last.n)+'" cy="'+y(last.bal)+'" r="4.5"/>';
+    s+='<text class="axis" x="'+(x(last.n)+8)+'" y="'+(y(last.bal)-6)+'" style="fill:var(--accent);font-weight:600">'+fmt(last.bal)+'</text>';
+  }
+  s+='</svg>';$("chart").innerHTML=s;
+}
+
+function renderTriggers(h){
+  var last=h[h.length-1],items=[];
+  if(last){var st=gapStatus(last.bal-last.plan,last.plan);items.push([st[0],st[1],"적립 진행: 계획 대비 "+(last.bal-last.plan>=0?"+":"")+fmt(last.bal-last.plan)+"만원. 계획 경로의 90% 미만이면 원인을 분석하고 적립액·결혼비용·매입 시점을 다시 설계합니다."]);}
+  var miss=h.filter(function(r){return !r.has;}).length;
+  if(miss)items.push(["warn","확인",miss+"개월 적립 기록이 비어 있습니다. 미적립인지 미입력인지 확인합니다."]);
+  var over=TASKS.filter(function(t){var d=dueDate(t);return d&&!state.done[t.id]&&dday(d)<0;});
+  items.push([over.length?"bad":"ok",over.length?"기한 지남":"이상 없음",over.length?"기한이 지난 할 일: "+over.map(function(t){return t.title;}).join(", "):"기한이 지난 할 일이 없습니다."]);
+  items.push(["info","사건","보증금 회수액이 확정되면 주택 매입 시뮬레이터에 넣어 부모님 차입금 상환과 매입 시점을 다시 계산합니다(기준 50%·2031년 → 2035년 3월, 회수 0% → 2038년 2월)."]);
+  items.push(["info","사건","기숙사 연장(2년)이 안 되면 그때부터 월세를 내야 해 매입이 약 11개월 늦어지므로 바로 재설계합니다."]);
+  items.push(["info","제도","대출 규제(LTV 70%)가 바뀌거나 남양읍이 규제지역이 되면 매입 시점을 다시 계산합니다."]);
+  items.push(["info","사건","연봉이 10% 이상 바뀌거나 결혼 시기·결혼비용이 바뀌면 적립액과 목표를 다시 정합니다."]);
+  items.push(["info","사건","퇴직·이직으로 단체실손이 끝나면 1개월 안에 개인실손 재개를 신청합니다."]);
+  $("triggers").innerHTML=items.map(function(it){return '<li><span class="pill '+it[0]+'">'+it[1]+'</span><span>'+it[2].replace(/</g,"&lt;")+'</span></li>';}).join("");
+}
+
+// ---------- 시뮬레이터 ----------
+var PRESETS=[
+ {k:"base",name:"기본 계획",v:{ll:0,ins:0,lump:0,raise:0},memo:"지금 잔액에서 계획대로 적립"},
+ {k:"sick",name:"1년 휴직 · 보험 없음",v:{ll:12,ins:0,lump:0,raise:0},memo:"생활비를 비상자금→결혼·주택자금 순으로 충당"},
+ {k:"ins",name:"1년 휴직 · 진단비 3,000만원",v:{ll:12,ins:3000,lump:0,raise:0},memo:"생활비를 진단비로 먼저 충당"},
+ {k:"lump70",name:"보증금 70% 회수(2,000만원 투입)",v:{ll:0,ins:0,lump:2000,raise:0},lumpAt:"2031-01",memo:"부모님 차입금 5,000을 갚고 남은 돈을 2031년 1월 투입"},
+ {k:"lump100",name:"보증금 100% 회수(5,000만원 투입)",v:{ll:0,ins:0,lump:5000,raise:0},lumpAt:"2031-01",memo:"부모님 차입금 5,000을 갚고 남은 돈을 2031년 1월 투입"},
+ {k:"raise",name:"1년 뒤 적립 10% 증액",v:{ll:0,ins:0,lump:0,raise:10},memo:"연봉 인상분을 적립에 반영"}
+];
+var SIM_IDS=["s-c","s-r","s-g","s-ls","s-ll","s-liv","s-ins","s-em","s-lump","s-lumpm","s-raise"];
+function readSim(){var g=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+  return {c:g("s-c"),r:g("s-r"),g:g("s-g"),ls:Math.max(1,g("s-ls")),ll:g("s-ll"),liv:g("s-liv"),ins:g("s-ins"),em:g("s-em"),lump:g("s-lump"),lumpm:Math.max(1,g("s-lumpm")),raise:g("s-raise")};}
+function startPoint(){var h=history();var last=h[h.length-1];var p=state.plan;
+  var ym=last?last.ym:ymAdd(p.start,-1); var deadline=ymAdd(p.start,p.months-1);
+  return {B0:last?last.bal:(p.initial||0),ym:ym,left:ymDiff(ym,deadline)};}
+function describe(res,sp){
+  if(res.m===null)return {when:"30년 안에 미달성",diff:null};
+  var ym=ymAdd(sp.ym,res.m);return {when:ymLabel(ym),diff:res.m-sp.left,ym:ym};
+}
+function diffPill(d){if(d===null)return '<span class="pill bad">달성 불가</span>';
+  if(d<=0)return '<span class="pill ok">'+(d===0?"계획 기한과 같음":(-d)+"개월 앞당김")+'</span>';
+  return '<span class="pill '+(d<=6?"warn":"bad")+'">'+d+'개월 늦어짐</span>';}
+function runSim(){
+  var o=readSim(),sp=startPoint();o.B0=sp.B0;
+  var res=simulate(o),d=describe(res,sp);
+  $("r-when").textContent=d.when;
+  $("r-diff").innerHTML=diffPill(d.diff);
+  var det="출발 잔액 "+fmt(sp.B0)+"만원 ("+ymLabel(sp.ym)+" 기준), 계획 기한까지 "+sp.left+"개월.";
+  if(res.minBal<0)det+=" 중간에 결혼자금이 바닥나 최대 "+fmt(-res.minBal)+"만원이 부족해집니다(빚으로 메움).";
+  $("r-detail").textContent=det;
+  var tb=document.querySelector("#cmp tbody");tb.innerHTML="";
+  PRESETS.forEach(function(p){
+    var oo=Object.assign({},o,p.v);oo.B0=sp.B0;if(p.lumpAt){oo.lumpm=Math.max(1,ymDiff(sp.ym,p.lumpAt));}
+    var r=simulate(oo),dd=describe(r,sp);
+    var memo=p.memo+(r.minBal<0?" · 최대 "+fmt(-r.minBal)+"만원 부족":"");
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td>'+p.name+'</td><td class="r num">'+dd.when+'</td><td class="r">'+diffPill(dd.diff)+'</td><td class="small muted"></td>';
+    tr.lastChild.textContent=memo;tb.appendChild(tr);
+  });
+}
+function applyPreset(p){
+  $("s-ll").value=p.v.ll;$("s-ins").value=p.v.ins;$("s-lump").value=p.v.lump;$("s-raise").value=p.v.raise;
+  if(p.lumpAt){$("s-lumpm").value=Math.max(1,ymDiff(startPoint().ym,p.lumpAt));}
+  document.querySelectorAll("#presets button").forEach(function(b){b.classList.toggle("on",b.dataset.k===p.k);b.setAttribute("aria-pressed",b.dataset.k===p.k?"true":"false");});
+  runSim();
+}
+PRESETS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="ghost"+(p.k==="base"?" on":"");b.dataset.k=p.k;b.textContent=p.name;b.setAttribute("aria-pressed",p.k==="base"?"true":"false");b.addEventListener("click",function(){applyPreset(p);});$("presets").appendChild(b);});
+SIM_IDS.forEach(function(id){$(id).addEventListener("input",function(){document.querySelectorAll("#presets button").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false");});runSim();});});
+
+// ---------- 기록 ----------
+$("in-month").value=curYM();
+$("save-form").addEventListener("submit",function(e){
+  e.preventDefault();var ym=$("in-month").value,amt=parseFloat($("in-amt").value);
+  if(!ym||!isFinite(amt)||amt<0){$("save-msg").textContent="월과 0 이상의 금액을 입력하세요.";return;}
+  if(ymDiff(state.plan.start,ym)<0){$("save-msg").textContent="계획 시작월("+ymLabel(state.plan.start)+") 이후만 기록할 수 있습니다.";return;}
+  if(ymDiff(ym,curYM())<0){$("save-msg").textContent="아직 오지 않은 달은 기록할 수 없습니다.";return;}
+  saveSaving(ym,amt);
+});
+function saveSaving(ym,amt){
+  state.savings[ym]=amt;renderTrack();
+  if(!state.db){$("save-msg").textContent="기록했습니다. 저장소에 연결되지 않아 새로고침하면 사라집니다.";return;}
+  $("save-btn").disabled=true;
+  state.db.collection("savings").doc(ym).set({amount:amt,at:new Date().toISOString()}).then(function(){$("save-msg").textContent=ymLabel(ym)+" 기록을 저장했습니다.";}).catch(onWriteErr).then(function(){$("save-btn").disabled=false;});
+}
+function removeSaving(ym){
+  delete state.savings[ym];renderTrack();
+  if(state.db)state.db.collection("savings").doc(ym).delete().catch(onWriteErr);
+}
+function toggleTask(id){
+  var now=!state.done[id];
+  if(now){state.done[id]={at:new Date().toISOString()};state.fresh=id;}else delete state.done[id];
+  renderTasks();
+  if(state.db){var ref=state.db.collection("tasks").doc(id);(now?ref.set({done:true,at:state.done[id].at}):ref.delete()).catch(onWriteErr);}
+}
+function onWriteErr(e){
+  var c=e&&e.code;
+  if(c==="invalid_argument"){state.writable=false;banner("이 링크에서는 보기만 할 수 있습니다. 기록·도장은 편집 권한이 있는 사람만 저장됩니다.");renderTasks();renderTrack();}
+  else if(c==="quota_exceeded"){banner("저장 공간이 가득 찼습니다. 오래된 기록을 지운 뒤 다시 시도하세요.");}
+  else{banner("저장하지 못했습니다. 잠시 뒤 다시 시도하세요.");}
+}
+function banner(t){$("status-banner").textContent=t;}
+
+// ---------- AI 요약 ----------
+function summaryData(){
+  var h=history(),last=h[h.length-1],sp=startPoint(),o=readSim();o.B0=sp.B0;
+  var rows=PRESETS.map(function(p){var oo=Object.assign({},o,p.v);oo.B0=sp.B0;if(p.lumpAt)oo.lumpm=Math.max(1,ymDiff(sp.ym,p.lumpAt));var r=simulate(oo),d=describe(r,sp);return p.name+": 달성 "+d.when+(d.diff===null?"":", 계획 대비 "+(d.diff>0?d.diff+"개월 지연":(-d.diff)+"개월 앞당김"))+(r.minBal<0?", 최대 "+fmt(-r.minBal)+"만원 부족":"");});
+  var open=TASKS.filter(function(t){return !state.done[t.id];}).map(function(t){var d=dueDate(t);return WHO[t.who]+" - "+t.title+(d?" (D-"+dday(d)+")":"");});
+  return ["기준일: "+$("today").textContent,
+   "2033년 12월 결혼·주택자금 목표 "+state.plan.goal+"만원(결혼비용 5,000·월세보증금 500·매입 준비금 3,880), 계획 시작 잔액 "+(state.plan.initial||0)+"만원 + 월 "+state.plan.monthly+"만원·연 "+state.plan.rate+"%·"+state.plan.months+"개월, 기준 매입 시점 2035년 3월",
+   last?"현재 잔액 "+fmt(last.bal)+"만원, 계획 잔액 "+fmt(last.plan)+"만원, 차이 "+fmt(last.bal-last.plan)+"만원 ("+ymLabel(last.ym)+" 기준)":"적립 기록 없음",
+   "미기록 개월 수: "+h.filter(function(r){return !r.has;}).length,
+   "시나리오 계산 결과:\n- "+rows.join("\n- "),
+   "남은 할 일:\n- "+open.join("\n- ")].join("\n");
+}
+claudeReady("sample").then(function(sample){
+  if(!sample){$("ai-sec").hidden=true;return;}
+  $("ai-btn").addEventListener("click",function(){
+    var btn=$("ai-btn");btn.disabled=true;$("ai-msg").textContent="요약을 쓰는 중입니다.";
+    var prompt="당신은 AFPK 재무설계사의 보조 작성자입니다. 아래 숫자는 프로그램이 이미 계산한 값입니다. 숫자를 새로 계산하거나 바꾸지 말고, 주어진 숫자만 인용해 "+(state.profile.name||"고객")+"에게 보낼 이번 분기 점검 요약을 한국어로 쓰세요.\n형식: 1) 이번 분기 상태 2~3문장 2) 가장 급한 할 일 3개(담당자 표시) 3) 재설계가 필요한지 한 문장.\n특정 금융상품을 추천하지 말고, 500자 이내, 존댓말로 쓰세요.\n\n[데이터]\n"+summaryData();
+    sample(prompt,{modelTier:"quick",cache:false,onText:function(t){$("ai-out").textContent=t.text;}})
+     .then(function(r){$("ai-out").textContent=r.text;$("ai-msg").textContent="재무설계사가 숫자를 확인한 뒤 전달하세요.";})
+     .catch(function(e){if(e&&e.code==="not_granted"){$("ai-sec").hidden=true;}else{$("ai-msg").textContent=e&&e.code==="rate_limited"?"요청이 많습니다. 잠시 뒤 다시 눌러 주세요.":"요약을 받지 못했습니다. 다시 시도하세요.";}})
+     .then(function(){btn.disabled=false;});
+  });
+});
+
+// ---------- 고객·목표 수정 ----------
+function num(v,d){v=parseFloat(v);return isFinite(v)?v:d;}
+function applyDoc(d){
+  state.plan=Object.assign({},DEFAULT_PLAN,{start:/^\d{4}-\d{2}$/.test(d.start||"")?d.start:DEFAULT_PLAN.start,monthly:num(d.monthly,DEFAULT_PLAN.monthly),rate:num(d.rate,DEFAULT_PLAN.rate),goal:num(d.goal,DEFAULT_PLAN.goal)||DEFAULT_PLAN.goal,months:Math.max(1,Math.round(num(d.months,DEFAULT_PLAN.months))),initial:Math.max(0,num(d.initial,DEFAULT_PLAN.initial))});
+  state.profile={name:String(d.name||DEFAULT_PROFILE.name).slice(0,20),age:num(d.age,DEFAULT_PROFILE.age),job:String(d.job||DEFAULT_PROFILE.job).slice(0,30),income:num(d.income,DEFAULT_PROFILE.income),ref:typeof d.ref==="string"?d.ref:""};
+  state.demo=!!d.demo;
+}
+$("edit-btn").addEventListener("click",function(){var p=$("edit-panel");var open=p.hidden;p.hidden=!open;$("edit-btn").setAttribute("aria-expanded",open?"true":"false");if(open){fillEdit();$("e-name").focus();}});
+$("edit-cancel").addEventListener("click",function(){$("edit-panel").hidden=true;$("edit-btn").setAttribute("aria-expanded","false");});
+$("edit-panel").addEventListener("submit",function(e){
+  e.preventDefault();
+  var d={name:$("e-name").value.trim()||"고객",age:num($("e-age").value,0),job:$("e-job").value.trim(),income:num($("e-inc").value,0),
+    goal:num($("e-goal").value,0),initial:num($("e-init").value,0),start:$("e-start").value,monthly:num($("e-mon").value,0),rate:num($("e-rate").value,0),months:num($("e-months").value,0),ref:$("e-ref").value||"",demo:state.demo};
+  if(d.goal<=0||d.months<1||!/^\d{4}-\d{2}$/.test(d.start)){$("edit-msg").textContent="목표액, 적립 시작월, 적립 기간을 확인해 주세요.";return;}
+  applyDoc(d);syncSimToPlan();renderAll();
+  if(!state.db){$("edit-msg").textContent="반영했습니다. 저장소에 연결되지 않아 새로고침하면 되돌아갑니다.";return;}
+  state.db.doc("settings/plan").set(d).then(function(){$("edit-msg").textContent="저장하고 다시 계산했습니다.";}).catch(onWriteErr);
+});
+
+// ---------- 저장소 연결 ----------
+function claudeReady(name){try{return (window.claude&&window.claude.use)?window.claude.use(name).catch(function(){return null;}):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
+function connect(){
+  claudeReady("db").then(function(db){
+    if(!db){banner("저장소에 연결되지 않았습니다. 시연용 예시 숫자로 동작하며, 기록은 새로고침하면 사라집니다.");return;}
+    state.db=db;
+    var timer=setTimeout(function(){banner("저장소 응답이 늦습니다. 보이는 내용이 최신이 아닐 수 있습니다.");},10000);
+    var got={s:false,t:false,p:false};
+    function settled(k){got[k]=true;if(got.s&&got.t&&got.p){clearTimeout(timer);banner(state.demo?"시연용 예시 데이터입니다. 실제 고객이라면 기록을 지우고 새로 입력하세요.":"저장소에 연결됐습니다. 기록과 도장은 이 링크를 여는 모든 사람에게 같이 보입니다.");}}
+    var err=function(e){clearTimeout(timer);banner("저장소를 읽지 못했습니다. 예시 숫자로 계속 계산합니다.");};
+    db.doc("settings/plan").onSnapshot(function(s){
+      if(s.exists){applyDoc(s.data());}
+      if(!s.metadata.fromCache)settled("p");syncSimToPlan();renderAll();
+    },err);
+    db.collection("savings").onSnapshot(function(snap){
+      if(!snap.metadata.fromCache||!snap.empty){var o={};snap.docs.forEach(function(d){var a=+d.data().amount;if(isFinite(a))o[d.id]=a;});state.savings=o;}
+      if(!snap.metadata.fromCache)settled("s");renderTrack();
+    },err);
+    db.collection("tasks").onSnapshot(function(snap){
+      var o={};snap.docs.forEach(function(d){var v=d.data();if(v&&v.done)o[d.id]={at:v.at||""};});state.done=o;
+      if(!snap.metadata.fromCache)settled("t");renderTasks();
+    },err);
+  });
+  claudeReady("user").then(function(u){
+    if(!u||!u.can)return; Promise.resolve(u.can("data.write")).then(function(ok){if(ok===false){state.writable=false;renderTasks();renderTrack();}}).catch(function(){});
+  });
+}
+
+renderAll();connect();
+})();
+</script>
+</body>
+</html>

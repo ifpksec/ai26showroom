@@ -1,0 +1,221 @@
+{
+  "consultation_id": "C01",
+  "extraction": {
+    "items": [
+      {
+        "field": "salary_head_net",
+        "value": "560",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "after_tax",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 제 월급은 통장에 들어오는 게 한 달에 560만 원이에요. 상여금을 열두 달로 나눠서 친 거고요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "salary_spouse_net",
+        "value": "360",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "after_tax",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 아내는 실수령으로 360만 원이고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "배우자분 실수령 360만 원은 매달 받는 금액인가요? 상여금이 포함된 금액인지, 별도로 받는 상여금이 있는지도 알려주세요.",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "ltc_grade",
+        "value": "2",
+        "unit": "등급",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 지난달에 장기요양 2등급 판정을 받으셨어요. 올해 80세세요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "지난달",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "other",
+        "value": "80",
+        "unit": "세",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 지난달에 장기요양 2등급 판정을 받으셨어요. 올해 80세세요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "올해",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "sibling_contribution",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "가구주: 누나가 보태준다고는 했어요. 근데 얼마를 줄지는 아직 얘기 안 해봤어요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누나분이 돌봄 비용을 매달 또는 1회성으로 얼마나, 언제부터 언제까지 보태주실 수 있는지 상의해 보시고 알려주시겠어요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mother_pension",
+        "value": "몇십",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 국민연금이 조금 나오시는데, 정확히 얼마인지는 제가 잘 몰라요. 몇십만 원 정도일 거예요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님 국민연금 수령액을 연금 수령 통장이나 국민연금공단 안내문으로 확인해 주실 수 있나요? 매달 받으시는 금액인지도 함께 알려주세요.",
+        "bound": "approx",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mortgage_balance",
+        "value": "12,000",
+        "unit": "만원",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 은행 앱 보니까 집 담보대출 잔액이 12,000만 원이고 금리는 4.5% 고정이에요. 7년 반 남았어요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "mortgage_rate",
+        "value": "4.5",
+        "unit": "%",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 은행 앱 보니까 집 담보대출 잔액이 12,000만 원이고 금리는 4.5% 고정이에요. 7년 반 남았어요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "mortgage_remaining_term",
+        "value": "7년 반",
+        "unit": "년",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 은행 앱 보니까 집 담보대출 잔액이 12,000만 원이고 금리는 4.5% 고정이에요. 7년 반 남았어요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      }
+    ],
+    "missing_info": [
+      "가구주·배우자 세전 연봉",
+      "가구주·배우자 은퇴 예정 나이 및 재고용 계획",
+      "현금성 자산 및 금융자산 규모",
+      "자녀 유무, 자녀 나이, 대학 진학 예정 연도 및 교육자금 잔액",
+      "주택담보대출 상환 방식 및 월 상환액",
+      "어머님 돌봄 방식(재가/시설)에 대한 어머님 본인 의사와 가족 선호",
+      "예상 돌봄 비용(재가·시설) 및 공단 부담 전후 본인부담 구분",
+      "돌봄 시작 시점 및 예상 기간",
+      "어머님 본인의 비용 부담 가능액(연금 외 자산 포함)",
+      "누나의 구체적 분담 금액·기간 및 매형 동의 여부",
+      "가족 중 돌봄을 위해 직장을 그만둘 의향이 있는 사람이 있는지",
+      "가구의 재무 목표 우선순위 및 최소 유동성 선호"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatCGEznwWZTF3dipZoQ",
+    "prompt_version": "m4-v3",
+    "text_sha256": "6c00cebcdc33e3cf6406d37fe7e927ce1f6ccc8cb6f4c35355224c6a2ce6d03e",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:41:17+00:00"
+  }
+}

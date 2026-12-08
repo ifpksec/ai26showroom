@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+*.pdf
+data/raw/
+outputs/ui_edit_history.jsonl
+dist/
+.venv/

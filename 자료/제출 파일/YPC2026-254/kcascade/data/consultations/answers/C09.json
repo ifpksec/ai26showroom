@@ -1,0 +1,104 @@
+{
+  "consultation_id": "C09",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T18:40:20",
+    "approved_sha256": "025cf6cf2bd068fec42aa0e073cfc003bdd4b4cb479e3d922f885597a69abe96",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "가족 전체 비용과 본인 부담액 혼동",
+    "금액 미확정"
+  ],
+  "items": [
+    {
+      "field": "care_cost_facility",
+      "value": "102",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "family_total",
+      "evidence": [
+        "한 달 본인부담이 식재료비 포함해서 102만 원이래요",
+        "그 102만 원은 공단 부담 빼고 저희가 내는 금액이라고 확실히 물어봤어요"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "cost_basis": "after_ltc_benefit",
+      "evidence_verified": false,
+      "note": "공단 부담 제외 본인부담이라는 고객 진술(confirmed) — 견적서 미확인(evidence_verified=false) (5차 1)",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "care_cost_client_share",
+      "value": "",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "client_share",
+      "evidence": [
+        "누나네랑 어머니 연금에서 나오는 걸 빼면 저희 몫은 그것보다 적겠죠"
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "누님·어머님 분담액이 확정되면 고객 가구 순부담은 계산 엔진이 산출합니다. 분담 확정 여부를 알려주실 수 있나요?",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": "after_ltc_benefit",
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "v5(6차 #81): cost_basis None→after_ltc_benefit",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "care_cost_home",
+      "value": "140",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "family_total",
+      "evidence": [
+        "집에서 모시면 방문요양에 비급여까지 해서 한 달에 140만 원 넘게 들 것 같아요. 이건 제가 대충 계산한 거예요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "재가 돌봄은 방문요양 이용 계획(주 몇 회, 하루 몇 시간)과 비급여 항목별 금액으로 다시 확인해 주실 수 있나요?",
+      "bound": "lower",
+      "cost_basis": "unknown",
+      "note": "'140만 원 넘게' — 하한, 경계 미포함(>140), 고객 추정. 140을 정확한 값으로 계산에 쓰지 않는다 (4차 3-2, 5차 1)",
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": false
+    }
+  ],
+  "missing_info": [
+    "상담한 두 번째 요양원 비용",
+    "재가 돌봄 이용 계획"
+  ]
+}

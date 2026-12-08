@@ -1,0 +1,85 @@
+{
+  "consultation_id": "H05",
+  "review": {
+    "status": "approved",
+    "drafted_by": "팀원 B",
+    "label": "사람 승인",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-02T01:58:11",
+    "approved_sha256": "110abd9df740cafd35caddb8a24df19dbb5b82a49f828c5682cf046296892d1a"
+  },
+  "covers": [],
+  "items": [
+    {
+      "field": "other",
+      "value": "4,000",
+      "unit": "만원",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "네. 거기에 4,000만 원 정도 있잖아요. 그중 1,000만 원까지는 쓸 수 있다고 생각해요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 펀드·예금형 투자자산 추정액"
+    },
+    {
+      "field": "other",
+      "value": "1,000",
+      "unit": "만원",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "네. 거기에 4,000만 원 정도 있잖아요. 그중 1,000만 원까지는 쓸 수 있다고 생각해요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 비상시 투자자산 사용 상한"
+    },
+    {
+      "field": "other",
+      "value": "인출하지 않음",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "네, 아직 팔거나 해지한 건 없어요. 그냥 최악의 경우를 생각해 본 거죠."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 투자자산 실제 인출 여부"
+    },
+    {
+      "field": "other",
+      "value": "가급적 유지",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "저는 그 돈은 웬만하면 안 건드렸으면 좋겠어요. 나중에 우리 노후자금도 있어야 하니까요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 배우자 투자자산 사용 선호"
+    },
+    {
+      "field": "other",
+      "value": "미정",
+      "unit": "text",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "맞아요. 그러니까 1,000만 원을 무조건 빼겠다는 건 아니에요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 투자자산 인출 확정액"
+    }
+  ],
+  "missing_info": []
+}

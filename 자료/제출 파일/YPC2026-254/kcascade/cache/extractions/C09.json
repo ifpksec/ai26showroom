@@ -1,0 +1,135 @@
+{
+  "consultation_id": "C09",
+  "extraction": {
+    "items": [
+      {
+        "field": "care_cost_facility",
+        "value": "102",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "family_total",
+        "evidence": [
+          "배우자: 요양원 두 군데 상담 받았어요. 한 곳은 한 달 본인부담이 식재료비 포함해서 102만 원이래요.",
+          "배우자: 그 102만 원은 공단 부담 빼고 저희가 내는 금액이라고 확실히 물어봤어요.",
+          "배우자: 그런데 이건 어머니 한 분 비용이고, 누나네랑 어머니 연금에서 나오는 걸 빼면 저희 몫은 그것보다 적겠죠."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "after_ltc_benefit",
+        "certainty": "firm"
+      },
+      {
+        "field": "care_cost_client_share",
+        "value": "",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "client_share",
+        "evidence": [
+          "배우자: 그런데 이건 어머니 한 분 비용이고, 누나네랑 어머니 연금에서 나오는 걸 빼면 저희 몫은 그것보다 적겠죠."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "요양원 이용 시 누나네 분담액과 어머니 연금 충당분을 뺀 뒤 고객님 가구가 실제로 매달 부담하실 금액은 얼마인가요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "after_ltc_benefit",
+        "certainty": "tentative"
+      },
+      {
+        "field": "care_cost_home",
+        "value": "140",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "unknown",
+        "evidence": [
+          "가구주: 집에서 모시면 방문요양에 비급여까지 해서 한 달에 140만 원 넘게 들 것 같아요. 이건 제가 대충 계산한 거예요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "재가 돌봄 시 월 140만 원 넘게 든다는 금액은 공단 부담분을 뺀 본인부담 기준인가요, 전체 비용인가요? 방문요양 본인부담과 비급여 항목별 금액을 알려주실 수 있나요?",
+        "bound": "lower",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "unknown",
+        "certainty": "tentative"
+      },
+      {
+        "field": "sibling_contribution",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "배우자: 그런데 이건 어머니 한 분 비용이고, 누나네랑 어머니 연금에서 나오는 걸 빼면 저희 몫은 그것보다 적겠죠."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누나네가 어머니 돌봄 비용으로 매달 얼마를 분담하기로 하셨고, 매형도 동의하셨나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mother_contribution",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "배우자: 그런데 이건 어머니 한 분 비용이고, 누나네랑 어머니 연금에서 나오는 걸 빼면 저희 몫은 그것보다 적겠죠."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머니 연금 중 돌봄 비용에 매달 얼마를 충당할 수 있나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      }
+    ],
+    "missing_info": [
+      "상담받은 두 번째 요양원의 월 본인부담 금액",
+      "누나네 월 분담액 및 매형 동의 여부",
+      "어머니 연금 수령액 및 돌봄 비용 충당 가능액",
+      "재가 돌봄 비용 140만 원의 공단 부담 반영 여부 및 항목별 내역",
+      "어머니의 돌봄 방식(재가/시설) 의사",
+      "가구의 돌봄 방식 결정 여부",
+      "장기요양 등급",
+      "돌봄 시작 시점 및 예상 기간"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatPpRoqa1VejF4eQmf8",
+    "prompt_version": "m4-v3",
+    "text_sha256": "9ebf134e304806ca91698d9d0db2638e47fcbfdb1f023458d16be157f71ef8c9",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:43:44+00:00"
+  }
+}

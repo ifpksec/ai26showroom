@@ -1,0 +1,111 @@
+{
+  "consultation_id": "C07",
+  "extraction": {
+    "items": [
+      {
+        "field": "sibling_contribution",
+        "value": "40",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "누나가 다음 달부터 매달 40만 원씩 보내기로 했고, 매형도 동의했어요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "다음 달",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "agreed",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "sibling_contribution_end",
+        "value": "",
+        "unit": "none",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "기간은 따로 정하지 않았어요. 일단 계속 보내준다고는 했어요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누님의 월 40만 원 지원은 언제까지 이어질 예정인지, 혹은 어떤 상황(누님 가구의 소득 변화, 은퇴 등)에서 줄이거나 중단될 수 있는지 누님 부부와 한 번 더 확인해 주실 수 있을까요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "미정",
+        "agreement": "agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mother_pension",
+        "value": "52",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "어머니도 연금 52만 원 중에 30만 원은 요양비로 쓰시겠다고 하셨어요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머니 연금 52만 원은 매달 받으시는 금액인지, 그리고 공제 후 실제 입금액인지 확인해 주실 수 있을까요?",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "mother_contribution",
+        "value": "30",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "어머니도 연금 52만 원 중에 30만 원은 요양비로 쓰시겠다고 하셨어요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머니께서 요양비로 쓰시겠다는 30만 원은 매달 금액인지, 언제부터 적용되는지 확인해 주실 수 있을까요?",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "firm"
+      }
+    ],
+    "missing_info": [
+      "어머니 장기요양 등급",
+      "돌봄 방식(재가/시설) 결정 및 어머니 의사",
+      "월 요양비 총액과 공단 부담 전/후 기준",
+      "요양비 중 고객 가구 실제 부담 몫",
+      "누나 지원금 종료 시점 또는 변경 조건",
+      "어머니 연금 지급 주기 및 세후 여부",
+      "어머니 요양비 부담 시작 시점"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatMVgdoBFMJbHUsVpTd",
+    "prompt_version": "m4-v3",
+    "text_sha256": "2784cbc3e608aabb076cd21484fecc2c8bfb09923efaf11c8f53c754d6eae12c",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:43:09+00:00"
+  }
+}

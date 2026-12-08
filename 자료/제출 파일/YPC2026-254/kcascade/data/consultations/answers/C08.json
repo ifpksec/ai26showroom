@@ -1,0 +1,50 @@
+{
+  "consultation_id": "C08",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T04:12:36",
+    "approved_sha256": "aceb6f3a8d5a06fb6747ba7c670ecdfc2349ee527e102c543267139783a7e877",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "상담 내용의 변경·모순",
+    "S5: 누나 분담 중단 가능성"
+  ],
+  "items": [
+    {
+      "field": "sibling_contribution",
+      "value": "40",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "sibling",
+      "evidence": [
+        "그럼 그 전까지는 매달 40만 원은 그대로인가요?",
+        "네, 그건 그대로예요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "내후년 이후 누님 분담을 줄이는지 끊는지, 언제 정해지는지 확인해 주실 수 있나요?",
+      "potential_change_from": "내후년",
+      "change_type": "감액 또는 중단 미정",
+      "change_evidence": [
+        "누나네 둘째가 내후년에 대학에 들어가요. 그때부터는 매달 40만 원 보내기 어려울 수도 있다고 하네요.",
+        "아직 확실한 건 아니고요, 줄일지 끊을지도 그때 가봐야 안대요."
+      ],
+      "note": "현재 분담액 40은 그대로(0으로 바꾸지 않음). '내후년' → 상담일 기준 2028 (코드 환산) 변화 가능성 (4차 3-2)",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    }
+  ],
+  "missing_info": []
+}

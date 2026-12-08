@@ -1,0 +1,5 @@
+﻿path,label,entry_year,first_tuition,last_tuition,leave,n_semesters,tuition_total,retake_cost_total,head_last_work_month,tuition_after_head_retirement,tuition_after_head_retirement_count,months_last_tuition_to_head_retirement,s0_education_ok,s0_retirement_ok,s0_liquidity_ok,s0_goals_met,s0_retirement_assets,s1_goals_met,s1_first_violation_month,threshold_duration_months,threshold_base,threshold_change_vs_base
+base,기본,2028,2028-02,2031-08,,8,3653.5,0.0,2034-05,False,0,33,True,True,True,True,51380.6,True,,36,306,0
+retake,재수,2029,2029-02,2032-08,,8,3763.1,1716.7,2034-05,False,0,21,True,True,True,True,49098.5,True,,36,272,-34
+military,군 복무,2028,2028-02,2033-02,2030-03~2031-08,8,3739.0,0.0,2034-05,False,0,15,True,True,True,True,51375.6,True,,36,306,0
+retake_military,재수+군 복무,2029,2029-02,2034-02,2031-03~2032-08,8,3851.1,1716.7,2034-05,False,0,3,True,True,True,True,49098.5,True,,36,272,-34

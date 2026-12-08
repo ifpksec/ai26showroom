@@ -1,0 +1,158 @@
+{
+  "consultation_id": "H06",
+  "extraction": {
+    "items": [
+      {
+        "field": "care_mode_preference_mother",
+        "value": "아직 집에서 살고 싶은데",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "어머니: 나는 아직 집에서 살고 싶은데 벌써 그 얘기를 하니?"
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님께서는 앞으로도 집에서 지내시기를 원하시는지, 어떤 상황이 되면 시설 이전을 고려하실 수 있는지 여쭤봐도 될까요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "care_mode_preference_head",
+        "value": "당장 옮기자는 건 아니고요. 혹시 상황이 달라질 때를 대비해서 알아보자는 거예요.",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 당장 옮기자는 건 아니고요. 혹시 상황이 달라질 때를 대비해서 알아보자는 거예요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어떤 상황(건강 악화, 등급 변화 등)이 되면 시설 이전을 실제로 검토하실 생각인지 기준을 정해 두셨나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "혹시 상황이 달라질 때",
+        "change_type": "미정",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "care_mode",
+        "value": "",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 당장 옮기자는 건 아니고요. 혹시 상황이 달라질 때를 대비해서 알아보자는 거예요.",
+          "누나: 그러니까 지금 계약하자는 게 아니라, 나중에 필요하면 생각해 보자는 거지."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "가족 전체로는 당분간 재가 돌봄을 유지하는 것으로 정리하신 것인지, 시설 이전 시점에 대한 합의가 있는지 확인 부탁드립니다.",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "나중에 필요하면",
+        "change_type": "미정",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "80",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "누나: 근처 부동산에 물어보니까 월 80만 원쯤 받을 수도 있다고 하더라고요.",
+          "어머니: 그런데 집을 빌려주면 내가 다시 들어와 살고 싶을 때는 어떡하니?"
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님 집 임대 시 예상 월세 80만 원은 부동산에서 들은 추정치인데, 보증금 조건과 함께 실제 시세를 확인해 보셨나요? 어머님께서 임대에 동의하실 의향이 있으신가요?",
+        "bound": "approx",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "70",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 저는 관리비나 수리비 같은 거 빼면 실제로 남는 건 70만 원 정도 아닐까 싶은데요.",
+          "가구주: 네. 세입자를 구한 것도 아니고 어머니가 허락하신 것도 아니니까 아직은 가정이에요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "임대 시 관리비·수리비를 뺀 실수령액 70만 원은 가정치인데, 예상 관리비·수리비가 실제로 월 얼마인지, 임대소득 세금은 고려하셨는지 알려주실 수 있나요?",
+        "bound": "approx",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "그런데 집을 빌려주면 내가 다시 들어와 살고 싶을 때는 어떡하니?",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "어머니: 그런데 집을 빌려주면 내가 다시 들어와 살고 싶을 때는 어떡하니?",
+          "누나: 그러니까 지금 계약하자는 게 아니라, 나중에 필요하면 생각해 보자는 거지."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님께서 시설로 옮기신 뒤에도 다시 집으로 돌아오실 가능성을 고려해, 임대 대신 집을 비워 두거나 단기 임대를 하는 방안 중 어느 쪽을 선호하시나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "firm"
+      }
+    ],
+    "missing_info": [
+      "어머니 집의 소유 명의 및 시세",
+      "임대 시 보증금 규모와 임대 형태(월세/전세)",
+      "임대 시 실제 관리비·수리비 예상액",
+      "임대소득 관련 세금 및 건강보험료 영향",
+      "임대 수입의 귀속 및 사용처(어머니 돌봄비 충당 여부)",
+      "시설 이전을 검토할 구체적 조건과 예상 시점",
+      "시설 입소 시 예상 비용(공단 부담 전/후) 및 장기요양등급",
+      "가족 간 집 처분·임대에 대한 합의 여부(가구주 배우자·매형 포함)"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgcZm623gdzMVvNbmrcMM",
+    "prompt_version": "m4-v3",
+    "text_sha256": "eb85a178eb5ac631fedee022ab276e0abcf20f7770dc81c28df528cbd6df92aa",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-11-01T17:00:48+00:00"
+  }
+}

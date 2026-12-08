@@ -1,0 +1,111 @@
+{
+  "consultation_id": "H04",
+  "extraction": {
+    "items": [
+      {
+        "field": "education_fund_balance",
+        "value": "1,500",
+        "unit": "만원",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "지금 교육 적금이 1,500만 원 있으니까 첫해는 그걸로 어느 정도 해결할 수 있지 않을까요?"
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "other",
+        "value": "250",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "노트북도 사야 하고 교재비도 들 테니까요. 첫해에 250만 원쯤은 더 필요하지 않을까 싶어요.",
+          "아니요. 주변에서 얘기 들은 거예요. 아들이 뭘 필요로 할지도 아직 모르고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "배우자분이 말씀하신 첫해 입학 준비비(노트북·교재비 등) 250만 원은 주변에서 들은 금액인데, 아드님이 필요로 할 품목을 정한 뒤 실제 예상 금액을 알려주실 수 있을까요?",
+        "bound": "approx",
+        "effective_start": "첫해",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "150",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "그건 좀 많은 것 같은데. 150만 원 정도면 되지 않나?"
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "가구주께서는 첫해 입학 준비비를 150만 원 정도로 보셨는데, 배우자분 의견(250만 원)과 상의하여 계획에 반영할 금액을 정해 주실 수 있을까요?",
+        "bound": "approx",
+        "effective_start": "첫해",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "child_university_planned_entry_year",
+        "value": "내후년",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "일단 내후년 입학하는 걸 기준으로 준비하되, 필요한 물건은 그때 정하면 되겠네요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "아드님의 대학 입학 시점을 내후년으로 확정해서 계획해도 될까요? 재수 등 변동 가능성이 있나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      }
+    ],
+    "missing_info": [
+      "예상 등록금 금액(학기당/연간) 및 학교 유형(국공립/사립)",
+      "교육 적금의 만기 시점, 월 납입액, 입학 전까지 추가 적립 계획",
+      "입학 준비비(노트북·교재비 등) 실제 견적",
+      "거주비·생활비 등 재학 중 연간 추가 비용",
+      "대학 재학 기간 전체의 교육비 조달 계획(2년차 이후)",
+      "장학금·학자금 대출 활용 의향"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgcZhyP7hSdnpeZE9jmEm",
+    "prompt_version": "m4-v3",
+    "text_sha256": "30da3762b1cc8a644fb641e907fe796f8fea6882570aca6bc57b7185ae5b4a41",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-11-01T16:59:50+00:00"
+  }
+}

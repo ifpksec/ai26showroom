@@ -1,0 +1,10 @@
+﻿key,label,threshold,base_threshold,change,flips
+inflation+1,물가 +1%p,297,306,-9,
+inflation-1,물가 −1%p,315,306,9,
+wage+1,임금 +1%p,320,306,14,
+wage-1,임금 −1%p,292,306,-14,
+wage_freeze,임금 동결 (0%),278,306,-28,
+return+1,수익률 +1%p,310,306,4,
+return-1,수익률 −1%p,302,306,-4,
+scholarship,국가장학금 8구간 연 360,306,306,0,
+min_living,최소 노후생활비 216.6,306,306,0,

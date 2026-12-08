@@ -1,0 +1,117 @@
+{
+  "consultation_id": "H02",
+  "extraction": {
+    "items": [
+      {
+        "field": "care_cost_home",
+        "value": "90",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "unknown",
+        "evidence": [
+          "어머니: 종이에 90만 원 넘게 적혀 있었는데, 그걸 우리가 다 내는 건지 모르겠어요.",
+          "가구주: 저도 봤는데 공단에서 내주는 돈이 포함된 건지, 이미 빠진 건지 잘 모르겠더라고요.",
+          "플래너: 그 금액이 실제 청구액인지 확인하려면 안내문을 한번 봐야겠습니다."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "안내문에 적힌 90만 원 넘는 금액의 정확한 액수는 얼마이고, 월 기준인가요? 공단 부담분이 포함된 전체 비용인지, 공단 부담을 뺀 본인부담 청구액인지 안내문을 보여주실 수 있을까요?",
+        "bound": "lower",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "unknown",
+        "certainty": "none"
+      },
+      {
+        "field": "mother_contribution",
+        "value": "30",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "어머니: 그리고 내 연금에서 30만 원 보태기로 한 거 있지? 그건 기억하고 있어요.",
+          "가구주: 네, 그런데 어머니가 이번 달에 실제로 얼마 쓰실지는 아직 확인을 못 했어요.",
+          "어머니: 약값도 있고 생활비도 있으니까. 30만 원은 생각하고 있는데 이번 달은 좀 봐야겠어.",
+          "플래너: 그러면 연금에서 30만 원을 사용하시겠다는 계획은 있지만, 실제 지출 여부는 아직 확인되지 않은 거네요.",
+          "어머니: 응. 연금 나오는 거 전부 쓸 수는 없으니까, 그건 그렇게 알아둬요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님 연금에서 보태시는 30만 원은 매달 드리는 금액인가요? 이번 달에 실제로 30만 원 전액을 보태실 수 있는지, 약값·생활비 때문에 줄어들 가능성이 있는지 확인 부탁드립니다.",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "이번 달",
+        "change_type": "미정",
+        "agreement": "agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mother_pension",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "어머니: 응. 연금 나오는 거 전부 쓸 수는 없으니까, 그건 그렇게 알아둬요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님이 받으시는 연금은 매달 얼마이고, 약값·생활비로 매달 얼마 정도 쓰시나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "none"
+      },
+      {
+        "field": "care_mode",
+        "value": "요양보호사 오시는 거",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "어머니: 이번에 요양보호사 오시는 거 있잖아요. 안내받은 금액이 생각보다 복잡하더라고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "요양보호사 방문(재가) 서비스는 언제부터 시작되며, 주 몇 회·하루 몇 시간 이용하시나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "none"
+      }
+    ],
+    "missing_info": [
+      "어머니 장기요양등급",
+      "요양보호사 방문 서비스 시작 시점 및 이용 빈도·시간",
+      "안내문 금액(90만 원 넘게)의 정확한 액수, 기간(월/기타) 및 공단 부담 포함 여부",
+      "고객 가구가 실제 부담할 본인부담금",
+      "어머니 연금 수령액(월)",
+      "어머니 30만 원 보탬의 지급 주기(월 단위 여부) 및 이번 달 실제 지출액",
+      "누나 등 다른 가족의 비용 분담 여부"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgcZeADNjN7yDvShfS4AV",
+    "prompt_version": "m4-v3",
+    "text_sha256": "b85c11f3b6ce6a444ed1b80d72c743f6f44e3172593ebe4c2a6c2eea505f8dc4",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-11-01T16:59:04+00:00"
+  }
+}

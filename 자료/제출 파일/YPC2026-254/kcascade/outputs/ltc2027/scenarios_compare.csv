@@ -1,0 +1,36 @@
+﻿id,name,net_burden_first_month_v1,education_ok_v1,retirement_ok_v1,liquidity_ok_v1,goals_met_v1,first_violation_month_v1,retirement_assets_2041_12_v1,long_term_90_ok_v1,long_term_95_ok_v1,net_burden_first_month_v3,education_ok_v3,retirement_ok_v3,liquidity_ok_v3,goals_met_v3,first_violation_month_v3,retirement_assets_2041_12_v3,long_term_90_ok_v3,long_term_95_ok_v3
+S0,돌봄충격 이전 기준선,0.0,True,True,True,True,,51380.572477213966,True,True,0.0,True,True,True,True,,51380.572477213966,True,True
+S1,재가돌봄·가족 분담 미확정,110.8942,True,True,True,True,,47232.114682171654,True,True,110.8942,True,True,True,True,,47222.00629757051,True,True
+S2,시설입소(비교 대안)·가족 분담 미확정,101.804,True,True,True,True,,47658.72245286219,True,True,101.804,True,True,True,True,,47645.0730908362,True,True
+S2-R,시설입소 + 어머니 집 임대 성사(조건부)·가족 분담 미확정,101.804,True,True,True,True,,50724.84274665847,True,True,101.804,True,True,True,True,,50711.358830711215,True,True
+S3,재가돌봄·분담액 확인(가정),40.8942,True,True,True,True,,50616.14887139559,True,True,40.8942,True,True,True,True,,50606.138626450775,True,True
+S4,시설입소(비교 대안)·분담액 확인(가정),31.804000000000002,True,True,True,True,,51038.20470640059,True,True,31.804000000000002,True,True,True,True,,51024.72079045332,True,True
+S4-R,시설입소 + 분담액 확인(가정) + 어머니 집 임대 성사(조건부),31.804000000000002,True,True,True,True,,52717.55975838048,True,True,31.804000000000002,True,True,True,True,,52717.15810044189,True,True
+S5,"분담 중단 (재가, 누나 분담 첫 등록금 달부터 중단)",40.8942,True,True,True,True,,49514.66014634672,True,True,40.8942,True,True,True,True,,49504.625456177295,True,True
+S6,"돌봄기간 장기화·비용 증가 (재가, 분담 가정)",40.8942,True,True,True,True,,45261.2477801481,True,True,40.8942,True,True,True,True,,45347.155195957515,True,True
+S7,재설계 대안 (A2 저축 배분 + A1 지출 조정),110.8942,True,True,True,True,,47505.4073374851,True,True,110.8942,True,True,True,True,,47495.298952883946,True,True
+S8,"배우자 간병퇴직 — 간병퇴직을 선택할 경우의 고위험 스트레스 시나리오 (재가, 주말 직접 돌봄, 분담 미확정)",50.1442,False,False,False,False,2028-06,-11352.024572252101,False,False,50.1442,False,False,False,False,2028-06,-11361.911334828485,False,False
+S1+S1-A1,지출 조정,110.8942,True,True,True,True,,47232.114682171654,True,True,110.8942,True,True,True,True,,47222.00629757051,True,True
+S1+S1-A2,저축 배분 변경,110.8942,True,True,True,True,,47505.4073374851,True,True,110.8942,True,True,True,True,,47495.298952883946,True,True
+S1+S1-A3,교육자금 마련 방식 변경,110.8942,True,True,True,True,,51263.01306254776,True,True,110.8942,True,True,True,True,,51253.04342738158,True,True
+S1+S1-A4,은퇴 시점 조정,110.8942,True,True,True,True,,47232.114682171654,True,True,110.8942,True,True,True,True,,47222.00629757051,True,True
+S1+S1-A5,가족 분담 조건 변경,40.8942,True,True,True,True,,50616.14887139559,True,True,40.8942,True,True,True,True,,50606.138626450775,True,True
+S2+S2-A1,지출 조정,101.804,True,True,True,True,,47658.72245286219,True,True,101.804,True,True,True,True,,47645.0730908362,True,True
+S2+S2-A2,저축 배분 변경,101.804,True,True,True,True,,47932.015108175605,True,True,101.804,True,True,True,True,,47918.36574614962,True,True
+S2+S2-A3,교육자금 마련 방식 변경,101.804,True,True,True,True,,51683.88129984934,True,True,101.804,True,True,True,True,,51670.441163158124,True,True
+S2+S2-A4,은퇴 시점 조정,101.804,True,True,True,True,,47658.72245286219,True,True,101.804,True,True,True,True,,47645.0730908362,True,True
+S2+S2-A5,가족 분담 조건 변경,31.804000000000002,True,True,True,True,,51038.20470640059,True,True,31.804000000000002,True,True,True,True,,51024.72079045332,True,True
+S6+S6-A1,지출 조정,40.8942,True,True,True,True,,45261.2477801481,True,True,40.8942,True,True,True,True,,45347.155195957515,True,True
+S6+S6-A2,저축 배분 변경,40.8942,True,True,True,True,,45534.54043546153,True,True,40.8942,True,True,True,True,,45620.44785127095,True,True
+S6+S6-A3,교육자금 마련 방식 변경,40.8942,True,True,True,True,,49320.537306817714,True,True,40.8942,True,True,True,True,,49405.47019561319,True,True
+S6+S6-A4,은퇴 시점 조정,40.8942,True,True,True,True,,45261.2477801481,True,True,40.8942,True,True,True,True,,45347.155195957515,True,True
+S6+S6-A5,가족 분담 조건 변경,40.8942,True,True,True,True,,45261.2477801481,True,True,40.8942,True,True,True,True,,45347.155195957515,True,True
+S8+S8-A1,지출 조정,50.1442,True,True,True,True,,9565.291112006542,True,True,50.1442,True,True,True,True,,9554.007573666433,True,True
+S8+S8-A2,저축 배분 변경,50.1442,False,False,False,False,2028-07,-11232.05264919062,False,False,50.1442,False,False,False,False,2028-07,-11241.943664022858,False,False
+S8+S8-A3,교육자금 마련 방식 변경,50.1442,False,False,False,False,2028-06,-7361.303217931379,False,False,50.1442,False,False,False,False,2028-06,-7371.477815270599,False,False
+S8+S8-A4,은퇴 시점 조정,50.1442,False,True,False,False,2028-06,5586.142591459191,True,True,50.1442,False,True,False,False,2028-06,5575.151694173768,True,True
+S8+S8-A5,가족 분담 조건 변경,0.0,False,False,False,False,2029-01,-8818.627876912356,False,False,0.0,False,False,False,False,2029-01,-8818.627876912356,False,False
+S8+S8-A6,간병퇴직 대신 돌봄 서비스 구매,110.8942,True,True,True,True,,47232.114682171654,True,True,110.8942,True,True,True,True,,47222.00629757051,True,True
+S8+S8-A7,가족돌봄휴직,50.1442,True,True,True,True,,45851.94563230736,True,True,50.1442,True,True,True,True,,45841.782199309404,True,True
+S8+S8-A8,"가족돌봄 근로시간 단축 (12개월 + 연장 24개월, 연장은 조건부)",77.1442,True,True,True,True,,44391.12833156616,True,True,77.1442,True,True,True,True,,44380.347618054155,True,True
+S8+S8-A8N,가족돌봄 근로시간 단축 12개월 (연장 불승인),77.1442,True,True,True,True,,46254.06416328162,True,True,77.1442,True,True,True,True,,46243.60222889779,True,True

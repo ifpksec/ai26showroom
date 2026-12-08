@@ -1,0 +1,324 @@
+{
+  "_meta": {
+    "description": "제도값. 단위 만원·월. 사람 승인 없이 status를 confirmed로 바꾸지 않는다.",
+    "status_values": [
+      "confirmed",
+      "needs_confirmation",
+      "conflicting",
+      "assumed"
+    ],
+    "as_of": "2026-10-28"
+  },
+  "nps_normal_pension_age": {
+    "value": [
+      {
+        "birth_year_from": 1953,
+        "birth_year_to": 1956,
+        "age": 61
+      },
+      {
+        "birth_year_from": 1957,
+        "birth_year_to": 1960,
+        "age": 62
+      },
+      {
+        "birth_year_from": 1961,
+        "birth_year_to": 1964,
+        "age": 63
+      },
+      {
+        "birth_year_from": 1965,
+        "birth_year_to": 1968,
+        "age": 64
+      },
+      {
+        "birth_year_from": 1969,
+        "birth_year_to": 9999,
+        "age": 65
+      }
+    ],
+    "unit": "세",
+    "source_url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do",
+    "source_note": "국민연금공단 노령연금 지급연령 표 (법률 제8541호 부칙 제8조). 검색 요약으로 확인, 원문 화면은 사람이 재확인 필요. 수급요건: 가입기간 10년 이상.",
+    "as_of": "2026-10-28",
+    "status": "needs_confirmation"
+  },
+  "nps_payment_start_offset_months": {
+    "value": 1,
+    "unit": "개월",
+    "source_url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do",
+    "source_note": "국민연금공단: \"연금은 지급사유가 발생한 날이 속하는 달의 다음달부터 지급\" (국민연금법 제54조). 2026-10-28 사람이 확인·승인. | 개시 = 65세 생일 다음 달 (팀 확정표 2차와 일치)",
+    "as_of": "2026-10-28",
+    "status": "confirmed"
+  },
+  "tuition_annual_avg_4yr_private_2026": {
+    "value": 823.15,
+    "unit": "만원/년",
+    "source_url": "https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf",
+    "source_note": "교육부·한국대학교육협의회 2026-04-29 대학정보공시 분석 보도자료: 사립 4년제 1인당 연평균 등록금 8,231.5천원. 2026-10-29 원문 확인됨, 사람 승인 대기 (팀 확정표 3차 4)",
+    "as_of": "2026-04-29",
+    "status": "needs_confirmation"
+  },
+  "tuition_annual_avg_4yr_all_2026": {
+    "value": 727.03,
+    "unit": "만원/년",
+    "source_url": "https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf",
+    "source_note": "같은 보도자료: 192개교 전체 평균 7,270.3천원, 전년(7,123.1천원) 대비 2.1% 상승. 참고값.",
+    "as_of": "2026-04-30",
+    "status": "needs_confirmation"
+  },
+  "tuition_growth_2026_yoy": {
+    "value": 0.021,
+    "unit": "비율/년",
+    "source_url": "https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf",
+    "source_note": "2026학년도 전체 평균 등록금 전년 대비 인상률. 미래 인상률로 쓰는 것은 분석가정(assumed)으로 따로 관리.",
+    "as_of": "2026-04-30",
+    "status": "needs_confirmation"
+  },
+  "ltc_home_monthly_limit_2026": {
+    "value": {
+      "1": 251.29,
+      "2": 233.12,
+      "3": 152.82,
+      "4": 140.97,
+      "5": 120.89
+    },
+    "unit": "만원/월 (등급별 재가급여 월 한도액)",
+    "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시",
+    "source_note": "보건복지부 장기요양위원회 2025-11-04 의결, 2026-01-01 시행 (2등급 2,331,200원). 웹검색 요약(언론·안내 사이트)으로 확인, 고시 원문·공단(nhis.or.kr, 세션 네트워크 차단) 미열람. 복지용구는 한도 외. 한도 초과분은 전액 본인부담. | 팀 확정표 2차(2026-10-29) 지시: 2026 장기요양 수가(복지부 2025-11-04 보도자료 붙임)와 일치 — 출처 갱신 https://ww.carefor.co.kr/ct_att/contents_article/0/202512/46111/ezycal1vHE.pdf",
+    "as_of": "2026-01-01",
+    "status": "needs_confirmation"
+  },
+  "ltc_facility_daily_cost_2026": {
+    "value": {
+      "1": 9.307,
+      "2": 8.634,
+      "3": 8.154,
+      "4": 8.154,
+      "5": 8.154
+    },
+    "unit": "만원/일 (노인요양시설 1일 급여비용, 요양보호사 2.1:1 기준)",
+    "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시",
+    "source_note": "2026 고시: 1등급 93,070원, 2등급 86,340원, 3~5등급 81,540원 (30일 기준 2등급 2,590,200원). 웹검색 요약(요양원 안내문 등)으로 확인, 고시 원문 미열람. | 팀 확정표 2차(2026-10-29) 지시: 2026 장기요양 수가(복지부 2025-11-04 보도자료 붙임)와 일치 — 출처 갱신 https://ww.carefor.co.kr/ct_att/contents_article/0/202512/46111/ezycal1vHE.pdf",
+    "as_of": "2026-01-01",
+    "status": "needs_confirmation"
+  },
+  "ltc_copay_rate": {
+    "value": {
+      "home": 0.15,
+      "facility": 0.2
+    },
+    "unit": "비율 (급여비용 중 본인일부부담금)",
+    "source_url": "https://www.law.go.kr/법령/노인장기요양보험법",
+    "source_note": "노인장기요양보험법 제40조: 재가급여 15%, 시설급여 20%. 웹검색 요약(공단 안내 인용)으로 확인, 조문 원문 미열람. | 팀 확정표 2차(2026-10-29) 지시: 2026 장기요양 수가(복지부 2025-11-04 보도자료 붙임)와 일치 — 출처 갱신 https://ww.carefor.co.kr/ct_att/contents_article/0/202512/46111/ezycal1vHE.pdf",
+    "as_of": "2026-10-28",
+    "status": "needs_confirmation"
+  },
+  "ltc_copay_reduction_options": {
+    "value": [
+      0.0,
+      0.4,
+      0.6
+    ],
+    "unit": "본인부담금 감경 비율",
+    "source_url": "https://www.law.go.kr/법령/노인장기요양보험법",
+    "source_note": "의료급여 수급권자 60% 감경, 소득·재산 기준 이하 40% 또는 60% 감경(신청 필요). 감경 후 재가 9%/6%, 시설 12%/8%. 웹검색 요약.",
+    "as_of": "2026-10-28",
+    "status": "needs_confirmation"
+  },
+  "ltc_facility_eligible_grades": {
+    "value": [
+      1,
+      2
+    ],
+    "unit": "장기요양등급",
+    "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시",
+    "source_note": "1·2등급은 시설급여 이용 가능, 3~5등급은 별도 시설급여 인정 필요 (설계서 v2.1, 국민건강보험공단 인용). 원문 재확인 필요.",
+    "as_of": "2026-10-28",
+    "status": "needs_confirmation"
+  },
+  "ltc_fee_increase_2026_avg": {
+    "value": 0.0295,
+    "unit": "비율/년",
+    "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시",
+    "source_note": "2026 장기요양 급여비용 전체 평균 2.95% 인상(시설 2.90%). 참고값 — 미래 돌봄비 상승률은 분석가정(assumed)으로 따로 관리.",
+    "as_of": "2026-01-01",
+    "status": "needs_confirmation"
+  },
+  "military_service_months": {
+    "value": 18,
+    "unit": "개월 (현역 육군 복무기간)",
+    "source_url": "https://www.mma.go.kr",
+    "source_note": "병역법·병무청 기준 육군 현역 복무기간 18개월로 알려짐. 원문 미확인 — 군별(해군 20·공군 21개월 등)·제도 변경 여부 사람이 확인 필요. 휴학 개월은 이 값을 사용",
+    "as_of": "2026-10-29",
+    "status": "needs_confirmation"
+  },
+  "ltc_day_night_care_daily_2026": {
+    "value": {
+      "2": 6.459
+    },
+    "unit": "만원/일 (주야간보호 8~10시간, 등급별)",
+    "source_url": "https://ww.carefor.co.kr/ct_att/contents_article/0/202512/46111/ezycal1vHE.pdf",
+    "source_note": "2026 장기요양 수가: 2등급 주야간보호 8시간 이상 10시간 미만 64,590원/일. 팀 확정표 2차(2026-10-29) 지시. 원문 PDF 이 세션 미열람",
+    "as_of": "2026-01-01",
+    "status": "needs_confirmation"
+  },
+  "ltc_home_visit_180min_2026": {
+    "value": 5.702,
+    "unit": "만원/회 (방문요양 180분 이상)",
+    "source_url": "https://ww.carefor.co.kr/ct_att/contents_article/0/202512/46111/ezycal1vHE.pdf",
+    "source_note": "2026 장기요양 수가: 방문요양 180분 이상 57,020원/회. 팀 확정표 2차(2026-10-29) 지시. 원문 PDF 이 세션 미열람",
+    "as_of": "2026-01-01",
+    "status": "needs_confirmation"
+  },
+  "tuition_growth_private_trend": {
+    "value": {
+      "2025": 0.049,
+      "2026": 0.028
+    },
+    "unit": "비율/년 (사립 4년제 등록금 인상률)",
+    "source_url": "https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf",
+    "source_note": "사립 2026 +2.8%, 2025 +4.9% 추세 → 미래 상승률 연 3% 가정의 근거 (팀 확정표 2차(2026-10-29) 지시). 기존 2.1%는 전체 대학 평균이라 사립에 부적합(E05)",
+    "as_of": "2026-04-29",
+    "status": "needs_confirmation"
+  },
+  "national_scholarship_bracket8_annual": {
+    "value": 360,
+    "unit": "만원/년 (국가장학금 I유형 8구간)",
+    "source_url": "https://www.kosaf.go.kr",
+    "source_note": "2026 8구간 연 360만원 — 대학 공지 2곳 교차 일치(1차 350 → 2차 정정 360). 한국장학재단 원문 확인 TODO. 기본 계산 미반영, 민감도 1건만 (팀 확정표 2차(2026-10-29) 지시)",
+    "as_of": "2026-10-29",
+    "status": "assumed"
+  },
+  "nps_A_value_2026": {
+    "value": 319.3511,
+    "unit": "만원/월 (A값, 전체 가입자 3년 평균소득월액)",
+    "source_url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab2",
+    "source_note": "2026 A값 3,193,511원. 2026-10-29 공단 원문 확인됨, 사람 승인 대기 (팀 확정표 3차 4)",
+    "as_of": "2026-10-29",
+    "status": "needs_confirmation"
+  },
+  "nps_alpha_schedule": {
+    "value": {
+      "1999-2007": 1.8,
+      "2008": 1.5,
+      "2009-2025": "1.5 - 0.015 × (연도 - 2008)  (2025 = 1.245)",
+      "2026-": 1.29
+    },
+    "unit": "비례상수 α (가입 연도별)",
+    "source_url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab2",
+    "source_note": "월 기본연금액 = Σ α_i (A+B)(P_i/P)(1+0.05 n/12)/12, n = 20년 초과 가입월수. 2026~ 1.29 (소득대체율 43%, 2025 연금개혁). TODO: α 경과 규정 세부(2026 이후 단계·1998 이전 등) 원문 확인",
+    "as_of": "2026-10-29",
+    "status": "assumed"
+  },
+  "retirement_living_cost_couple_2024": {
+    "value": {
+      "adequate": 298.1,
+      "minimum": 216.6
+    },
+    "unit": "만원/월 (부부, 2024 가격)",
+    "source_url": "https://kormedi.com/2777843/",
+    "source_note": "국민연금연구원 국민노후보장패널 2024 조사: 부부 적정 노후생활비 298.1, 최소 216.6 (2차자료). 원 보고서 확인 TODO. 팀 확정표 2차(2026-10-29) 지시",
+    "as_of": "2024-12-31",
+    "status": "needs_confirmation"
+  },
+  "ltc_survival_mean_days": {
+    "value": 516.2,
+    "unit": "일 (장기요양 인정 후 사망까지 평균)",
+    "source_url": "https://www.nibp.kr/xe/info4_3/119270",
+    "source_note": "2008~2012 인정·사망자 27만 명, 한은정 외 2018 (2차자료). 참고 자료일 뿐 — 연구 대상·기간에 따라 다르다. 돌봄기간 36개월은 이 값에서 나온 것이 아니라 재무설계 기본 계획기간(명시적 시나리오 가정)이다 (4차 2)",
+    "as_of": "2018-01-01",
+    "status": "needs_confirmation"
+  },
+  "family_care_leave": {
+    "value": {
+      "family_care_leave_days_per_year": 90,
+      "family_care_short_leave_days_per_year": 10
+    },
+    "unit": "일/년",
+    "source_url": "https://www.worklife.kr/website_renew/index/workerSupport/family_care_leave_of_absence.asp",
+    "source_note": "가족돌봄휴직 연 최장 90일(남녀고용평등법 제22조의2). 대안 A7은 돌봄 초기 3개월 무급으로 가정. TODO: 원문 확인 후 사람 승인 (5차 3)",
+    "as_of": "2026-10-29",
+    "status": "needs_confirmation"
+  },
+  "unemployment_benefit_caregiving_quit": {
+    "value": null,
+    "unit": "만원/월",
+    "source_url": "https://www.ei.go.kr",
+    "source_note": "가족 간병 사유 이직 시 실업급여 수급 가능성 (팀 확정표 3차). 수급 요건·금액 미확인 → 값 없음, 모형 미반영(보수적). TODO: 고용보험 원문 확인",
+    "as_of": "2026-10-29",
+    "status": "needs_confirmation"
+  },
+  "family_care_reduced_hours": {
+    "value": {
+      "weekly_hours_after_min": 15,
+      "weekly_hours_after_max": 30,
+      "period_months_first": 12,
+      "extension_months_max": 24
+    },
+    "unit": "시간/주, 개월",
+    "source_url": "https://www.easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=97&onhunqueSeq=6598",
+    "source_note": "가족돌봄 등을 위한 근로시간 단축(제22조의3): 원칙 1년 + 합리적 이유 시 추가 2년 연장(조건부), 단축 후 주 15~30시간. TODO: 원문 확인 후 사람 승인 (5차 3)",
+    "as_of": "2026-10-31",
+    "status": "needs_confirmation"
+  },
+  "reduced_hours_avg_wage_exclusion": {
+    "value": true,
+    "unit": "bool (근로시간 단축 기간을 퇴직금 평균임금 산정기간에서 빼는지)",
+    "source_url": "https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률",
+    "source_note": "가족돌봄휴직·근로시간 단축 기간은 퇴직금 근속기간에 포함, 평균임금 산정기간에서 제외(기본 가정). TODO: 법 조문 확인 (5차 3)",
+    "as_of": "2026-10-31",
+    "status": "needs_confirmation"
+  },
+  "nps_reform_2026": {
+    "value": null,
+    "unit": "-",
+    "source_url": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0104M0.do",
+    "source_note": "국민연금 2026 개혁 안내. 납부예외·추후납부, 소득대체율(α) 변경 확인용. 모형: 무급 휴직 = 납부예외(가입기간 제외), 추후납부 미반영 (assumed). TODO: 원문 확인 (5차 3)",
+    "as_of": "2026-11-01",
+    "status": "needs_confirmation"
+  },
+  "ltc_home_monthly_limit_2027": {
+    "value": {
+      "1": 289.14,
+      "2": 268.23,
+      "3": 158.63,
+      "4": 146.2,
+      "5": 125.49
+    },
+    "unit": "만원/월 (등급별 재가급여 월 한도액, 2027)",
+    "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+    "source_note": "보건복지부 2026-10-30 보도자료 본문: 2등급 2,331,200원 → 2,682,300원. 3~5등급은 언론 보도값. 적용 2027-01(연도 단위 고시 관행, 본문에 시행일 명시 없음)",
+    "as_of": "2026-10-30",
+    "status": "needs_confirmation"
+  },
+  "ltc_home_visit_180min_2027": {
+    "value": 5.919,
+    "unit": "만원/회 (방문요양 180분 이상, 2027)",
+    "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+    "source_note": "보건복지부 2026-10-30 보도자료 붙임 2(팀원 B 확인값 59,190원), 세계일보 2026-11-03 보도 일치. 정합성: 본문 '2등급 3시간 방문요양 월 최대 45회' — 45×5.919=266.36 ≤ 268.23 < 46×5.919=272.27 → 45회와 일치. 붙임 원문 직접 대조 필요",
+    "as_of": "2026-10-30",
+    "status": "needs_confirmation"
+  },
+  "ltc_day_night_care_daily_2027": {
+    "value": {
+      "2": 6.687
+    },
+    "unit": "만원/일 (주야간보호 8~10시간, 2027)",
+    "source_url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+    "source_note": "보건복지부 2026-10-30 보도자료 붙임 2 '2027년도 등급별 재가이용 월 한도액 및 급여유형별 수가'(팀원 B 확인값 66,870원). 본문에는 없음 — 붙임 원문 직접 대조 필요. 2026 64,590원 대비 +3.53%. 2등급만 입력",
+    "as_of": "2026-10-30",
+    "status": "needs_confirmation"
+  },
+  "ltc_facility_daily_cost_2027": {
+    "value": {
+      "1": 9.638,
+      "2": 8.941
+    },
+    "unit": "만원/일 (노인요양시설, 2027)",
+    "source_url": "https://www.segye.com/newsView/20261103502427",
+    "source_note": "언론 보도 1건: 1등급 96,380원, 2등급 89,410원(2026 86,340원 대비 +3.56%). 고시 원문 미열람. 참고값, 민감도 전용",
+    "as_of": "2026-10-30",
+    "status": "needs_confirmation"
+  }
+}

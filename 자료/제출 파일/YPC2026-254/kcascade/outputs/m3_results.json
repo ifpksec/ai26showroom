@@ -1,0 +1,2996 @@
+{
+  "scenarios": {
+    "S0": {
+      "id": "S0",
+      "name": "돌봄충격 이전 기준선",
+      "base": null,
+      "purpose": "기존 재무설계와 비교 (돌봄을 제공하지 않는 해결책이 아님)",
+      "care_mode": "-",
+      "care_start": null,
+      "care_duration_months": null,
+      "care_cost_growth": null,
+      "net_burden_first_month": 0.0,
+      "allowance_absorbed_first_month": 0.0,
+      "care_formula_first_month": null,
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 0.0,
+      "gross_burden_first_month": 0.0,
+      "net_burden_avg_in_sim": 0.0,
+      "net_burden_max_in_sim": 0.0,
+      "contributions_used": [],
+      "excluded_contributions": [],
+      "threshold_same_condition": null,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 51380.572477213966,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 57146.48717915788,
+      "long_term_95_surplus": 58151.53960117846,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": false,
+      "assumption_notes": [],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": null,
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S1": {
+      "id": "S1",
+      "name": "재가돌봄·가족 분담 미확정",
+      "base": null,
+      "purpose": "기본 돌봄 방식(재가), 미확정 분담 0 반영",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 110.8942,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 80.8942,
+      "gross_burden_first_month": 110.8942,
+      "net_burden_avg_in_sim": 117.11065161650001,
+      "net_burden_max_in_sim": 121.1770864834,
+      "contributions_used": [],
+      "excluded_contributions": [
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        },
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        }
+      ],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 47232.114682171654,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 52998.029384115565,
+      "long_term_95_surplus": 54003.08180613615,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": false,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S2": {
+      "id": "S2",
+      "name": "시설입소(비교 대안)·가족 분담 미확정",
+      "base": null,
+      "purpose": "돌봄방식 차이 분석 (분담 0 반영)",
+      "care_mode": "시설",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 101.804,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 71.804,
+      "gross_burden_first_month": 101.804,
+      "net_burden_avg_in_sim": 108.32085763706667,
+      "net_burden_max_in_sim": 113.1309004916,
+      "contributions_used": [],
+      "excluded_contributions": [
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        },
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        }
+      ],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 47658.72245286219,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 53424.6371548061,
+      "long_term_95_surplus": 54429.689576826684,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": false,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+        "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S2-R": {
+      "id": "S2-R",
+      "name": "시설입소 + 어머니 집 임대 성사(조건부)·가족 분담 미확정",
+      "base": null,
+      "purpose": "임대수입을 어머니 분담으로 넣는 조건부 비교",
+      "care_mode": "시설",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 101.804,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+      "rent_check": {
+        "usable": true,
+        "rent_monthly": 70.0,
+        "rent_start": "2027-02",
+        "base_net_2026_price": 101.804,
+        "net_after_rent_2026_price": 31.804000000000002,
+        "text": "2026 가격 검산: 101.80 − 임대수입 70 = 31.80 (실제 반영 첫 달 2027-02 엔진 값: 요양원 2등급 (8.634 × 28일(달력 실제 일수) = 241.75) × 가격지수 1.0300 × 본인부담 20% = 49.8 + 비급여 51.5 = 101.3 − 어머니(집 임대수입) 70 = 31.3)"
+      },
+      "contribution_stops": [],
+      "additional_outflow_first_month": 71.804,
+      "gross_burden_first_month": 101.804,
+      "net_burden_avg_in_sim": 44.1541909704,
+      "net_burden_max_in_sim": 106.63672400000002,
+      "contributions_used": [
+        {
+          "id": "mother_house_rent",
+          "who": "어머니(집 임대수입)",
+          "monthly": 70.0,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        },
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        }
+      ],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 50724.84274665847,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 56490.75744860238,
+      "long_term_95_surplus": 57495.809870622965,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안",
+        "조건부: 어머니 집 임대 성사 — 어머니 동의·임대 가능·돌봄비 사용 동의가 모두 필요 (승인 게이트). 임대수입은 고객 소득이 아니라 어머니 분담(출처 = 어머니 임대수입)",
+        "순임대수입 월 70만원 (공실·유지비 차감 가정, assumed, TODO), 입소 후 3개월 뒤부터 반영 — 공실·임대 준비기간 (assumed) → 2027-02부터"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {
+        "rent_monthly": 70.0,
+        "rent_start": "2027-02",
+        "rent_gate_approved": true,
+        "rent_source": "어머니 임대수입"
+      },
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S3": {
+      "id": "S3",
+      "name": "재가돌봄·분담액 확인(가정)",
+      "base": null,
+      "purpose": "정보 확인에 따른 결과 변화",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 40.8942,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 10.894199999999998,
+      "gross_burden_first_month": 110.8942,
+      "net_burden_avg_in_sim": 47.11065161650001,
+      "net_burden_max_in_sim": 51.177086483400004,
+      "contributions_used": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "end": null
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 50616.14887139559,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 56382.0635733395,
+      "long_term_95_surplus": 57387.11599536009,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S4": {
+      "id": "S4",
+      "name": "시설입소(비교 대안)·분담액 확인(가정)",
+      "base": null,
+      "purpose": "시설 비교 대안 가능성 검토",
+      "care_mode": "시설",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 31.804000000000002,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8 − 누나 40 − 어머니(연금) 30 = 31.8",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 1.804000000000002,
+      "gross_burden_first_month": 101.804,
+      "net_burden_avg_in_sim": 38.320857637066666,
+      "net_burden_max_in_sim": 43.1309004916,
+      "contributions_used": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "end": null
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 51038.20470640059,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 56804.1194083445,
+      "long_term_95_surplus": 57809.171830365085,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+        "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)",
+        "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S4-R": {
+      "id": "S4-R",
+      "name": "시설입소 + 분담액 확인(가정) + 어머니 집 임대 성사(조건부)",
+      "base": null,
+      "purpose": "임대수입까지 더한 조건부 비교",
+      "care_mode": "시설",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 31.804000000000002,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8 − 누나 40 − 어머니(연금) 30 = 31.8",
+      "rent_check": {
+        "usable": true,
+        "rent_monthly": 70.0,
+        "rent_start": "2027-02",
+        "base_net_2026_price": 31.804000000000002,
+        "net_after_rent_2026_price": 0.0,
+        "text": "2026 가격 검산: 31.80 − 임대수입 70 = 0.00 (실제 반영 첫 달 2027-02 엔진 값: 요양원 2등급 (8.634 × 28일(달력 실제 일수) = 241.75) × 가격지수 1.0300 × 본인부담 20% = 49.8 + 비급여 51.5 = 101.3 − 누나 40 − 어머니(연금) 30 − 어머니(집 임대수입) 70 = 0)"
+      },
+      "contribution_stops": [],
+      "additional_outflow_first_month": 1.804000000000002,
+      "gross_burden_first_month": 101.804,
+      "net_burden_avg_in_sim": 2.832542333333334,
+      "net_burden_max_in_sim": 36.636724000000015,
+      "contributions_used": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "end": null
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "end": null
+        },
+        {
+          "id": "mother_house_rent",
+          "who": "어머니(집 임대수입)",
+          "monthly": 70.0,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 52717.55975838048,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 58483.47446032439,
+      "long_term_95_surplus": 59488.52688234497,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안",
+        "조건부: 어머니 집 임대 성사 — 어머니 동의·임대 가능·돌봄비 사용 동의가 모두 필요 (승인 게이트). 임대수입은 고객 소득이 아니라 어머니 분담(출처 = 어머니 임대수입)",
+        "순임대수입 월 70만원 (공실·유지비 차감 가정, assumed, TODO), 입소 후 3개월 뒤부터 반영 — 공실·임대 준비기간 (assumed) → 2027-02부터",
+        "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {
+        "rent_monthly": 70.0,
+        "rent_start": "2027-02",
+        "rent_gate_approved": true,
+        "rent_source": "어머니 임대수입"
+      },
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S5": {
+      "id": "S5",
+      "name": "분담 중단 (재가, 누나 분담 첫 등록금 달부터 중단)",
+      "base": null,
+      "purpose": "가장 취약한 시점에 누나 분담이 끊기는 상황",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 40.8942,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+      "rent_check": null,
+      "contribution_stops": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "last_month": "2028-01",
+          "first_month_without": "2028-02",
+          "price_year": 2026,
+          "net_before": 47.647656780000005,
+          "net_after": 87.64765678,
+          "net_before_2026_price": 40.8942,
+          "net_after_2026_price": 80.8942,
+          "text": "누나 월 40만원 분담이 2028-01까지 → 2028-02부터 순부담 47.6 → 87.6만원 (명목, 돌봄비 상승 반영; 2026 가격 40.9 → 80.9)"
+        }
+      ],
+      "additional_outflow_first_month": 10.894199999999998,
+      "gross_burden_first_month": 110.8942,
+      "net_burden_avg_in_sim": 70.44398494983335,
+      "net_burden_max_in_sim": 91.1770864834,
+      "contributions_used": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "end": "2028-01"
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [],
+      "threshold_same_condition": 306,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 49514.66014634672,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 55280.574848290635,
+      "long_term_95_surplus": 56285.62727031122,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님",
+        "누나 분담 2028-02(첫 등록금 납부월)부터 중단 (시나리오 가정)"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S6": {
+      "id": "S6",
+      "name": "돌봄기간 장기화·비용 증가 (재가, 분담 가정)",
+      "base": null,
+      "purpose": "장기충격 민감도",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 120,
+      "care_cost_growth": 0.05,
+      "net_burden_first_month": 40.8942,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 10.894199999999998,
+      "gross_burden_first_month": 110.8942,
+      "net_burden_avg_in_sim": 75.2932635849645,
+      "net_burden_max_in_sim": 110.63496652078302,
+      "contributions_used": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "end": null
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "end": null
+        }
+      ],
+      "excluded_contributions": [],
+      "threshold_same_condition": 264,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 45261.2477801481,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 51027.16248209201,
+      "long_term_95_surplus": 52032.214904112596,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": true,
+      "assumption_notes": [
+        "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+        "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {},
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S7": {
+      "id": "S7",
+      "name": "재설계 대안 (A2 저축 배분 + A1 지출 조정)",
+      "base": "S1",
+      "purpose": "S1에 지출·저축 변경 후 결과 — 조합 예시",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 110.8942,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 80.8942,
+      "gross_burden_first_month": 110.8942,
+      "net_burden_avg_in_sim": 117.11065161650001,
+      "net_burden_max_in_sim": 121.1770864834,
+      "contributions_used": [],
+      "excluded_contributions": [
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        },
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        }
+      ],
+      "threshold_same_condition": 339,
+      "caregiver_quit": null,
+      "purchase_care_threshold": null,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true,
+      "goals_met": true,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": null,
+      "events": [],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": 47505.4073374851,
+      "retirement_target_2041_12": 0.0,
+      "long_term_90_ok": true,
+      "long_term_95_ok": true,
+      "long_term_90_surplus": 53271.32203942901,
+      "long_term_95_surplus": 54276.374461449595,
+      "depletion_month": null,
+      "constraint_violations": [],
+      "goals_failed": [],
+      "additional_conditions": [
+        "가계부 기반 지출 통제 실행 (분기별 점검)",
+        "IRP·연금저축 세액공제 감소분 미반영"
+      ],
+      "goals_adjusted_or_given_up": [
+        "추가 지출 감축 불필요 (기준 시나리오가 이미 목표 충족)",
+        "연금계좌 적립을 투자자산으로 전환"
+      ],
+      "assumption_based": false,
+      "assumption_notes": [
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {
+        "monthly_cut": 0,
+        "pension_to_investments": true
+      },
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    },
+    "S8": {
+      "id": "S8",
+      "name": "배우자 간병퇴직 — 간병퇴직을 선택할 경우의 고위험 스트레스 시나리오 (재가, 주말 직접 돌봄, 분담 미확정)",
+      "base": null,
+      "purpose": "간병퇴직을 선택할 경우의 위험 — 돈으로 돌봄을 사는 S1·근로 유지 대안 A7·A8과 비교",
+      "care_mode": "재가",
+      "care_start": "2026-11",
+      "care_duration_months": 36,
+      "care_cost_growth": 0.03,
+      "net_burden_first_month": 50.1442,
+      "allowance_absorbed_first_month": 30.0,
+      "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+      "rent_check": null,
+      "contribution_stops": [],
+      "additional_outflow_first_month": 20.144199999999998,
+      "gross_burden_first_month": 50.1442,
+      "net_burden_avg_in_sim": 52.95515849149999,
+      "net_burden_max_in_sim": 54.7939212334,
+      "contributions_used": [],
+      "excluded_contributions": [
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        },
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": null,
+          "status": "needs_confirmation",
+          "approved": false
+        }
+      ],
+      "threshold_same_condition": null,
+      "caregiver_quit": {
+        "who": "spouse",
+        "label": "배우자",
+        "last_work_month": "2026-12"
+      },
+      "purchase_care_threshold": 306,
+      "education_ok": false,
+      "retirement_ok": false,
+      "liquidity_ok": false,
+      "goals_met": false,
+      "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+      "goals_met_without_refill": false,
+      "first_violation_without_refill": "2026-11",
+      "first_violation_month": "2028-06",
+      "events": [
+        {
+          "month": "2028-06",
+          "goal": "liquidity",
+          "detail": "월말 현금 2924 < 최소유동성 3196"
+        },
+        {
+          "month": "2028-08",
+          "goal": "education",
+          "detail": "등록금 437 납부월 최소유동성 미달"
+        },
+        {
+          "month": "2038-01",
+          "goal": "retirement_gap",
+          "detail": "가구주 은퇴 후 국민연금 개시 전후 소득공백 구간 최소유동성 미달"
+        },
+        {
+          "month": "2041-12",
+          "goal": "retirement_target",
+          "detail": "금융자산 -11352 < 목표 7425"
+        }
+      ],
+      "retirement_due": "2041-12",
+      "retirement_assets_2041_12": -11352.024572252101,
+      "retirement_target_2041_12": 7424.6137137748065,
+      "long_term_90_ok": false,
+      "long_term_95_ok": false,
+      "long_term_90_surplus": -18776.63828602691,
+      "long_term_95_surplus": -20070.817333296007,
+      "depletion_month": "2042-01",
+      "constraint_violations": [],
+      "goals_failed": [
+        "liquidity",
+        "education",
+        "retirement_gap",
+        "retirement_target"
+      ],
+      "additional_conditions": [],
+      "goals_adjusted_or_given_up": [],
+      "assumption_based": false,
+      "assumption_notes": [
+        "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+        "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+        "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+        "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+        "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+        "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)"
+      ],
+      "conditional_not_default_recommendation": false,
+      "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+      "parameters": {
+        "caregiver_quit_person": "spouse",
+        "caregiver_quit_month": "2026-12",
+        "weekend_caregiver_days": 0
+      },
+      "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+    }
+  },
+  "alternatives": {
+    "S1": [
+      {
+        "id": "S1-A1",
+        "name": "지출 조정",
+        "base": "S1",
+        "purpose": "비필수 소비지출 감축",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 110.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 80.8942,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 117.11065161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47232.114682171654,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 52998.029384115565,
+        "long_term_95_surplus": 54003.08180613615,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "가계부 기반 지출 통제 실행 (분기별 점검)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "추가 지출 감축 불필요 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_cut": 0,
+          "search": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          },
+          "cap": 170
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S1-A2",
+        "name": "저축 배분 변경",
+        "base": "S1",
+        "purpose": "연금계좌 적립 → 투자자산(유동) 전환",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 110.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 80.8942,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 117.11065161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 339,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47505.4073374851,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 53271.32203942901,
+        "long_term_95_surplus": 54276.374461449595,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "IRP·연금저축 세액공제 감소분은 모형에 미반영 — 세후 효과 별도 확인"
+        ],
+        "goals_adjusted_or_given_up": [
+          "연금계좌 월 35만원 적립 중단 (노후 연금화 비중 축소, 55세 전 인출 제약 회피)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_moved": 35
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S1-A3",
+        "name": "교육자금 마련 방식 변경",
+        "base": "S1",
+        "purpose": "등록금 일부 학자금대출 + 대학생활비 축소",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 110.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 80.8942,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 117.11065161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 322,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 51263.01306254776,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 57028.92776449167,
+        "long_term_95_surplus": 58033.98018651226,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "등록금의 50%를 자녀 명의 학자금대출로 조달 (승인·자녀 상환 동의 필요)",
+          "장학금 수혜 시 대출 축소"
+        ],
+        "goals_adjusted_or_given_up": [
+          "자녀 대학생활비 지원 50% 축소",
+          "자녀 본인 부채 발생"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "학자금대출·장학금은 확정 자금이 아님 — 조건부 비교, 기본 권고안에서 제외 (설계서 Ⅰ-2 목표 A)"
+        ],
+        "conditional_not_default_recommendation": true,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "student_loan_share": 0.5,
+          "college_living_cut_ratio": 0.5
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S1-A4",
+        "name": "은퇴 시점 조정",
+        "base": "S1",
+        "purpose": "가구주·배우자 은퇴 1~2년 연기",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 110.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 80.8942,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 117.11065161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47232.114682171654,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 52998.029384115565,
+        "long_term_95_surplus": 54003.08180613615,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "재고용·정년연장 가능 여부와 건강 상태 확인",
+          "연기 기간 급여는 현재 급여 상승 경로 유지 가정"
+        ],
+        "goals_adjusted_or_given_up": [
+          "은퇴 연기 불필요 — 가구주 60세·배우자 60세 유지 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "head_retire_age": 60,
+          "spouse_retire_age": 60,
+          "tried": [
+            {
+              "head_retire_age": 60,
+              "spouse_retire_age": 60,
+              "goals_met": true
+            }
+          ],
+          "no_change": true
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S1-A5",
+        "name": "가족 분담 조건 변경",
+        "base": "S1",
+        "purpose": "누나·어머니 확인된 분담 조건 반영",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 47.11065161650001,
+        "net_burden_max_in_sim": 51.177086483400004,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 50616.14887139559,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 56382.0635733395,
+        "long_term_95_surplus": 57387.11599536009,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "누나·어머니의 동의와 분담액 확정 필요 (분담 강제 아님)",
+          "승인된 가정 분담만으로 목표 충족"
+        ],
+        "goals_adjusted_or_given_up": [],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "누나·어머니 분담 월 70만원은 사람이 승인한 시나리오 가정 — 확정 후 재계산 필요"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "assumed_monthly_total": 70,
+          "additional_needed": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          }
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      }
+    ],
+    "S2": [
+      {
+        "id": "S2-A1",
+        "name": "지출 조정",
+        "base": "S2",
+        "purpose": "비필수 소비지출 감축",
+        "care_mode": "시설",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 101.804,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 71.804,
+        "gross_burden_first_month": 101.804,
+        "net_burden_avg_in_sim": 108.32085763706667,
+        "net_burden_max_in_sim": 113.1309004916,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47658.72245286219,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 53424.6371548061,
+        "long_term_95_surplus": 54429.689576826684,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "가계부 기반 지출 통제 실행 (분기별 점검)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "추가 지출 감축 불필요 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+          "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_cut": 0,
+          "search": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          },
+          "cap": 170
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S2-A2",
+        "name": "저축 배분 변경",
+        "base": "S2",
+        "purpose": "연금계좌 적립 → 투자자산(유동) 전환",
+        "care_mode": "시설",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 101.804,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 71.804,
+        "gross_burden_first_month": 101.804,
+        "net_burden_avg_in_sim": 108.32085763706667,
+        "net_burden_max_in_sim": 113.1309004916,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 339,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47932.015108175605,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 53697.929810119516,
+        "long_term_95_surplus": 54702.9822321401,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "IRP·연금저축 세액공제 감소분은 모형에 미반영 — 세후 효과 별도 확인"
+        ],
+        "goals_adjusted_or_given_up": [
+          "연금계좌 월 35만원 적립 중단 (노후 연금화 비중 축소, 55세 전 인출 제약 회피)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+          "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_moved": 35
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S2-A3",
+        "name": "교육자금 마련 방식 변경",
+        "base": "S2",
+        "purpose": "등록금 일부 학자금대출 + 대학생활비 축소",
+        "care_mode": "시설",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 101.804,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 71.804,
+        "gross_burden_first_month": 101.804,
+        "net_burden_avg_in_sim": 108.32085763706667,
+        "net_burden_max_in_sim": 113.1309004916,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 322,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 51683.88129984934,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 57449.79600179325,
+        "long_term_95_surplus": 58454.84842381383,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "등록금의 50%를 자녀 명의 학자금대출로 조달 (승인·자녀 상환 동의 필요)",
+          "장학금 수혜 시 대출 축소"
+        ],
+        "goals_adjusted_or_given_up": [
+          "자녀 대학생활비 지원 50% 축소",
+          "자녀 본인 부채 발생"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+          "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)",
+          "학자금대출·장학금은 확정 자금이 아님 — 조건부 비교, 기본 권고안에서 제외 (설계서 Ⅰ-2 목표 A)"
+        ],
+        "conditional_not_default_recommendation": true,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "student_loan_share": 0.5,
+          "college_living_cut_ratio": 0.5
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S2-A4",
+        "name": "은퇴 시점 조정",
+        "base": "S2",
+        "purpose": "가구주·배우자 은퇴 1~2년 연기",
+        "care_mode": "시설",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 101.804,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 71.804,
+        "gross_burden_first_month": 101.804,
+        "net_burden_avg_in_sim": 108.32085763706667,
+        "net_burden_max_in_sim": 113.1309004916,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47658.72245286219,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 53424.6371548061,
+        "long_term_95_surplus": 54429.689576826684,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "재고용·정년연장 가능 여부와 건강 상태 확인",
+          "연기 기간 급여는 현재 급여 상승 경로 유지 가정"
+        ],
+        "goals_adjusted_or_given_up": [
+          "은퇴 연기 불필요 — 가구주 60세·배우자 60세 유지 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+          "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "head_retire_age": 60,
+          "spouse_retire_age": 60,
+          "tried": [
+            {
+              "head_retire_age": 60,
+              "spouse_retire_age": 60,
+              "goals_met": true
+            }
+          ],
+          "no_change": true
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S2-A5",
+        "name": "가족 분담 조건 변경",
+        "base": "S2",
+        "purpose": "누나·어머니 확인된 분담 조건 반영",
+        "care_mode": "시설",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 31.804000000000002,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "요양원 2등급 (8.634 × 30일(달력 실제 일수) = 259.02) × 본인부담 20% = 51.8 + 비급여 50 = 101.8 − 누나 40 − 어머니(연금) 30 = 31.8",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 1.804000000000002,
+        "gross_burden_first_month": 101.804,
+        "net_burden_avg_in_sim": 38.320857637066666,
+        "net_burden_max_in_sim": 43.1309004916,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 51038.20470640059,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 56804.1194083445,
+        "long_term_95_surplus": 57809.171830365085,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "누나·어머니의 동의와 분담액 확정 필요 (분담 강제 아님)",
+          "승인된 가정 분담만으로 목표 충족"
+        ],
+        "goals_adjusted_or_given_up": [],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "시설입소(요양원)는 이 가족의 결정(재가)과 다른 비교 대안 — 어머니 의사·누나 동의 필요",
+          "어머니 집 임대수입은 반영하지 않음 (조건부 S2-R·S4-R에서 따로 계산)",
+          "누나·어머니 분담 월 70만원은 사람이 승인한 시나리오 가정 — 확정 후 재계산 필요"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "assumed_monthly_total": 70,
+          "additional_needed": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          }
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      }
+    ],
+    "S6": [
+      {
+        "id": "S6-A1",
+        "name": "지출 조정",
+        "base": "S6",
+        "purpose": "비필수 소비지출 감축",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 120,
+        "care_cost_growth": 0.05,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 75.2932635849645,
+        "net_burden_max_in_sim": 110.63496652078302,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 264,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 45261.2477801481,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51027.16248209201,
+        "long_term_95_surplus": 52032.214904112596,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "가계부 기반 지출 통제 실행 (분기별 점검)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "추가 지출 감축 불필요 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+          "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_cut": 0,
+          "search": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          },
+          "cap": 170
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S6-A2",
+        "name": "저축 배분 변경",
+        "base": "S6",
+        "purpose": "연금계좌 적립 → 투자자산(유동) 전환",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 120,
+        "care_cost_growth": 0.05,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 75.2932635849645,
+        "net_burden_max_in_sim": 110.63496652078302,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 266,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 45534.54043546153,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51300.45513740544,
+        "long_term_95_surplus": 52305.50755942603,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "IRP·연금저축 세액공제 감소분은 모형에 미반영 — 세후 효과 별도 확인"
+        ],
+        "goals_adjusted_or_given_up": [
+          "연금계좌 월 35만원 적립 중단 (노후 연금화 비중 축소, 55세 전 인출 제약 회피)"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+          "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_moved": 35
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S6-A3",
+        "name": "교육자금 마련 방식 변경",
+        "base": "S6",
+        "purpose": "등록금 일부 학자금대출 + 대학생활비 축소",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 120,
+        "care_cost_growth": 0.05,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 75.2932635849645,
+        "net_burden_max_in_sim": 110.63496652078302,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 285,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 49320.537306817714,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 55086.452008761626,
+        "long_term_95_surplus": 56091.50443078221,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "등록금의 50%를 자녀 명의 학자금대출로 조달 (승인·자녀 상환 동의 필요)",
+          "장학금 수혜 시 대출 축소"
+        ],
+        "goals_adjusted_or_given_up": [
+          "자녀 대학생활비 지원 50% 축소",
+          "자녀 본인 부채 발생"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+          "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님",
+          "학자금대출·장학금은 확정 자금이 아님 — 조건부 비교, 기본 권고안에서 제외 (설계서 Ⅰ-2 목표 A)"
+        ],
+        "conditional_not_default_recommendation": true,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "student_loan_share": 0.5,
+          "college_living_cut_ratio": 0.5
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S6-A4",
+        "name": "은퇴 시점 조정",
+        "base": "S6",
+        "purpose": "가구주·배우자 은퇴 1~2년 연기",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 120,
+        "care_cost_growth": 0.05,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 75.2932635849645,
+        "net_burden_max_in_sim": 110.63496652078302,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 264,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 45261.2477801481,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51027.16248209201,
+        "long_term_95_surplus": 52032.214904112596,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "재고용·정년연장 가능 여부와 건강 상태 확인",
+          "연기 기간 급여는 현재 급여 상승 경로 유지 가정"
+        ],
+        "goals_adjusted_or_given_up": [
+          "은퇴 연기 불필요 — 가구주 60세·배우자 60세 유지 (기준 시나리오가 이미 목표 충족)"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+          "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "head_retire_age": 60,
+          "spouse_retire_age": 60,
+          "tried": [
+            {
+              "head_retire_age": 60,
+              "spouse_retire_age": 60,
+              "goals_met": true
+            }
+          ],
+          "no_change": true
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S6-A5",
+        "name": "가족 분담 조건 변경",
+        "base": "S6",
+        "purpose": "누나·어머니 확인된 분담 조건 반영",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 120,
+        "care_cost_growth": 0.05,
+        "net_burden_first_month": 40.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89 − 누나 40 − 어머니(연금) 30 = 40.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 10.894199999999998,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 75.2932635849645,
+        "net_burden_max_in_sim": 110.63496652078302,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": 264,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 45261.2477801481,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51027.16248209201,
+        "long_term_95_surplus": 52032.214904112596,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "누나·어머니의 동의와 분담액 확정 필요 (분담 강제 아님)",
+          "승인된 가정 분담만으로 목표 충족"
+        ],
+        "goals_adjusted_or_given_up": [],
+        "assumption_based": true,
+        "assumption_notes": [
+          "돌봄기간 120개월, 돌봄비 상승률 연 5% (민감도 가정)",
+          "분담액(누나 월 40만원, 어머니 연금 월 30만원)은 사람이 승인한 시나리오 가정 — 확정값 아님",
+          "누나·어머니 분담 월 70만원은 사람이 승인한 시나리오 가정 — 확정 후 재계산 필요"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "assumed_monthly_total": 70,
+          "additional_needed": {
+            "value": 0,
+            "method": "direct",
+            "evaluations": 1
+          }
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      }
+    ],
+    "S8": [
+      {
+        "id": "S8-A1",
+        "name": "지출 조정",
+        "base": "S8",
+        "purpose": "비필수 소비지출 감축",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 50.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 20.144199999999998,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 52.95515849149999,
+        "net_burden_max_in_sim": 54.7939212334,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 51,
+        "caregiver_quit": {
+          "who": "spouse",
+          "label": "배우자",
+          "last_work_month": "2026-12"
+        },
+        "purchase_care_threshold": 387,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 9565.291112006542,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 31517.300049500736,
+        "long_term_95_surplus": 35343.738852594346,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "가계부 기반 지출 통제 실행 (분기별 점검)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "비필수지출(여가·외식·경조사) 월 82만원(2026 가격) 감축, 2026-11부터 계속 (2041 이후 노후 생활비에도 반영되어 은퇴목표도 함께 낮아짐)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+          "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_cut": 82,
+          "search": {
+            "value": 82,
+            "method": "binary",
+            "evaluations": 21
+          },
+          "cap": 170
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A2",
+        "name": "저축 배분 변경",
+        "base": "S8",
+        "purpose": "연금계좌 적립 → 투자자산(유동) 전환",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 50.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 20.144199999999998,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 52.95515849149999,
+        "net_burden_max_in_sim": 54.7939212334,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": null,
+        "caregiver_quit": {
+          "who": "spouse",
+          "label": "배우자",
+          "last_work_month": "2026-12"
+        },
+        "purchase_care_threshold": 339,
+        "education_ok": false,
+        "retirement_ok": false,
+        "liquidity_ok": false,
+        "goals_met": false,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": "2028-07",
+        "events": [
+          {
+            "month": "2028-07",
+            "goal": "liquidity",
+            "detail": "월말 현금 3187 < 최소유동성 3196"
+          },
+          {
+            "month": "2028-08",
+            "goal": "education",
+            "detail": "등록금 437 납부월 최소유동성 미달"
+          },
+          {
+            "month": "2038-01",
+            "goal": "retirement_gap",
+            "detail": "가구주 은퇴 후 국민연금 개시 전후 소득공백 구간 최소유동성 미달"
+          },
+          {
+            "month": "2041-12",
+            "goal": "retirement_target",
+            "detail": "금융자산 -11232 < 목표 7425"
+          }
+        ],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": -11232.05264919062,
+        "retirement_target_2041_12": 7424.6137137748065,
+        "long_term_90_ok": false,
+        "long_term_95_ok": false,
+        "long_term_90_surplus": -18656.66636296543,
+        "long_term_95_surplus": -19950.845410234524,
+        "depletion_month": "2042-01",
+        "constraint_violations": [],
+        "goals_failed": [
+          "liquidity",
+          "education",
+          "retirement_gap",
+          "retirement_target"
+        ],
+        "additional_conditions": [
+          "IRP·연금저축 세액공제 감소분은 모형에 미반영 — 세후 효과 별도 확인"
+        ],
+        "goals_adjusted_or_given_up": [
+          "연금계좌 월 35만원 적립 중단 (노후 연금화 비중 축소, 55세 전 인출 제약 회피)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+          "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "monthly_moved": 35
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A3",
+        "name": "교육자금 마련 방식 변경",
+        "base": "S8",
+        "purpose": "등록금 일부 학자금대출 + 대학생활비 축소",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 50.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 20.144199999999998,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 52.95515849149999,
+        "net_burden_max_in_sim": 54.7939212334,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": null,
+        "caregiver_quit": {
+          "who": "spouse",
+          "label": "배우자",
+          "last_work_month": "2026-12"
+        },
+        "purchase_care_threshold": 322,
+        "education_ok": false,
+        "retirement_ok": false,
+        "liquidity_ok": false,
+        "goals_met": false,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": "2028-06",
+        "events": [
+          {
+            "month": "2028-06",
+            "goal": "liquidity",
+            "detail": "월말 현금 3029 < 최소유동성 3040"
+          },
+          {
+            "month": "2028-08",
+            "goal": "education",
+            "detail": "등록금 218 납부월 최소유동성 미달"
+          },
+          {
+            "month": "2038-10",
+            "goal": "retirement_gap",
+            "detail": "가구주 은퇴 후 국민연금 개시 전후 소득공백 구간 최소유동성 미달"
+          },
+          {
+            "month": "2041-12",
+            "goal": "retirement_target",
+            "detail": "금융자산 -7361 < 목표 7425"
+          }
+        ],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": -7361.303217931379,
+        "retirement_target_2041_12": 7424.6137137748065,
+        "long_term_90_ok": false,
+        "long_term_95_ok": false,
+        "long_term_90_surplus": -14785.91693170619,
+        "long_term_95_surplus": -16080.095978975281,
+        "depletion_month": "2042-01",
+        "constraint_violations": [],
+        "goals_failed": [
+          "liquidity",
+          "education",
+          "retirement_gap",
+          "retirement_target"
+        ],
+        "additional_conditions": [
+          "등록금의 50%를 자녀 명의 학자금대출로 조달 (승인·자녀 상환 동의 필요)",
+          "장학금 수혜 시 대출 축소"
+        ],
+        "goals_adjusted_or_given_up": [
+          "자녀 대학생활비 지원 50% 축소",
+          "자녀 본인 부채 발생"
+        ],
+        "assumption_based": true,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+          "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "학자금대출·장학금은 확정 자금이 아님 — 조건부 비교, 기본 권고안에서 제외 (설계서 Ⅰ-2 목표 A)"
+        ],
+        "conditional_not_default_recommendation": true,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "student_loan_share": 0.5,
+          "college_living_cut_ratio": 0.5
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A4",
+        "name": "은퇴 시점 조정",
+        "base": "S8",
+        "purpose": "가구주·배우자 은퇴 1~2년 연기",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 50.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 20.144199999999998,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 52.95515849149999,
+        "net_burden_max_in_sim": 54.7939212334,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": null,
+        "caregiver_quit": {
+          "who": "spouse",
+          "label": "배우자",
+          "last_work_month": "2026-12"
+        },
+        "purchase_care_threshold": 306,
+        "education_ok": false,
+        "retirement_ok": true,
+        "liquidity_ok": false,
+        "goals_met": false,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": "2028-06",
+        "events": [
+          {
+            "month": "2028-06",
+            "goal": "liquidity",
+            "detail": "월말 현금 2924 < 최소유동성 3196"
+          },
+          {
+            "month": "2028-08",
+            "goal": "education",
+            "detail": "등록금 437 납부월 최소유동성 미달"
+          }
+        ],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 5586.142591459191,
+        "retirement_target_2041_12": 4103.921245481951,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 1482.221345977241,
+        "long_term_95_surplus": 766.8698014663923,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [
+          "liquidity",
+          "education"
+        ],
+        "additional_conditions": [
+          "재고용·정년연장 가능 여부와 건강 상태 확인",
+          "연기 기간 급여는 현재 급여 상승 경로 유지 가정"
+        ],
+        "goals_adjusted_or_given_up": [
+          "가구주 62세 은퇴 (기본 60세, 배우자는 2026-12 간병퇴직 유지) — 최대 연기로도 단독 목표 미회복"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+          "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "head_retire_age": 62,
+          "spouse_retire_age": 60,
+          "tried": [
+            {
+              "head_retire_age": 61,
+              "spouse_retire_age": 60,
+              "goals_met": false
+            },
+            {
+              "head_retire_age": 62,
+              "spouse_retire_age": 60,
+              "goals_met": false
+            }
+          ],
+          "no_change": false
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A5",
+        "name": "가족 분담 조건 변경",
+        "base": "S8",
+        "purpose": "누나·어머니 확인된 분담 조건 반영",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 0.0,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14 − 누나 40 − 어머니(연금) 30 = 0",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": -30.0,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 0.0,
+        "net_burden_max_in_sim": 0.0,
+        "contributions_used": [
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": 40,
+            "status": "assumed",
+            "end": null
+          },
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": 30,
+            "status": "assumed",
+            "end": null
+          }
+        ],
+        "excluded_contributions": [],
+        "threshold_same_condition": null,
+        "caregiver_quit": {
+          "who": "spouse",
+          "label": "배우자",
+          "last_work_month": "2026-12"
+        },
+        "purchase_care_threshold": 306,
+        "education_ok": false,
+        "retirement_ok": false,
+        "liquidity_ok": false,
+        "goals_met": false,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": "2029-01",
+        "events": [
+          {
+            "month": "2029-01",
+            "goal": "liquidity",
+            "detail": "월말 현금 3081 < 최소유동성 3082"
+          },
+          {
+            "month": "2029-02",
+            "goal": "education",
+            "detail": "등록금 450 납부월 최소유동성 미달"
+          },
+          {
+            "month": "2038-07",
+            "goal": "retirement_gap",
+            "detail": "가구주 은퇴 후 국민연금 개시 전후 소득공백 구간 최소유동성 미달"
+          },
+          {
+            "month": "2041-12",
+            "goal": "retirement_target",
+            "detail": "금융자산 -8819 < 목표 7425"
+          }
+        ],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": -8818.627876912356,
+        "retirement_target_2041_12": 7424.6137137748065,
+        "long_term_90_ok": false,
+        "long_term_95_ok": false,
+        "long_term_90_surplus": -16243.241590687167,
+        "long_term_95_surplus": -17537.42063795626,
+        "depletion_month": "2042-01",
+        "constraint_violations": [],
+        "goals_failed": [
+          "liquidity",
+          "education",
+          "retirement_gap",
+          "retirement_target"
+        ],
+        "additional_conditions": [
+          "누나·어머니의 동의와 분담액 확정 필요 (분담 강제 아님)",
+          "가정 분담에 월 300만원을 더해도 목표 미충족"
+        ],
+        "goals_adjusted_or_given_up": [],
+        "assumption_based": true,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "배우자 근로 마지막 달 2026-12 (caregiver_quit_month, assumed) — 이후 근로소득 0, 재취업·국민연금 임의가입 미반영 (보수적)",
+          "주말 간병인 0일 (배우자이 주말 직접 돌봄)",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "누나·어머니 분담 월 70만원은 사람이 승인한 시나리오 가정 — 확정 후 재계산 필요"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "assumed_monthly_total": 70,
+          "additional_needed": {
+            "value": null,
+            "method": "direct",
+            "evaluations": 2,
+            "reason": "상한 300에서도 목표 미충족"
+          }
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A6",
+        "name": "간병퇴직 대신 돌봄 서비스 구매",
+        "base": "S8",
+        "purpose": "배우자 근로 유지 + 주말 간병인 구매 (S8 → S1 구조 전환)",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 110.8942,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 4.5일 × 13.5 = 60.75) = 76.75) = 110.89",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 80.8942,
+        "gross_burden_first_month": 110.8942,
+        "net_burden_avg_in_sim": 117.11065161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 306,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 47232.114682171654,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 52998.029384115565,
+        "long_term_95_surplus": 54003.08180613615,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "배우자 직장의 가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 제도 확인 (needs_confirmation)",
+          "필요 시 주말 간병을 월 8.5일(주말 전부)로 확대: 첫 달 순부담 164.9만원 — 목표 충족"
+        ],
+        "goals_adjusted_or_given_up": [
+          "없음 (포기 목표 없음)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "주말 간병인 월 4.5일 구매 (S1과 같은 비용 구조)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "weekend_caregiver_days": 4.5,
+          "extended_weekend_caregiver_days": 8.5,
+          "extended_net_first_month": 164.8942,
+          "extended_goals_met": true,
+          "purchase_care_threshold": 306,
+          "quit_month_avoided": "2026-12"
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A7",
+        "name": "가족돌봄휴직",
+        "base": "S8",
+        "purpose": "배우자 돌봄 초기 휴직 후 복귀 (S8 대안)",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 50.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 0일 × 13.5 = 0) = 16) = 50.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 20.144199999999998,
+        "gross_burden_first_month": 50.1442,
+        "net_burden_avg_in_sim": 111.99752661650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 270,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 45851.94563230736,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51279.64165692516,
+        "long_term_95_surplus": 52225.73942588704,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "배우자 직장의 가족돌봄휴직 제도 확인 (needs_confirmation)",
+          "휴직 기간 무급 — 그 기간 생활비는 현금·투자자산에서"
+        ],
+        "goals_adjusted_or_given_up": [
+          "없음 (포기 목표 없음)"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "배우자 가족돌봄휴직 90일 ≈ 3개월(2026-11~2027-01) 무급 가정 — 제도값 needs_confirmation",
+          "휴직 중 주말 간병인 0일(배우자 직접 돌봄), 복귀 후 4.5일",
+          "국민연금: 무급 휴직 기간은 납부예외로 가입기간에서 제외, 추후납부 미반영 (assumed)",
+          "퇴직금: 휴직 기간은 근속에 포함, 평균임금 산정에서 제외 (needs_confirmation)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "leave_start": "2026-11",
+          "leave_end": "2027-01",
+          "leave_months": 3,
+          "unpaid": true,
+          "weekend_caregiver_days_leave": 0.0,
+          "weekend_caregiver_days": 4.5
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A8",
+        "name": "가족돌봄 근로시간 단축 (12개월 + 연장 24개월, 연장은 조건부)",
+        "base": "S8",
+        "purpose": "배우자 주 40 → 30시간 2026-11~2029-10 (S8 대안)",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 77.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 2일 × 13.5 = 27) = 43) = 77.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 47.1442,
+        "gross_burden_first_month": 77.1442,
+        "net_burden_avg_in_sim": 81.4687109915,
+        "net_burden_max_in_sim": 84.2975502334,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 217,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 44391.12833156616,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 49538.6268835456,
+        "long_term_95_surplus": 50435.88363367931,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "배우자 직장의 근로시간 단축 제도·기간 확인 (needs_confirmation)",
+          "연장 24개월은 합리적 이유 인정 시 (조건부)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "없음 (포기 목표 없음) — 단축 기간 근로소득 감소"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "배우자 근로시간 단축 2026-11~2029-10: 주 40 → 30시간, 근로소득 75% (비례, 세후도 같은 비율 — 단순화) — 제도값 needs_confirmation",
+          "원칙 12개월 + 연장 24개월은 합리적 이유가 있을 때만 (조건부)",
+          "단축 기간 주말 간병인 2일 (assumed)",
+          "국민연금: 단축 기간 기준소득월액 75% → B' = 1.2A × (1 − 9 / 441) = 1.1755A (단순 가정)",
+          "단축 기간은 퇴직금 근속에 포함, 평균임금 산정에서 제외(기본, needs_confirmation)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "reduce_start": "2026-11",
+          "reduce_end": "2029-10",
+          "weekly_hours": [
+            40,
+            30
+          ],
+          "income_ratio": 0.75,
+          "weekend_caregiver_days": 2.0,
+          "first_months": 12,
+          "extension_months": 24,
+          "extension_conditional": true,
+          "db_include_adjusted_wage": false
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      },
+      {
+        "id": "S8-A8N",
+        "name": "가족돌봄 근로시간 단축 12개월 (연장 불승인)",
+        "base": "S8",
+        "purpose": "배우자 주 40 → 30시간 2026-11~2027-10 (S8 대안)",
+        "care_mode": "재가",
+        "care_start": "2026-11",
+        "care_duration_months": 36,
+        "care_cost_growth": 0.03,
+        "net_burden_first_month": 77.1442,
+        "allowance_absorbed_first_month": 30.0,
+        "care_formula_first_month": "급여 이용 (주야간보호 2등급 8~10시간 6.459 × 22 = 142.1) + (방문요양 180분 5.702 × 15 = 85.53) = 227.63 (월 한도 233.12 이내) × 본인부담 15% = 34.14 + 비급여 (11 + 5 + (주말 간병인 2일 × 13.5 = 27) = 43) = 77.14",
+        "rent_check": null,
+        "contribution_stops": [],
+        "additional_outflow_first_month": 47.1442,
+        "gross_burden_first_month": 77.1442,
+        "net_burden_avg_in_sim": 105.57940161650001,
+        "net_burden_max_in_sim": 121.1770864834,
+        "contributions_used": [],
+        "excluded_contributions": [
+          {
+            "id": "mother",
+            "who": "어머니(연금)",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          },
+          {
+            "id": "sibling",
+            "who": "누나",
+            "monthly": null,
+            "status": "needs_confirmation",
+            "approved": false
+          }
+        ],
+        "threshold_same_condition": 270,
+        "caregiver_quit": null,
+        "purchase_care_threshold": null,
+        "education_ok": true,
+        "retirement_ok": true,
+        "liquidity_ok": true,
+        "goals_met": true,
+        "verdict_basis": "보충 이체 후 (월말 CMA ≥ 최소 유동성, 부족분은 같은 달 투자자산에서 이체)",
+        "goals_met_without_refill": false,
+        "first_violation_without_refill": "2026-11",
+        "first_violation_month": null,
+        "events": [],
+        "retirement_due": "2041-12",
+        "retirement_assets_2041_12": 46254.06416328162,
+        "retirement_target_2041_12": 0.0,
+        "long_term_90_ok": true,
+        "long_term_95_ok": true,
+        "long_term_90_surplus": 51813.84014857071,
+        "long_term_95_surplus": 52782.960679962336,
+        "depletion_month": null,
+        "constraint_violations": [],
+        "goals_failed": [],
+        "additional_conditions": [
+          "배우자 직장의 근로시간 단축 제도·기간 확인 (needs_confirmation)"
+        ],
+        "goals_adjusted_or_given_up": [
+          "없음 (포기 목표 없음) — 단축 기간 근로소득 감소"
+        ],
+        "assumption_based": false,
+        "assumption_notes": [
+          "상담 근거: 상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음 — C10 원문 \"밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.\"",
+          "발생 조건 예시: 야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐 / 병원 동행이 잦음 / 주야간보호 이용시간 밖의 돌봄 공백 — 발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+          "돌봄기간 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다",
+          "간병 사유 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일) 미반영 (needs_confirmation, TODO)",
+          "배우자 근로시간 단축 2026-11~2027-10: 주 40 → 30시간, 근로소득 75% (비례, 세후도 같은 비율 — 단순화) — 제도값 needs_confirmation",
+          "12개월만 승인, 연장 불승인 → 2027-11부터 전일 근무 복귀, 주말 간병인 4.5일",
+          "단축 기간 주말 간병인 2일 (assumed)",
+          "국민연금: 단축 기간 기준소득월액 75% → B' = 1.2A × (1 − 3 / 441) = 1.1918A (단순 가정)",
+          "단축 기간은 퇴직금 근속에 포함, 평균임금 산정에서 제외(기본, needs_confirmation)"
+        ],
+        "conditional_not_default_recommendation": false,
+        "care_suitability_note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다.",
+        "parameters": {
+          "reduce_start": "2026-11",
+          "reduce_end": "2027-10",
+          "weekly_hours": [
+            40,
+            30
+          ],
+          "income_ratio": 0.75,
+          "weekend_caregiver_days": 2.0,
+          "first_months": 12,
+          "extension_months": 0,
+          "extension_conditional": false,
+          "db_include_adjusted_wage": false
+        },
+        "final_choice": "재무설계사와 고객이 판단 (AI·엔진이 자동 결정하지 않음)"
+      }
+    ]
+  },
+  "care_mode_comparison": [
+    {
+      "compare": [
+        "S1",
+        "S2"
+      ],
+      "net_burden_first_month": {
+        "S1": 110.8942,
+        "S2": 101.804
+      },
+      "goals_met": {
+        "S1": true,
+        "S2": true
+      },
+      "lower_cost": "S2",
+      "note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다."
+    },
+    {
+      "compare": [
+        "S3",
+        "S4"
+      ],
+      "net_burden_first_month": {
+        "S3": 40.8942,
+        "S4": 31.804000000000002
+      },
+      "goals_met": {
+        "S3": true,
+        "S4": true
+      },
+      "lower_cost": "S4",
+      "note": "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다."
+    }
+  ],
+  "notes": [
+    "최종 선택은 재무설계사와 고객이 한다 (AI·엔진이 자동 결정하지 않음)",
+    "재가·시설 선택은 재무 비교만으로 정하지 않는다. 어머니의 건강·안전·본인 의사, 이용 가능한 기관을 재무설계사·가족이 확인해 사람이 판단한다 (돌봄 적합성은 사람 판단). 비용이 낮다는 이유로 시설을 자동 추천하지 않는다."
+  ]
+}

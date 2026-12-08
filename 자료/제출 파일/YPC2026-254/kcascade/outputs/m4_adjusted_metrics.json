@@ -1,0 +1,58 @@
+{
+  "adjusted": {
+    "value_accuracy": {
+      "original": 0.7777777777777778,
+      "adjusted": 0.8666666666666667,
+      "adjusted_n": "39/45"
+    },
+    "bound": {
+      "original": 0.1111111111111111,
+      "original_n": 27,
+      "adjusted": 0.8888888888888888,
+      "adjusted_n": "24/27"
+    }
+  },
+  "unsupported_numbers": [
+    {
+      "cid": "C02",
+      "field": "other",
+      "error": "text_not_in_evidence: '군 복무'",
+      "numeric": false
+    }
+  ],
+  "category_counts": {
+    "(나) 채점 기준 문제": 51,
+    "(가) AI 오류": 19,
+    "(다) 정답 자체 문제 의심": 19
+  },
+  "final_category_counts": {
+    "(나) 채점 기준 문제": 49,
+    "(가) AI 오류": 26,
+    "(다) 정답 자체 문제 의심": 14
+  },
+  "human_reviewed": [
+    1,
+    6,
+    9,
+    48,
+    49,
+    50,
+    52,
+    53,
+    56,
+    58,
+    60,
+    62,
+    66,
+    67
+  ],
+  "human_changed": [
+    9,
+    48,
+    49,
+    52,
+    53,
+    66,
+    67
+  ]
+}

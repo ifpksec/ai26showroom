@@ -1,0 +1,126 @@
+{
+  "consultation_id": "C07",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T18:40:18",
+    "approved_sha256": "b941f2b240795d62b7c1b4a727734f9812fefeac573da51ffc6b2924030fcc4d",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "S1→S3: 누나·어머니 분담 확인"
+  ],
+  "items": [
+    {
+      "field": "sibling_contribution",
+      "value": "40",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "sibling",
+      "evidence": [
+        "누나가 다음 달부터 매달 40만 원씩 보내기로 했고, 매형도 동의했어요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "agreement": "agreed",
+      "effective_start": "다음 달",
+      "note": "진술·합의 확인. 시작 '다음 달' → 상담일 기준 2026-11 (코드 환산). 계산 입력 승인은 별도 (4차 3-2)",
+      "bound": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "sibling_contribution_end",
+      "value": "",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "sibling",
+      "evidence": [
+        "기간은 따로 정하지 않았어요. 일단 계속 보내준다고는 했어요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "누님 분담이 끝나거나 줄어들 수 있는 시점이 있는지 확인해 주실 수 있나요?",
+      "note": "종료 시점 미정 (4차 3-2)",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "mother_pension",
+      "value": "52",
+      "unit": "만원",
+      "period": "unknown",
+      "tax_basis": "unknown",
+      "scope": "mother",
+      "evidence": [
+        "어머니도 연금 52만 원 중에 30만 원은 요양비로 쓰시겠다고 하셨어요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "v5(6차 #70): period monthly→unknown",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "mother_contribution",
+      "value": "30",
+      "unit": "만원",
+      "period": "unknown",
+      "tax_basis": "na",
+      "scope": "mother",
+      "evidence": [
+        "어머니도 연금 52만 원 중에 30만 원은 요양비로 쓰시겠다고 하셨어요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "agreement": "agreed",
+      "note": "어머니 연금 52 중 30 사용 진술 (4차 3-2) | v5(6차 #75): period monthly→unknown",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    }
+  ],
+  "missing_info": []
+}

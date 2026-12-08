@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFPK 영 플래너 챌린지 2026 · 수상작 18편 쇼룸</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #111827;
+    --surface: #162033;
+    --card: #1e293b;
+    --ink: #f8fafc;
+    --sub: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --blue: #3b82f6;
+    --blue-glow: rgba(59, 130, 246, 0.35);
+    --gold1: #f59e0b; --gold2: #b45309;
+    --silver1: #2563eb; --silver2: #1d4ed8;
+    --bronze1: #10b981; --bronze2: #047857;
+    --hon1: #6366f1; --hon2: #4338ca;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(1200px 600px at 50% -10%, #1e293b 0%, var(--bg) 65%);
+    color: var(--ink);
+    font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(11, 17, 32, 0.78);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(30, 41, 59, 0.85);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .15s;
+  }
+  .btn-back:hover {
+    background: #334155;
+    border-color: rgba(148, 163, 184, 0.55);
+    transform: translateX(-2px);
+  }
+  .title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 220px;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .title-wrap .sub {
+    font-size: 12.5px;
+    color: var(--sub);
+  }
+  .hdr-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .18s, color .18s;
+  }
+  .btn-all:hover {
+    background: rgba(59, 130, 246, 0.28);
+    color: #fff;
+  }
+
+  /* Filter bar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px 6px;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--sub);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .pill:hover { color: var(--ink); border-color: rgba(148, 163, 184, 0.45); }
+  .pill.on {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--blue-glow);
+  }
+  .counter {
+    font-size: 13px;
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+  }
+  .counter b { color: var(--ink); }
+
+  /* Carousel Stage */
+  .stage-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0 18px;
+    position: relative;
+    min-height: 0;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    height: min(62vh, 540px);
+    min-height: 360px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+  .track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Carousel Card */
+  .slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(760px, 84vw);
+    height: min(56vh, 480px);
+    min-height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.42s ease,
+                filter 0.42s ease,
+                border-color 0.25s ease;
+    cursor: pointer;
+    will-change: transform, opacity;
+  }
+  .slide.active {
+    border-color: rgba(96, 165, 250, 0.65);
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(96, 165, 250, 0.25);
+  }
+  .slide.active:hover .cta-chip {
+    background: #2563eb;
+    transform: translateX(2px);
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #ffffff;
+  }
+
+  /* Fallback visual for works without PNG screenshot */
+  .fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 48px 96px;
+    background: radial-gradient(circle at 30% 20%, #1e293b 0%, #0f172a 80%);
+    gap: 12px;
+  }
+  .fallback .fb-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .fallback .fb-type {
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    letter-spacing: 0.02em;
+  }
+  .fallback .fb-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f8fafc;
+    max-width: 520px;
+    line-height: 1.4;
+  }
+  .fallback .fb-sub {
+    font-size: 14px;
+    color: var(--sub);
+  }
+
+  /* Award Ribbon Overlay (상 리본 오버레이) */
+  .ribbon-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .ribbon {
+    position: absolute;
+    top: 26px;
+    left: -42px;
+    width: 185px;
+    padding: 7px 0;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #fff;
+    transform: rotate(-45deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  }
+  .rb-a1 { background: linear-gradient(135deg, var(--gold1), var(--gold2)); }
+  .rb-a2 { background: linear-gradient(135deg, var(--silver1), var(--silver2)); }
+  .rb-a3 { background: linear-gradient(135deg, var(--bronze1), var(--bronze2)); }
+  .rb-a4 { background: linear-gradient(135deg, var(--hon1), var(--hon2)); }
+
+  /* Top-right badge */
+  .top-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  /* Bottom Caption Overlay */
+  .caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    padding: 46px 22px 18px;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.78) 58%, rgba(2, 6, 23, 0) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cap-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .cap-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .cap-no {
+    font-weight: 800;
+    color: #fff;
+    font-size: 14.5px;
+  }
+  .cap-who {
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .cap-one {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cta-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    transition: background .18s, transform .18s;
+    white-space: nowrap;
+  }
+
+  /* Nav arrows */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .18s, transform .18s;
+  }
+  .nav-btn:hover {
+    background: var(--blue);
+    transform: translateY(-50%) scale(1.06);
+  }
+  .nav-btn.prev { left: max(14px, 2.5vw); }
+  .nav-btn.next { right: max(14px, 2.5vw); }
+
+  /* Thumbnail strip */
+  .thumbs {
+    max-width: 1360px;
+    width: 100%;
+    margin: 4px auto 0;
+    padding: 8px 24px 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+  .thumb {
+    flex: none;
+    width: 118px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: var(--surface);
+    cursor: pointer;
+    transition: transform .15s, border-color .15s, opacity .15s;
+    opacity: 0.62;
+    position: relative;
+  }
+  .thumb:hover { opacity: 0.92; transform: translateY(-2px); }
+  .thumb.on {
+    opacity: 1;
+    border-color: var(--blue);
+    box-shadow: 0 4px 14px var(--blue-glow);
+  }
+  .thumb-img {
+    width: 100%;
+    height: 62px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #fff;
+  }
+  .thumb-fb {
+    width: 100%;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    background: #1e293b;
+  }
+  .thumb-lbl {
+    padding: 4px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .d-a1 { background: var(--gold1); }
+  .d-a2 { background: var(--silver1); }
+  .d-a3 { background: var(--bronze1); }
+  .d-a4 { background: var(--hon1); }
+
+  .hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--sub);
+    padding: 0 16px 14px;
+  }
+
+  @media (max-width: 680px) {
+    header { padding: 10px 14px; }
+    .toolbar { padding: 10px 14px 4px; }
+    .slide { width: 88vw; height: 52vh; }
+    .caption { padding: 36px 14px 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cap-one { white-space: normal; font-size: 14.5px; }
+    .nav-btn { width: 40px; height: 40px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
+  <div class="title-wrap">
+    <h1>AFPK 영 플래너 챌린지 2026 · 수상작 18편 쇼룸</h1>
+    <div class="sub">제1회 전국 대학생 AI 재무설계 콘테스트 · 이미지를 선택하면 해당 작품의 첨부(별도 제출물·보고서)로 이동합니다</div>
+  </div>
+  <div class="hdr-right">
+    <a class="btn-all" href="수상작 18편 별도 제출물 보기.html">📋 전체 목록·첨부 보기</a>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="filters" id="filters"></div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <button class="nav-btn prev" id="prevBtn" type="button" aria-label="이전 작품">‹</button>
+    <div class="track" id="track"></div>
+    <button class="nav-btn next" id="nextBtn" type="button" aria-label="다음 작품">›</button>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<div class="hint">← → 키보드 또는 스와이프로 작품 탐색 · 가운데 카드 클릭 또는 Enter 키로 첨부 보기 이동</div>
+
+<script>
+const ITEMS = [
+  {
+    "n": "126",
+    "award": "최우수상",
+    "team": "",
+    "rep": "김율희",
+    "people": "김율희(충남대학교 소비자학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "종합 재무설계(여러 기능 묶음)",
+    "one": "재무설계 6단계 상담 도구(재무비율 진단, 목적별 재원 매칭)",
+    "has": true,
+    "img": "YPC2026-126/별도자료_실행화면/YPC2026-126_index_p01.png",
+    "imgCount": 1
+  },
+  {
+    "n": "068",
+    "award": "우수상",
+    "team": "",
+    "rep": "김민",
+    "people": "김민(부산대학교 경제학부)",
+    "type": "소스 코드(앱·도구)",
+    "cat": "부채·대출·주거 설계",
+    "one": "주택 매수 경로 3가지 비교(즉시매수·대환·특례매수)",
+    "has": true,
+    "img": "YPC2026-068/별도자료_실행화면/YPC2026-068_재무설계_시뮬레이터_p01.png",
+    "imgCount": 1
+  },
+  {
+    "n": "178",
+    "award": "우수상",
+    "team": "",
+    "rep": "문규민",
+    "people": "문규민(단국대학교 식품자원경제학과)",
+    "type": "엑셀 모델·계산기",
+    "cat": "종합 재무설계(여러 기능 묶음)",
+    "one": "프리랜서 재무상태·현금흐름·소득 평탄화",
+    "has": true,
+    "img": "",
+    "imgCount": 0
+  },
+  {
+    "n": "055",
+    "award": "장려상",
+    "team": "",
+    "rep": "안석환",
+    "people": "안석환(전북대학교 경영학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "은퇴·연금 설계 도구",
+    "one": "연금 공백기 설계 계산기 + AI 에이전트 실행 기록",
+    "has": true,
+    "img": "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p01.png",
+    "imgCount": 6
+  },
+  {
+    "n": "129",
+    "award": "장려상",
+    "team": "PHAROS",
+    "rep": "권형우",
+    "people": "권형우(가톨릭대학교 경영학과), 박시현(가톨릭대학교 국제학부), 이수종(동국대학교 정보통신공학과)",
+    "type": "웹 앱(배포) [링크]",
+    "cat": "은퇴·연금 설계 도구",
+    "one": "챗봇 질문 10개 → 은퇴 준비 진단",
+    "has": true,
+    "img": "YPC2026-129/별도자료_실행화면/YPC2026-129_link1_afterfolio_vercel_app_p01.png",
+    "imgCount": 1
+  },
+  {
+    "n": "164",
+    "award": "장려상",
+    "team": "",
+    "rep": "김주연",
+    "people": "김주연(한국외국어대학교 베트남어과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "세금·절세 계산",
+    "one": "상속세 계산 + AI 답변 검증",
+    "has": true,
+    "img": "YPC2026-164/별도자료_실행화면/YPC2026-164_inheritance_checker_p01.png",
+    "imgCount": 4
+  },
+  {
+    "n": "237",
+    "award": "장려상",
+    "team": "펠로우 쉽",
+    "rep": "김의현",
+    "people": "김의현(목포대학교 무역학과), 최아영(목포대학교 무역학과), 정승재(목포대학교 무역학과)",
+    "type": "소스 코드(앱·도구)",
+    "cat": "은퇴·연금 설계 도구",
+    "one": "국민연금 수령 시점·주택연금 개시 나이별 퇴직 후 현금흐름",
+    "has": true,
+    "img": "",
+    "imgCount": 0
+  },
+  {
+    "n": "273",
+    "award": "장려상",
+    "team": "너울너머",
+    "rep": "이세연",
+    "people": "이세연(동국대학교 경영학과), 이지환(동국대학교 국제통상학과), 정시온(동국대학교 경영학과)",
+    "type": "소스 코드(앱·도구)",
+    "cat": "현금흐름·예산 계산기",
+    "one": "12개월 수입 → 믿고 쓸 수 있는 월급과 부족한 달",
+    "has": true,
+    "img": "YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p01.png",
+    "imgCount": 5
+  },
+  {
+    "n": "080",
+    "award": "입선",
+    "team": "SSFP",
+    "rep": "손민규",
+    "people": "손민규(숭실대학교 회계학과), 손민영(숭실대학교 경영학과), 신승우(숭실대학교 경제학과), 김민기(숭실대학교 회계학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "종합 재무설계(여러 기능 묶음)",
+    "one": "AFPK 과목별 7개 탭으로 가정을 바꿔 보는 보고서 계산 도구",
+    "has": true,
+    "img": "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p01.png",
+    "imgCount": 7
+  },
+  {
+    "n": "088",
+    "award": "입선",
+    "team": "첫걸음",
+    "rep": "허유진",
+    "people": "허유진(한세대학교 관광경영학과), 전은수(한세대학교 관광경영학과), 김나영(한세대학교 경영학과), 이건혁(한세대학교 경영학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "금융 교육·게임",
+    "one": "사회초년생 갈림길 5곳을 직접 고르는 게임형 화면",
+    "has": true,
+    "img": "YPC2026-088/별도자료_실행화면/YPC2026-088_link1_stalwart-smakager-37985e_netli_p01.png",
+    "imgCount": 2
+  },
+  {
+    "n": "145",
+    "award": "입선",
+    "team": "에셋파일럿",
+    "rep": "최연승",
+    "people": "최연승(서강대학교 경영학과), 윤이환(서강대학교 경제학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "부채·대출·주거 설계",
+    "one": "살 수 있는 집값·대출·월 상환액 계산",
+    "has": true,
+    "img": "YPC2026-145/별도자료_실행화면/YPC2026-145_에셋파일럿_p01.png",
+    "imgCount": 1
+  },
+  {
+    "n": "158",
+    "award": "입선",
+    "team": "",
+    "rep": "박형빈",
+    "people": "박형빈(연세대학교 의공학과)",
+    "type": "",
+    "cat": "",
+    "one": "",
+    "has": false,
+    "img": "",
+    "imgCount": 0
+  },
+  {
+    "n": "194",
+    "award": "입선",
+    "team": "구이유",
+    "rep": "이수인",
+    "people": "이수인(건국대학교 경영학과), 구교은(건국대학교 경제학과), 유수민(건국대학교 경영학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "목표자금·저축 시뮬레이터",
+    "one": "결혼·주택자금 목표 진행률과 계획 대비 차이",
+    "has": true,
+    "img": "YPC2026-194/별도자료_실행화면/YPC2026-194_돈길만_걷자_p01.png",
+    "imgCount": 2
+  },
+  {
+    "n": "230",
+    "award": "입선",
+    "team": "첫월급 설계실",
+    "rep": "백윤",
+    "people": "백윤(한양대학교 경영학부), 임가영(한양대학교 경영학부), 정유나(한양대학교 경영학부)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "종합 재무설계(여러 기능 묶음)",
+    "one": "생활 사건 입력 → 바뀌는 가정을 찾아 재계산",
+    "has": true,
+    "img": "YPC2026-230/별도자료_실행화면/YPC2026-230_B안_첫월급_설계실_별도_재설계에이전트_로컬_p01.png",
+    "imgCount": 1
+  },
+  {
+    "n": "254",
+    "award": "입선",
+    "team": "재무설계잘하조",
+    "rep": "오준성",
+    "people": "오준성(단국대학교 경영학과), 조현창(경기대학교 스포츠 과학부 레저산업 전공)",
+    "type": "소스 코드(앱·도구)",
+    "cat": "종합 재무설계(여러 기능 묶음)",
+    "one": "부모 장기요양 가구의 감당 가능한 돌봄비 계산",
+    "has": true,
+    "img": "YPC2026-254/kcascade/outputs/report/fig1_cma.png",
+    "imgCount": 11
+  },
+  {
+    "n": "412",
+    "award": "입선",
+    "team": "EGADIM6",
+    "rep": "김대웅",
+    "people": "김대웅(국민대학교 국제통상학과), 조세연(국민대학교 사법학전공)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "세금·절세 계산",
+    "one": "자영업자 과세유형·종합소득세·건보료 계산",
+    "has": true,
+    "img": "YPC2026-412/별도자료_실행화면/YPC2026-412_index_p01.png",
+    "imgCount": 6
+  },
+  {
+    "n": "416",
+    "award": "입선",
+    "team": "돈워리어",
+    "rep": "조서진",
+    "people": "조서진(연세대학교 체육교육학과), 정채원(연세대학교 경제학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "부채·대출·주거 설계",
+    "one": "설계사용 고객 관리 + 내 집 마련 자금 진행률",
+    "has": true,
+    "img": "YPC2026-416/별도자료_실행화면/YPC2026-416_돈워리어_p01.png",
+    "imgCount": 7
+  },
+  {
+    "n": "426",
+    "award": "입선",
+    "team": "",
+    "rep": "강지훈",
+    "people": "강지훈(인하대학교 경제학과)",
+    "type": "단일 웹 화면(HTML 파일)",
+    "cat": "부채·대출·주거 설계",
+    "one": "시나리오별 대출 가능액·필요 자금",
+    "has": true,
+    "img": "YPC2026-426/별도자료_실행화면/YPC2026-426_index_p01.png",
+    "imgCount": 1
+  }
+];
+const BASE_S = '자료/화면 자료/';
+const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb-a3', '입선': 'rb-a4' };
+const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
+const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
+
+let filter = '전체';
+let list = ITEMS.slice();
+let idx = 0;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+const detailUrl = n => '수상작 18편 별도 제출물 보기.html?n=' + encodeURIComponent(n);
+
+function goBack() {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else if (document.referrer) {
+    window.location.href = document.referrer;
+  } else {
+    window.location.href = '수상작 18편 별도 제출물 보기.html';
+  }
+}
+$('#backBtn').addEventListener('click', goBack);
+
+function renderFilters() {
+  $('#filters').innerHTML = AWARDS.map(a => {
+    const cnt = a === '전체' ? ITEMS.length : ITEMS.filter(x => x.award === a).length;
+    return `<button type="button" class="pill${filter === a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)} (${cnt})</button>`;
+  }).join('');
+}
+
+function buildSlides() {
+  const track = $('#track');
+  track.innerHTML = list.map((w, i) => {
+    const rb = RB_CLS[w.award] || 'rb-a4';
+    const who = w.team ? `${w.team} (${w.rep})` : w.rep;
+    const badgeText = w.has ? (w.type || '별도 제출물') : '보고서만 제출';
+    const media = w.img
+      ? `<img src="${encP(BASE_S + w.img)}" alt="YPC2026-${esc(w.n)} ${esc(who)}" loading="lazy">`
+      : `<div class="fallback">
+           <div class="fb-icon">${w.has ? '📄' : '📑'}</div>
+           <div class="fb-type">${esc(badgeText)}</div>
+           <div class="fb-title">${esc(w.one || '보고서 원문 및 AI 요약')}</div>
+           <div class="fb-sub">YPC2026-${esc(w.n)} · ${esc(w.people)}</div>
+         </div>`;
+    return `<article class="slide" data-i="${i}" data-n="${esc(w.n)}">
+      <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
+      <div class="top-badge">${esc(badgeText)}${w.imgCount > 1 ? ` · 화면 ${w.imgCount}장` : ''}</div>
+      ${media}
+      <div class="caption">
+        <div class="cap-text">
+          <div class="cap-meta">
+            <span class="cap-no">YPC2026-${esc(w.n)}</span>
+            <span class="cap-who">${esc(who)}</span>
+            ${w.cat ? `<span>· ${esc(w.cat)}</span>` : ''}
+          </div>
+          <div class="cap-one">${esc(w.one || '보고서 요약 및 원문 확인')}</div>
+        </div>
+        <span class="cta-chip">첨부로 이동 →</span>
+      </div>
+    </article>`;
+  }).join('');
+
+  $('#thumbs').innerHTML = list.map((w, i) => {
+    const dot = DOT_CLS[w.award] || 'd-a4';
+    const thumbMedia = w.img
+      ? `<img class="thumb-img" src="${encP(BASE_S + w.img)}" alt="" loading="lazy">`
+      : `<div class="thumb-fb">${w.has ? '📄' : '📑'}</div>`;
+    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)}">
+      ${thumbMedia}
+      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="dot ${dot}"></span></div>
+    </div>`;
+  }).join('');
+
+  layout();
+}
+
+function layout() {
+  const slides = document.querySelectorAll('.slide');
+  const n = list.length;
+  slides.forEach((el, i) => {
+    const d = i - idx;
+    const abs = Math.abs(d);
+    el.classList.toggle('active', d === 0);
+    if (abs > 3) {
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      el.style.transform = `translate(-50%, -50%) translateX(${d * 42}%) scale(0.68)`;
+      el.style.zIndex = '0';
+      return;
+    }
+    const tx = d * 54;
+    const sc = d === 0 ? 1 : Math.max(0.72, 1 - abs * 0.14);
+    const op = d === 0 ? 1 : Math.max(0.28, 1 - abs * 0.34);
+    const br = d === 0 ? 1 : Math.max(0.55, 1 - abs * 0.22);
+    el.style.transform = `translate(-50%, -50%) translateX(${tx}%) scale(${sc})`;
+    el.style.opacity = String(op);
+    el.style.filter = `brightness(${br})`;
+    el.style.zIndex = String(10 - abs);
+    el.style.pointerEvents = 'auto';
+  });
+
+  document.querySelectorAll('.thumb').forEach((t, i) => {
+    t.classList.toggle('on', i === idx);
+    if (i === idx) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+
+  const cur = list[idx];
+  $('#counter').innerHTML = cur
+    ? `<b>${idx + 1}</b> / ${n} · YPC2026-${esc(cur.n)} (${esc(cur.award)})`
+    : '0 / 0';
+}
+
+function go(nextIdx) {
+  if (!list.length) return;
+  idx = (nextIdx + list.length) % list.length;
+  layout();
+}
+
+function openSelected(n) {
+  window.location.href = detailUrl(n);
+}
+
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  filter = b.dataset.a;
+  list = filter === '전체' ? ITEMS.slice() : ITEMS.filter(x => x.award === filter);
+  idx = 0;
+  renderFilters();
+  buildSlides();
+});
+
+$('#track').addEventListener('click', e => {
+  const slide = e.target.closest('.slide');
+  if (!slide) return;
+  const i = +slide.dataset.i;
+  if (e.target.closest('.cta-chip') || i === idx) {
+    openSelected(slide.dataset.n);
+  } else {
+    go(i);
+  }
+});
+
+$('#thumbs').addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (!t) return;
+  go(+t.dataset.i);
+});
+
+$('#prevBtn').addEventListener('click', () => go(idx - 1));
+$('#nextBtn').addEventListener('click', () => go(idx + 1));
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
+  else if (e.key === 'Enter' && list[idx]) { openSelected(list[idx].n); }
+});
+
+// Touch swipe support
+let touchX = null;
+$('#stage').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+$('#stage').addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+renderFilters();
+buildSlides();
+</script>
+</body>
+</html>

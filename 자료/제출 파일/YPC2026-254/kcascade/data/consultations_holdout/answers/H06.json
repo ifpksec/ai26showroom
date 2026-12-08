@@ -1,0 +1,71 @@
+{
+  "consultation_id": "H06",
+  "review": {
+    "status": "approved",
+    "drafted_by": "팀원 B",
+    "label": "사람 승인",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-02T01:58:12",
+    "approved_sha256": "3497a3ad3ae10489d654754c25faf589a2515ba0a74a6e666431b1270d31a50f"
+  },
+  "covers": [],
+  "items": [
+    {
+      "field": "other",
+      "value": "80",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "근처 부동산에 물어보니까 월 80만 원쯤 받을 수도 있다고 하더라고요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 어머니 주택 예상 월 임대료(총액)"
+    },
+    {
+      "field": "other",
+      "value": "70",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "저는 관리비나 수리비 같은 거 빼면 실제로 남는 건 70만 원 정도 아닐까 싶은데요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 어머니 주택 예상 순임대수입"
+    },
+    {
+      "field": "other",
+      "value": "미계약·미동의",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "네. 세입자를 구한 것도 아니고 어머니가 허락하신 것도 아니니까 아직은 가정이에요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 주택 임대 실행·동의 여부"
+    },
+    {
+      "field": "care_mode_preference_mother",
+      "value": "자택 거주",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "나는 아직 집에서 살고 싶은데 벌써 그 얘기를 하니?"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 어머니 현재 주거 선호"
+    }
+  ],
+  "missing_info": []
+}

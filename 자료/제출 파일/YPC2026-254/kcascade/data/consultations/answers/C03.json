@@ -1,0 +1,104 @@
+{
+  "consultation_id": "C03",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T18:40:15",
+    "approved_sha256": "cec9e8b270b96a353a01562611324fd987f13a720470540552ba61a2ba23601b",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "월 금액과 연 금액 혼동",
+    "가족 분담액 미확정",
+    "어머니 연금 사용액 미확정"
+  ],
+  "items": [
+    {
+      "field": "sibling_contribution",
+      "value": "480",
+      "unit": "만원",
+      "period": "annual",
+      "tax_basis": "na",
+      "scope": "sibling",
+      "evidence": [
+        "일 년에 480만 원까지는 보탤 수 있대요",
+        "그건 아직 안 정했어요. 명절이나 연말에 한꺼번에 줄 수도 있고요. 매형이랑도 상의해 봐야 한대요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "연 480만 원을 매달 나눠 보내는지 한꺼번에 주는지, 매형과 합의해 확정됐는지 확인해 주실 수 있나요?",
+      "bound": "upper",
+      "note": "'480만 원까지' — 연 단위 상한(annual_upper_limit). 확정 월 분담액이 아님 — 월 금액으로 쓰지 않음 (5차 1) | v5(6차 #27): agreement None→not_agreed",
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": "not_agreed",
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": true
+    },
+    {
+      "field": "mother_pension",
+      "value": "52",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "after_tax",
+      "scope": "mother",
+      "evidence": [
+        "어머니 연금은 통장 보니까 월 52만 원 들어오더라고요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": null,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "mother_contribution",
+      "value": "",
+      "unit": "만원",
+      "period": "unknown",
+      "tax_basis": "na",
+      "scope": "mother",
+      "evidence": [
+        "어머니는 용돈이랑 병원비도 써야 하니까 다는 못 쓰신대요. 얼마를 쓰실지는 아직이에요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "어머님 연금 52만 원 중 매달 돌봄비로 쓰실 금액을 어머님과 정해 주실 수 있나요?",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "v5(6차 #30): period monthly→unknown",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    }
+  ],
+  "missing_info": [
+    "누나 분담 지급 시기(매월/일시)"
+  ]
+}

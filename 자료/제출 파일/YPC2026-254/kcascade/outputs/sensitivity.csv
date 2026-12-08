@@ -1,0 +1,11 @@
+﻿key,label,s0_goals_met,s0_first_violation,s1_goals_met,s1_first_violation,s3_goals_met,threshold_base_duration,max_care_months_s1,max_care_months_censored,retirement_assets_2041_12_s0,retirement_need_pv_raw_s0,flips,threshold_change
+base,기준,True,,True,,True,306,182,True,51380.6,-5765.9,,0
+inflation+1,물가 +1%p,True,,True,,True,297,182,True,43854.4,-4683.3,,-9
+inflation-1,물가 −1%p,True,,True,,True,315,182,True,58117.7,-6072.8,,9
+wage+1,임금 +1%p,True,,True,,True,320,182,True,60076.4,-5765.9,,14
+wage-1,임금 −1%p,True,,True,,True,292,182,True,43082.3,-5765.9,,-14
+wage_freeze,임금 동결 (0%),True,,True,,True,278,182,True,35185.1,-5765.9,,-28
+return+1,수익률 +1%p,True,,True,,True,310,182,True,58522.7,-5150.9,,4
+return-1,수익률 −1%p,True,,True,,True,302,182,True,44981.1,-6492.6,,-4
+scholarship,국가장학금 8구간 연 360,True,,True,,True,306,182,True,53236.6,-5765.9,,0
+min_living,최소 노후생활비 216.6,True,,True,,True,306,182,True,58644.1,-36143.0,,0

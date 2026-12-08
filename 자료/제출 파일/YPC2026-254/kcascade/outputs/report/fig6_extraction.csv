@@ -1,0 +1,9 @@
+﻿key,label,original_pct,adjusted_pct,final_pct,holdout_pct,adjusted_applied,final_status
+field_recall,항목 회수율,95.6,95.6,95.6,80.0,False,승인 완료
+value_accuracy,값 정확도,77.8,86.7,91.1,94.1,True,승인 완료
+status_accuracy,status 정확도,71.1,71.1,71.1,50.0,False,승인 완료
+period_accuracy,월/연 정확도,86.0,86.0,95.3,91.7,False,승인 완료
+tax_basis_accuracy,세전/세후 정확도,93.0,93.0,97.7,,False,승인 완료
+scope_accuracy,범위(scope) 정확도,67.4,67.4,76.7,,False,승인 완료
+bound,경계(bound) 정확도,100.0,88.9,92.6,,True,승인 완료
+evidence_valid_rate,원문 근거 통과율,98.0,98.0,98.0,89.2,False,승인 완료

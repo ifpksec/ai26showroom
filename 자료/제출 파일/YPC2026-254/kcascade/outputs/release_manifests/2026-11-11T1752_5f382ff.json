@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-11T17:52:32",
+  "parent_commit_at_generation": "5f382ff67bc4f91bc81d6d972752eee48717a6c8",
+  "model_versions": {
+    "v1_growth3": "확정 모델 — 2026 장기요양 수가·한도 × 연 3% (Assumptions.ltc_price_table='growth3', 기본). 보고서 본문 기준",
+    "v3_official2027": "2027 공식 수가·한도 반영 검증 버전 (ltc_price_table='official2027'). 결과 outputs/ltc2027/"
+  },
+  "code_sha256": {
+    "kcascade": "0d8cf19d658fed60b80d920a18592f99973c11c013f2633cba43715346501ace",
+    "kcascade_files": 38,
+    "app": "922846bdf60405ade2326a06a8f17814adcd386613ceba5e43c617d1f15b920f",
+    "tests": "557b319c06ec9cab16e5494dd5c6e9f9542e7b48191e0d5e4121742793b1d63e",
+    "test_files": 33
+  },
+  "inputs_sha256": {
+    "data/customer_example.json": "27fe0a12538da7a5db1013281414bef70d6850f1083a10bf12c4b5d371f56f37",
+    "data/policy_2026.json": "17c5dac888507db7ca71d57a3304dc1278372aa34cf11ebe9d66fa3bda954025"
+  },
+  "extraction_freeze": {
+    "ok": true,
+    "combined_sha256": "37a55352f16f319c62f39f1e8b3abdf9b86d34ffe6b8109dfdee4dbfd29a44d4"
+  },
+  "pytest": "299 passed in 49.16s",
+  "outputs_sha256": {
+    "outputs/m1_baseline_cashflow.csv": "4fdd6e91c018a249df3af40390b00cb0e88823c0dcbc1fe08c283966832b495d",
+    "outputs/m2_stress_results.json": "1e91a73846dfd97dc1fc993419fc0865b2b68fdd4ca3db6e6c93f1ae3e965afe",
+    "outputs/m3_results.json": "c632344f5f0487997120457be0ddc96dda8856f6f421341eb7ede094e65fd4cd",
+    "outputs/m3_scenarios.csv": "8a6cb28321115071958f20c18d39c55073f64f024bc1e9dd58ab7d56e72dca46",
+    "outputs/m3_alternatives.csv": "a5c84c6a3e28fdc64fbebbdab5c5718a1fa0c0f2fb296b6302c2f5c68992fc16",
+    "outputs/m4_extraction_report.json": "a3fcb2966e2a9707402628867e67577f3c7ff7acd3b76df7e3def65238248b76",
+    "outputs/m5_audit.json": "2238ea9fca16da6d158c2d0e080bec40defbaee6b68f761369f61987e45a20b9",
+    "outputs/holdout/run_record.json": "b4c6105c5b3c6fa22e06252d3946e72455eb5eda9a237902f73d759ad08ca919",
+    "outputs/ltc2027/compare.json": "1af386a61bf1f28616a655995b7251a70d27f0f566fef650f397fd8cf0b94ee4",
+    "outputs/ltc2027/monthly_all.csv": "3788965eb2437b33a160735ba22f675fe76b3e02fc4f6456b44818c10edb532a"
+  }
+}

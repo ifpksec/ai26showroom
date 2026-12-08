@@ -1,0 +1,50 @@
+{
+  "nps": {
+    "head": {
+      "monthly_2026": 179.50026750468746,
+      "months": 413,
+      "n": 173,
+      "b_ratio": 1.7,
+      "alpha_weighted": 1.451694915254237,
+      "months_alpha_129": 101,
+      "start": "2039-06",
+      "monthly_at_start": 232.20273621229384
+    },
+    "spouse": {
+      "monthly_2026": 155.07090632687496,
+      "months": 441,
+      "n": 201,
+      "b_ratio": 1.2,
+      "alpha_weighted": 1.4414285714285713,
+      "months_alpha_129": 129,
+      "start": "2041-10",
+      "monthly_at_start": 208.705023020568
+    }
+  },
+  "ltc_2027": {
+    "inputs": {
+      "dn27": 6.652769999999999,
+      "hv27": 5.919,
+      "lim27": 268.23,
+      "usage27": 235.14594
+    },
+    "jan2027_old": 114.22102600000001,
+    "jan2027_new": 114.32439099999999,
+    "total_old": 4215.983458194,
+    "total_new": 4219.598028879,
+    "old": {
+      "goals_met": true,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true
+    },
+    "new": {
+      "goals_met": true,
+      "education_ok": true,
+      "retirement_ok": true,
+      "liquidity_ok": true
+    },
+    "retire_2041_old": 47232.114682171654,
+    "retire_2041_new": 47227.28464401452
+  }
+}

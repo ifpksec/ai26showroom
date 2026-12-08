@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10억 원대 주택 자금 시뮬레이터 (A안 별도 제출)</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#5b636b;--line:#d0d7de;--card:#f6f8fa;--accent:#b38944;--blue:#004ea2;--good:#1e6b40;--bad:#c0504d}
+@media (prefers-color-scheme: dark){:root{--bg:#14171a;--fg:#e6e8ea;--muted:#9aa4ad;--line:#33393f;--card:#1c2024;--accent:#d4a95a;--blue:#6aa3ee;--good:#5fc088;--bad:#e8837f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px;color:var(--blue)}
+h2{font-size:16px;margin:28px 0 8px;padding:6px 10px;background:var(--card);border-left:4px solid var(--accent)}
+p.note{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);gap:3px}
+input[type=number]{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--bg);color:var(--fg)}
+label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:13.5px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+th{background:var(--accent);color:#fff;padding:7px 6px;border:1px solid var(--line);font-weight:700}
+td{padding:7px 6px;border:1px solid var(--line);text-align:right}
+td:first-child{text-align:left}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}
+.foot{font-size:12px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>10억 원대 주택 자금 시뮬레이터</h1>
+<p class="note">본문 3-6·4-5의 계산식을 그대로 구현한 도구입니다. 입력값을 바꾸면 5년 후 가용 자기자본, 필요 자기자본, 과부족과 QQQM 비중 경로가 즉시 다시 계산됩니다. 금액 단위는 표시된 대로 만 원 또는 억 원입니다. 모든 계산은 브라우저 안에서만 이루어지며 입력값은 어디로도 전송되지 않습니다.</p>
+
+<h2>1. 입력: 자산·저축·운용</h2>
+<div class="grid">
+<label>현재 순자산(만 원)<input id="nw" type="number" value="15289"></label>
+<label>QQQM 평가액(만 원)<input id="val" type="number" value="15185"></label>
+<label>QQQM 매입금액(만 원)<input id="cost" type="number" value="9168"></label>
+<label>그 밖의 금융자산(만 원)<input id="other" type="number" value="2304"></label>
+<label>입사 전 월 저축(만 원)<input id="pre" type="number" value="51"></label>
+<label>입사 전 개월 수<input id="prem" type="number" value="8"></label>
+<label>입사 후 월 저축(만 원)<input id="post" type="number" value="200"></label>
+<label>입사 후 개월 수<input id="postm" type="number" value="52"></label>
+<label>연 저축 증가율(%)<input id="g" type="number" value="3" step="0.5"></label>
+<label>연 수익률(%)<input id="r" type="number" value="5" step="0.5"></label>
+<label class="chk"><input id="shock" type="checkbox"> QQQM −35% 충격 반영</label>
+</div>
+
+<h2>2. 입력: 주택 구입 조건</h2>
+<div class="grid">
+<label>목표 주택가격(억 원)<input id="price" type="number" value="10" step="0.5"></label>
+<label>2031년 본인 연소득(만 원)<input id="inc" type="number" value="6434"></label>
+<label>배우자 연소득 가정 1(만 원)<input id="sp1" type="number" value="3000"></label>
+<label>배우자 연소득 가정 2(만 원)<input id="sp2" type="number" value="5000"></label>
+<label>대출금리(%)<input id="rate" type="number" value="4" step="0.1"></label>
+<label>스트레스 가산(%p)<input id="stress" type="number" value="3" step="0.1"></label>
+<label>만기(년)<input id="years" type="number" value="30"></label>
+<label>DSR 한도(%)<input id="dsr" type="number" value="40"></label>
+<label>대출 한도(억 원)<input id="limit" type="number" value="6" step="0.5"></label>
+<label>부대비용률(%)<input id="cr" type="number" value="3.8" step="0.1"></label>
+<label>가족 지원(만 원)<input id="gift" type="number" value="30000"></label>
+<label class="chk"><input id="wed" type="checkbox" checked> 혼인 공제 1억 원 적용</label>
+</div>
+
+<h2>3. 결과: 시나리오별 과부족(억 원)</h2>
+<div class="scroll"><table id="res"></table></div>
+<p class="note" id="resnote"></p>
+
+<h2>4. QQQM 비중 경로(금융자산 대비, 연 5% 가정)</h2>
+<p class="note">월 38만 원 적립·연 250만 원 공제 안 부분 실현 등 본문 4-5의 세 가지 운용안을 비교합니다. 매도 대금과 그 밖의 저축은 주식 외 자산(연 3%)에 쌓는다고 가정합니다.</p>
+<div class="grid">
+<label>월 적립(만 원)<input id="dca" type="number" value="38"></label>
+<label>연 공제 한도(만 원)<input id="ded" type="number" value="250"></label>
+</div>
+<div class="scroll"><table id="path"></table></div>
+
+<p class="foot">참고용 계산 도구이며 투자 권유가 아닙니다. 세법·대출 규제·금리는 변동하므로 실제 판단 전에 공식 자료로 재확인하세요. 계산식: 필요 자기자본 = 주택가격 − 대출 + 부대비용, 대출 = min(한도, DSR 기준), DSR 기준 대출 = 연소득 × DSR ÷ 연원리금계수.</p>
+</main>
+<script>
+// ==LOGIC START
+function project(start,r,preM,pre,postM,post,growth,shock){
+  var n=start-shock, rm=Math.pow(1+r,1/12)-1, s=post, k;
+  for(k=0;k<preM;k++) n=n*(1+rm)+pre;
+  for(k=0;k<postM;k++){ if(k>0&&k%12===0) s*=1+growth; n=n*(1+rm)+s; }
+  return n;
+}
+function loanCap(incomeMan,rate,stress,years,dsr){
+  var r=(rate+stress)/12, n=years*12;
+  var k=r/(1-Math.pow(1+r,-n))*12;
+  return incomeMan*10000*dsr/k/1e8;
+}
+function giftTax(giftMan,deductMan){
+  var b=giftMan-deductMan; if(b<=0) return 0;
+  var t;
+  if(b<=10000) t=b*0.10; else if(b<=50000) t=b*0.20-1000; else if(b<=100000) t=b*0.30-6000;
+  else if(b<=300000) t=b*0.40-16000; else t=b*0.50-46000;
+  return t*0.97;
+}
+function qqqmPath(val,cost,other,dca,sell,stopUntil70,ded){
+  var V=val,B=cost,O=other,rs=Math.pow(1.05,1/12)-1,ro=Math.pow(1.03,1/12)-1,out={},reach=null,m;
+  for(m=1;m<=60;m++){
+    V*=1+rs; O*=1+ro;
+    var total=(m<=8)?51:200*Math.pow(1.03,Math.floor((m-9)/12));
+    var buy=dca;
+    if(stopUntil70&&V/(V+O)>0.70) buy=0;
+    V+=buy; B+=buy; O+=total-buy;
+    if(sell&&m%12===0){
+      var g=(V-B)/V, S=Math.min(ded/g,V);
+      B-=S*(B/V); V-=S; O+=S;
+    }
+    var share=V/(V+O);
+    if(reach===null&&share<=0.70) reach=m;
+    if(m%12===0) out[m]=share*100;
+  }
+  return {out:out,reach:reach};
+}
+function scenarios(p){
+  var shock=p.shock?p.val*0.35:0;
+  var own=project(p.nw,p.r,p.prem,p.pre,p.postm,p.post,p.g,shock)/1e4;
+  var giftTaxMan=giftTax(p.gift,p.wed?15000:5000);
+  var netGift=(p.gift-giftTaxMan)/1e4;
+  var defs=[
+    {n:'A1. 본인 소득만(지원 없음)',sp:0,gift:false},
+    {n:'A2. 가족 지원 반영',sp:0,gift:true},
+    {n:'A3. 지원 + 합산소득(배우자 '+p.sp1+'만 원)',sp:p.sp1,gift:true},
+    {n:'A4. 지원 + 합산소득(배우자 '+p.sp2+'만 원)',sp:p.sp2,gift:true}
+  ];
+  var rows=defs.map(function(d){
+    var cap=loanCap(p.inc+d.sp,p.rate,p.stress,p.years,p.dsr);
+    var loan=Math.min(p.limit,cap);
+    var need=p.price-loan+p.price*p.cr;
+    var have=own+(d.gift?netGift:0);
+    var maxP=(have+loan)/(1+p.cr);
+    return {n:d.n,loan:loan,need:need,have:have,gap:have-need,maxP:maxP};
+  });
+  return {own:own,tax:giftTaxMan,netGift:netGift,rows:rows};
+}
+// ==LOGIC END
+function val(id){return parseFloat(document.getElementById(id).value)||0}
+function chk(id){return document.getElementById(id).checked}
+function fmt(x,d){return x.toFixed(d===undefined?2:d)}
+function render(){
+  var p={nw:val('nw'),val:val('val'),pre:val('pre'),prem:val('prem'),post:val('post'),postm:val('postm'),g:val('g')/100,r:val('r')/100,
+    shock:chk('shock'),price:val('price'),inc:val('inc'),sp1:val('sp1'),sp2:val('sp2'),rate:val('rate')/100,stress:val('stress')/100,
+    years:val('years'),dsr:val('dsr')/100,limit:val('limit'),cr:val('cr')/100,gift:val('gift'),wed:chk('wed')};
+  var res=scenarios(p);
+  var h='<tr><th>시나리오</th><th>대출 가능액</th><th>필요 자기자본</th><th>가용 자기자본</th><th>과부족</th><th>가능한 최대 가격</th></tr>';
+  res.rows.forEach(function(x){
+    h+='<tr><td>'+x.n+'</td><td>'+fmt(x.loan)+'억</td><td>'+fmt(x.need)+'억</td><td>'+fmt(x.have)+'억</td><td class="'+(x.gap>=0?'pos':'neg')+'">'+(x.gap>=0?'+':'')+fmt(x.gap)+'억</td><td>'+fmt(x.maxP,1)+'억</td></tr>';
+  });
+  document.getElementById('res').innerHTML=h;
+  document.getElementById('resnote').textContent='본인 가용 자기자본 '+fmt(res.own)+'억 원, 증여세 약 '+fmt(res.tax,0)+'만 원, 순지원 '+fmt(res.netGift)+'억 원. 충격 반영 '+(p.shock?'켬':'끔')+'.';
+  var d=val('dca'),ded=val('ded'),v=val('val'),c=val('cost'),o=val('other');
+  var opts=[['① 월 적립만 유지',qqqmPath(v,c,o,d,false,false,ded)],['② 신규 저축 분산 후 재개',qqqmPath(v,c,o,d,false,true,ded)],['①+③ 월 적립 + 공제 내 부분 실현',qqqmPath(v,c,o,d,true,false,ded)]];
+  var t='<tr><th>운용안</th><th>1년</th><th>2년</th><th>3년</th><th>4년</th><th>5년</th><th>70% 이하 도달</th></tr>';
+  opts.forEach(function(x){
+    t+='<tr><td>'+x[0]+'</td>';
+    [12,24,36,48,60].forEach(function(m){t+='<td>'+fmt(x[1].out[m],1)+'%</td>'});
+    t+='<td>'+(x[1].reach===null?'5년 내 미도달':x[1].reach+'개월')+'</td></tr>';
+  });
+  document.getElementById('path').innerHTML=t;
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',render);e.addEventListener('change',render)});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상속세·은퇴 재무설계 검산기</title>
+<style>
+:root{--ink:#1f2933;--sub:#5b6875;--line:#cfd6dd;--bg:#f4f5f2;--card:#fff;--acc:#1f5a4e;--acc2:#e7f0ed;--warn:#a8481c;--ok:#1f6b45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif}
+header{background:var(--acc);color:#fff;padding:22px 24px 0}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 14px;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:#fff;padding:10px 16px;font:inherit;cursor:pointer;border-radius:6px 6px 0 0;opacity:.8}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--sub)}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+input[type=number],input[type=date]{width:130px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;font:inherit;text-align:right}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:var(--acc2)}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.big{font-size:28px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--warn);font-weight:700}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:5px;padding:7px 14px;font:inherit;cursor:pointer}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+svg text{font:12px "Malgun Gothic","Noto Sans KR",sans-serif;fill:#5b6875}
+</style>
+</head>
+<body>
+<header>
+<h1>상속세·은퇴 재무설계 검산기</h1>
+<p>AI가 제시한 세액과 계획을 법정 산식으로 다시 계산하고 차이의 원인을 찾습니다. (단위: 만 원)</p>
+<nav role="tablist">
+<button role="tab" data-t="tax" aria-selected="true">① 상속세 검산</button>
+<button role="tab" data-t="ai" aria-selected="false">② AI 답변 대조</button>
+<button role="tab" data-t="date" aria-selected="false">③ 법정 기한</button>
+<button role="tab" data-t="plan" aria-selected="false">④ 은퇴 대안</button>
+</nav>
+</header>
+<main>
+<section id="tax">
+<div class="grid">
+<div class="card" id="form">
+<h2>입력값</h2>
+<h3>상속재산</h3>
+<label>밭<input type="number" id="field" value="30000"></label>
+<label>시골집<input type="number" id="house" value="13000"></label>
+<label>상가건물<input type="number" id="shop" value="60000"></label>
+<label>상장주식 (평균가 기준)<input type="number" id="stock" value="21550"></label>
+<h3>차감 항목</h3>
+<label>금융채무<input type="number" id="loan" value="5000"></label>
+<label>장례비<input type="number" id="fun" value="1000"></label>
+<h3>상속인</h3>
+<label>자녀 수<input type="number" id="kids" value="2" min="0"></label>
+<label>배우자 실제 상속액<input type="number" id="spouse" value="0" min="0"></label>
+<label>배우자 생존<input type="checkbox" id="hasSpouse"></label>
+<h3>고객 귀속 (안분용)</h3>
+<label>고객이 받는 재산 비중 산식<span style="color:var(--sub);font-size:13px">밭+집+주식 1/2</span></label>
+</div>
+<div>
+<div class="card"><h2>납부세액</h2><div class="big" id="final"></div><p class="note" id="share"></p></div>
+<div class="card"><h2>계산 과정</h2><table id="steps"></table>
+<p class="note">근거: 상속세 및 증여세법 제14조, 제18~22조, 제26조, 제69조, 제3조의2. 2026년 11월 시행 법령 기준이며 보조 계산용입니다. 실제 신고는 세무 전문가 확인이 필요합니다.</p></div>
+</div>
+</div>
+</section>
+<section id="ai" hidden>
+<div class="grid">
+<div class="card">
+<h2>AI가 답한 세액</h2>
+<label>AI 제시 세액<input type="number" id="aiTax" value="13572"></label>
+<p class="note">①에 입력한 조건을 AI에게 똑같이 물은 뒤 받은 금액을 넣으세요. 기본값은 예시입니다.</p>
+</div>
+<div class="card"><h2>대조 결과</h2><div id="aiRes"></div><table id="aiTbl"></table>
+<p class="note">흔한 오류를 하나씩 적용한 금액과 비교합니다. 일치하는 항목이 있으면 그 오류일 가능성이 높습니다.</p></div>
+</div>
+</section>
+<section id="date" hidden>
+<div class="grid">
+<div class="card"><h2>상속개시일</h2><label>사망일<input type="date" id="dday" value="2026-10-11"></label></div>
+<div class="card"><h2>법정 기한</h2><table id="dates"></table>
+<p class="note">3개월은 상속개시를 안 날부터 계산합니다. 실제 말일은 법원과 세무서에 확인하세요.</p></div>
+</div>
+</section>
+<section id="plan" hidden>
+<div class="grid">
+<div class="card">
+<h2>은퇴 전제</h2>
+<label>시작 금융자산 (세전)<input type="number" id="own" value="30000"></label>
+<label>고객 부채<input type="number" id="debt" value="20000"></label>
+<label>대출금리 %<input type="number" id="rate" value="5.5" step="0.1"></label>
+<label>국민연금 월액<input type="number" id="pen" value="125"></label>
+<label>주택연금 월액<input type="number" id="hp" value="63.2" step="0.1"></label>
+<label>수익률 %<input type="number" id="ret" value="3" step="0.1"></label>
+<label>물가상승률 %<input type="number" id="inf" value="2" step="0.1"></label>
+<label>밭 매도가<input type="number" id="fsale" value="30000"></label>
+</div>
+<div>
+<div class="card"><h2>대안 비교</h2><table id="pt"></table></div>
+<div class="card"><h2>금융자산 추이 (억 원)</h2><div id="chart"></div><div class="legend" id="lg"></div>
+<p class="note">월 지출 200만 원, 62세부터 170만 원, 75세부터 30만 원 추가. 부동산 가격은 고정, 거래비용 2%.</p></div>
+</div>
+</div>
+</section>
+</main>
+<script>
+/*CORE-START*/
+function bracket(b){if(b<=0)return 0;if(b<=10000)return b*.1;if(b<=50000)return 1000+(b-10000)*.2;if(b<=100000)return 9000+(b-50000)*.3;if(b<=300000)return 24000+(b-100000)*.4;return 104000+(b-300000)*.5}
+function finDeduct(n){if(n<=0)return 0;if(n<=2000)return n;return Math.min(Math.max(n*.2,2000),20000)}
+function funeralAllowed(f){return Math.min(Math.max(f,500),1000)}
+function calc(i,o){o=o||{};
+ var gross=i.field+i.house+i.shop+i.stock;
+ var debt=o.noDebt?0:i.loan,fun=o.noFun?0:funeralAllowed(i.fun);
+ var base=gross-debt-fun;
+ var personal=20000+i.kids*5000;
+ var lump=Math.max(50000,personal);
+ if(o.basicOnly)lump=20000;
+ var sp=0;
+ if(i.hasSpouse){var sh=1.5/(1.5+i.kids);sp=Math.max(50000,Math.min(i.spouse,Math.min(300000,base*sh)))}
+ if(o.fakeSpouse)sp=50000;
+ var fd=o.noFin?0:finDeduct(i.stock-i.loan);
+ var tb=Math.max(base-lump-sp-fd,0);
+ var t=o.flat?tb*.3:bracket(tb);
+ var credit=o.noCredit?0:t*.03;
+ var fin=t-credit;
+ var f=i.field+i.house+i.stock/2-(i.loan+fun)/2;
+ var u=i.shop+i.stock/2-(i.loan+fun)/2;
+ var fr=f/(f+u);
+ return {gross:gross,debt:debt,fun:fun,base:base,lump:lump,sp:sp,fd:fd,tb:tb,t:t,credit:credit,fin:fin,fr:fr,ft:fin*fr,ut:fin*(1-fr)}}
+function sim(p){var fin=p.start,debt=p.debt,o=[],fld=p.field,hs=p.house;
+ for(var age=59;age<=90;age++){var y=age-59;
+  if(p.saleF===age){fin+=p.fnet;fld=0}
+  if(p.saleH===age){fin+=p.hnet;hs=0}
+  if(p.repay===age){fin-=debt;debt=0}
+  if(p.hpStart===age)fin-=300;
+  var b=(age<62?200:170)+(age>=75?30:0);
+  var out=b*12*Math.pow(1+p.inf,y)+debt*p.rate;
+  var inc=(age>=64?p.pen*12*Math.pow(1+p.inf,y):0)+(p.hpStart&&age>=p.hpStart?p.hp*12:0);
+  fin=fin*(1+p.ret)+inc-out;
+  o.push({age:age,fin:fin,re:fld+hs})}
+ return o}
+function addMonths(d,m){var x=new Date(d.getFullYear(),d.getMonth()+m,d.getDate());return x}
+function monthEnd(d,add){return new Date(d.getFullYear(),d.getMonth()+1+(add||0),0)}
+/*CORE-END*/
+var $=function(id){return document.getElementById(id)},v=function(id){return parseFloat($(id).value)||0};
+var won=function(n){return Math.round(n).toLocaleString('ko-KR')};
+function inp(){return {field:v('field'),house:v('house'),shop:v('shop'),stock:v('stock'),loan:v('loan'),fun:v('fun'),kids:v('kids'),spouse:v('spouse'),hasSpouse:$('hasSpouse').checked}}
+function render(){var i=inp(),r=calc(i);
+ $('final').textContent=won(r.fin)+' 만 원';
+ $('share').textContent='고객 분담 '+won(r.ft)+' 만 원 ('+(r.fr*100).toFixed(2)+'%), 다른 상속인 '+won(r.ut)+' 만 원';
+ var rows=[['총상속재산',r.gross],['(-) 금융채무',r.debt],['(-) 장례비 (500~1,000 인정)',r.fun],['과세가액',r.base],['(-) 일괄공제 또는 기초·인적공제',r.lump],['(-) 배우자공제',r.sp],['(-) 금융재산공제',r.fd],['과세표준',r.tb],['산출세액',r.t],['(-) 신고세액공제 3%',r.credit]];
+ $('steps').innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td class="n">'+won(x[1])+'</td></tr>'}).join('')+'<tr class="total"><td>납부세액</td><td class="n">'+won(r.fin)+'</td></tr>';
+ // AI 대조
+ var a=v('aiTax'),V=[['정상 계산 (납부세액)',{}],['신고세액공제 미적용 (산출세액)',{noCredit:1}],['금융재산공제 누락',{noFin:1}],['장례비 누락',{noFun:1}],['채무 누락',{noDebt:1}],['배우자공제 5억 원 오적용',{fakeSpouse:1}],['기초공제 2억 원만 적용',{basicOnly:1}],['누진공제 없이 30% 단일 적용',{flat:1}]];
+ var out=V.map(function(x){return {n:x[0],f:calc(i,x[1]).fin}});
+ var hit=out.filter(function(x){return Math.abs(x.f-a)<=1});
+ var ok=Math.abs(out[0].f-a)<=1;
+ $('aiRes').innerHTML=ok?'<p class="ok">일치합니다. 차이 '+won(a-out[0].f)+' 만 원</p>':'<p class="bad">정상 계산과 '+won(a-out[0].f)+' 만 원 차이가 있습니다.'+(hit.length?' 가능한 원인: '+hit.map(function(h){return h.n}).join(', '):' 일치하는 오류 유형이 없어 입력 조건을 다시 확인하세요.')+'</p>';
+ $('aiTbl').innerHTML='<tr><th>유형</th><th class="n">세액</th><th class="n">AI와 차이</th></tr>'+out.map(function(x){return '<tr><td>'+x.n+'</td><td class="n">'+won(x.f)+'</td><td class="n">'+won(a-x.f)+'</td></tr>'}).join('');
+ // 기한
+ var d=new Date($('dday').value+'T00:00:00');
+ if(!isNaN(d)){var f=function(x){return x.getFullYear()+'. '+(x.getMonth()+1)+'. '+x.getDate()+'.'};
+ var six=monthEnd(d,6);
+ var dl=[['상장주식 평가기간 종료 (전후 2개월)',addMonths(d,2)],['상속포기·한정승인',addMonths(d,3)],['부동산 평가기간 종료 (전후 6개월)',addMonths(d,6)],['상속세·취득세 신고',six],['상속세 법정결정기한 (신고기한 후 9개월)',monthEnd(six,9)],['안심상속 조회 신청',monthEnd(d,12)],['자경 감면 승계 양도 기한 (3년)',addMonths(d,36)]];
+ dl.sort(function(a,b){return a[1]-b[1]});
+ $('dates').innerHTML=dl.map(function(x){return '<tr><td>'+x[0]+'</td><td class="n">'+f(x[1])+'</td></tr>'}).join('')}
+ // 은퇴
+ var base={start:v('own')+i.stock/2-i.loan/2-r.ft-1000,debt:v('debt'),rate:v('rate')/100,pen:v('pen'),hp:v('hp'),ret:v('ret')/100,inf:v('inf')/100,field:i.field,house:i.house,fnet:v('fsale')*.98,hnet:i.house*.98};
+ var P=[['1안 전부 보유',{},'#c2571a',30000],['2안 61세 밭 매도·상환',{saleF:61,repay:61},'#1f5a4e',30000],['6안 시골집 매도·주택연금',{saleH:60,repay:60,hpStart:63},'#3f6fb5',0]];
+ var res=P.map(function(p){return {n:p[0],c:p[2],apt:p[3],o:sim(Object.assign({},base,p[1]))}});
+ $('pt').innerHTML='<tr><th>대안</th><th class="n">64세 금융</th><th class="n">고갈</th><th class="n">90세 금융</th><th class="n">90세 순자산</th></tr>'+res.map(function(x){var e=x.o[31],m=x.o[5],g=x.o.filter(function(q){return q.fin<0})[0];return '<tr><td>'+x.n+'</td><td class="n">'+won(m.fin)+'</td><td class="n">'+(g?g.age+'세':'없음')+'</td><td class="n">'+won(e.fin)+'</td><td class="n">'+won(e.fin+e.re+x.apt)+'</td></tr>'}).join('');
+ var W=660,H=250,L=44,R=12,T=10,B=28,all=[];res.forEach(function(x){x.o.forEach(function(q){all.push(q.fin/1e4)})});
+ var mx=Math.max.apply(null,all.concat([0])),mn=Math.min.apply(null,all.concat([0]));
+ var sx=function(a){return L+(a-59)/31*(W-L-R)},sy=function(y){return T+(mx-y)/(mx-mn||1)*(H-T-B)};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="대안별 금융자산 추이" style="width:100%">';
+ var step=Math.max(1,Math.ceil((mx-mn)/5));for(var y=Math.ceil(mn/step)*step;y<=mx;y+=step){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" stroke="'+(y==0?'#8a949e':'#e3e7ea')+'"/><text x="'+(L-6)+'" y="'+(sy(y)+4)+'" text-anchor="end">'+y+'</text>'}
+ [60,65,70,75,80,85,90].forEach(function(a){s+='<text x="'+sx(a)+'" y="'+(H-8)+'" text-anchor="middle">'+a+'세</text>'});
+ res.forEach(function(x){s+='<polyline fill="none" stroke="'+x.c+'" stroke-width="2" points="'+x.o.map(function(q){return sx(q.age)+','+sy(q.fin/1e4)}).join(' ')+'"/>'});
+ $('chart').innerHTML=s+'</svg>';
+ $('lg').innerHTML=res.map(function(x){return '<span><i style="background:'+x.c+'"></i>'+x.n+'</span>'}).join('');
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',render)});
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('main section').forEach(function(s){s.hidden=s.id!==b.dataset.t})})});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "consultation_id": "H04",
+  "review": {
+    "status": "approved",
+    "drafted_by": "팀원 B",
+    "label": "사람 승인",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-02T01:58:10",
+    "approved_sha256": "85af47de178e628c414d1f5ef18172e5d400d6fbf79b6fef366c9670a730515b"
+  },
+  "covers": [],
+  "items": [
+    {
+      "field": "education_fund_balance",
+      "value": "1,500",
+      "unit": "만원",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "지금 교육 적금이 1,500만 원 있으니까 첫해는 그걸로 어느 정도 해결할 수 있지 않을까요?"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 교육자금 적금 잔액"
+    },
+    {
+      "field": "other",
+      "value": "250",
+      "unit": "만원",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "노트북도 사야 하고 교재비도 들 테니까요. 첫해에 250만 원쯤은 더 필요하지 않을까 싶어요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 첫해 추가 준비비(배우자 추정)"
+    },
+    {
+      "field": "other",
+      "value": "150",
+      "unit": "만원",
+      "period": "one_time",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "그건 좀 많은 것 같은데. 150만 원 정도면 되지 않나?"
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 첫해 추가 준비비(가구주 추정)"
+    },
+    {
+      "field": "other",
+      "value": "확인 안 함",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "아니요. 주변에서 얘기 들은 거예요. 아들이 뭘 필요로 할지도 아직 모르고요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 추가 준비비 실견적 확인 여부"
+    },
+    {
+      "field": "child_university_planned_entry_year",
+      "value": "내후년",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "일단 내후년 입학하는 걸 기준으로 준비하되, 필요한 물건은 그때 정하면 되겠네요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 자녀 대학 입학 기준 시점"
+    }
+  ],
+  "missing_info": []
+}

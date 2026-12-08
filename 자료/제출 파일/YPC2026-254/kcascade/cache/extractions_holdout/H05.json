@@ -1,0 +1,159 @@
+{
+  "consultation_id": "H05",
+  "extraction": {
+    "items": [
+      {
+        "field": "other",
+        "value": "4,000",
+        "unit": "만원",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "네. 거기에 4,000만 원 정도 있잖아요. 그중 1,000만 원까지는 쓸 수 있다고 생각해요.",
+          "플래너: 현재 보유하신 펀드와 예금형 투자자산을 말씀하시는 건가요?"
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "펀드와 예금형 투자자산의 정확한 현재 평가액은 각각 얼마인가요? 중도 해지·환매 시 손실이나 수수료가 있는 상품인지도 알려 주세요.",
+        "bound": "approx",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "1,000",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "네. 거기에 4,000만 원 정도 있잖아요. 그중 1,000만 원까지는 쓸 수 있다고 생각해요.",
+          "가구주: 맞아요. 그러니까 1,000만 원을 무조건 빼겠다는 건 아니에요.",
+          "배우자: 저는 그 돈은 웬만하면 안 건드렸으면 좋겠어요. 나중에 우리 노후자금도 있어야 하니까요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "비상시 투자자산에서 꺼내 쓸 수 있는 한도(가구주께서 말씀하신 1,000만 원까지)를 배우자분과 합의하셨나요? 어떤 상황(예: 현금이 얼마 이하로 떨어질 때)에 인출할지 기준을 정해 주실 수 있나요?",
+        "bound": "upper",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "아직 팔거나 해지한 건 없어요",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "플래너: 그러면 실제로 인출하기로 결정하신 금액은 아직 없는 거네요?",
+          "가구주: 네, 아직 팔거나 해지한 건 없어요. 그냥 최악의 경우를 생각해 본 거죠."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "goal_priority_head",
+        "value": "당장 현금이 부족해지면 일부는 빼야 할 수도 있지",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 앞으로 어머니 돌봄비가 계속 나가면 투자해 놓은 돈도 조금씩 빼야 할지 모르겠어요.",
+          "가구주: 그렇다고 당장 현금이 부족해지면 어떡해. 일부는 빼야 할 수도 있지."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "가구주께서는 돌봄비로 현금이 부족해질 경우 투자자산 인출을 노후자금 보존보다 우선하시는 건가요? 최소한 유지하고 싶은 현금 수준이 있으신가요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "goal_priority_spouse",
+        "value": "그 돈은 웬만하면 안 건드렸으면 좋겠어요. 나중에 우리 노후자금도 있어야 하니까요.",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "배우자: 저는 그 돈은 웬만하면 안 건드렸으면 좋겠어요. 나중에 우리 노후자금도 있어야 하니까요.",
+          "배우자: 그리고 예금이랑 펀드는 다르잖아요. 중간에 빼면 손해 보는 것도 있을 테고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "배우자분께서는 투자자산을 노후자금으로 보존하는 것을 우선하시는데, 어떤 상황이라면 일부 인출을 받아들이실 수 있나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "goal_priority",
+        "value": "",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "플래너: 알겠습니다. 실제 인출 계획과 비상시에 사용할 수 있다고 생각하시는 금액은 구분해 두겠습니다."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "돌봄비 충당과 노후자금 보존 중 가구 차원에서 어느 쪽을 우선할지, 투자자산 인출 여부·순서(예금 먼저 또는 펀드 먼저)를 두 분이 함께 정해 주실 수 있나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "none"
+      }
+    ],
+    "missing_info": [
+      "펀드와 예금형 투자자산 각각의 금액 구성 및 만기·중도해지 조건(손실·수수료)",
+      "현재 현금성 자산(cash_assets) 규모",
+      "어머니 돌봄비의 월 금액, 비용 기준(공단 부담 전/후) 및 고객 가구 부담 몫",
+      "돌봄비 지출로 예상되는 월 현금흐름 부족액",
+      "가구 소득(가구주·배우자 급여) 및 월 지출",
+      "노후자금 목표 금액과 은퇴 시점",
+      "비상시 인출 기준(최소 유지 현금 수준)에 대한 가구 합의 여부"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgcZj9QPjXM9ZoPaUN1pb",
+    "prompt_version": "m4-v3",
+    "text_sha256": "d7f1798ebc66fdc56065123d3bd80287099b9da42902a52a2a20441840a37ff3",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-11-01T17:00:16+00:00"
+  }
+}

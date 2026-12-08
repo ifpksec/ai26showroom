@@ -1,0 +1,131 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>고객 D | 보증금 회수·주택매입 시뮬레이터</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#19283d;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1220px;margin:auto;padding:22px 16px 55px}.hero{background:#17263f;color:#fff;padding:25px;border-radius:16px;margin-bottom:16px}h1{font-size:25px;margin:0 0 8px}h2{font-size:17px;margin:0 0 14px}.hero p{color:#cbd5e4;font-size:13px;margin:0}.layout{display:grid;grid-template-columns:345px 1fr;gap:16px}.panel{background:#fff;border:1px solid #dce4ee;border-radius:15px;padding:18px;margin-bottom:16px}.field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0;font-size:13px}.field label{flex:1}.field input{width:120px;padding:9px;border:1px solid #c7d2e2;border-radius:8px;font:inherit}.range{width:100%;accent-color:#28528e}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.buttons button,.action{background:white;border:1px solid #a9bedb;color:#244a80;border-radius:7px;padding:8px 10px;cursor:pointer;font-weight:650}.buttons button.active,.action.primary{background:#28528e;color:#fff}.hint{font-size:12px;line-height:1.55;color:#66778c}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f1f5fa;border-radius:10px;padding:14px;min-width:0}.stat small{display:block;color:#52647b;font-size:12px}.stat strong{display:block;font-size:21px;margin-top:7px;overflow-wrap:anywhere}.note{border-left:3px solid #779bcb;background:#f5f8fc;padding:12px;line-height:1.65;font-size:13px;margin-top:12px}.warn{border-left-color:#c77c31;background:#fff8ee}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid #e4e9f1;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f3f6fa;color:#52647b}tr.selected{background:#eaf3ff}.sub{font-size:12px;color:#63758c;line-height:1.65}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.switch{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px}svg{width:100%;height:230px}.legend{font-size:12px;color:#50627c}.legend span{margin-right:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.foot{font-size:12px;color:#66778c;line-height:1.7}@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:550px){.cards{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:17px}}
+
+.result-hero{background:#eaf2fc;border:1px solid #c8dbf2;border-radius:13px;padding:19px;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.result-hero .kicker{font-size:12px;color:#48658a;font-weight:700}.result-hero strong{display:block;font-size:32px;color:#174d88;margin:5px 0}.result-hero .detail{font-size:12px;color:#526780}
+.result-section{margin-top:14px}.result-section h3{font-size:14px;color:#334d6d;margin:0 0 9px}.result-section .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.result-section .stat{background:#f6f8fc;border:1px solid #e5ebf3}.result-section .stat strong{font-size:19px}.result-section .stat small{line-height:1.5}
+@media(max-width:550px){.result-section .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.result-hero strong{font-size:27px}}
+</style></head><body><div class="wrap"><header class="hero"><h1>전세보증금 회수율별 주택매입 시뮬레이터</h1><p>2026년 은행대출 상환 → 2027~2033년 기숙사 → 2033년 말 결혼 → 맞벌이 월세 거주 → 부채 정리 후 남양우림 매입</p></header><div class="layout"><aside>
+<section class="panel"><h2>① 보증금 회수</h2><div class="field"><label for="rate">보증금 회수율 (%)</label><input id="rate" type="number" min="0" max="100" step="1" value="50"></div><input id="rateRange" class="range" type="range" min="0" max="100" step="1" value="50"><div class="buttons" id="rateButtons"></div><div class="field"><label for="depositTotal">전세보증금 총액 (만원)</label><input id="depositTotal" type="number" min="0" value="10000"></div><div class="field"><label for="recoveryYear">회수 연도 (1월 입금 가정)</label><input id="recoveryYear" type="number" min="2027" max="2070" step="1" value="2031"></div><p class="hint">회수율 0%에서는 회수 연도가 영향을 주지 않습니다. 회수금은 부모님 차입금에 우선 사용합니다.</p></section>
+<section class="panel"><h2>② 아파트 미래가치</h2><div class="buttons" id="growthButtons"></div><div class="field"><label for="growth">연 상승률 (%)</label><input id="growth" type="number" min="-10" max="20" step=".01" value="3.18"></div><div class="field"><label for="price2026">2026년 기준가격 (만원)</label><input id="price2026" type="number" min="0" value="17950"></div><p class="hint">경기 아파트 매매가격지수의 3년 3.18%, 5년 -1.40%, 7년 6.20% CAGR. 과거 추세를 연장한 시나리오이며 예측값이 아닙니다.</p></section>
+<section class="panel"><h2>③ 현금흐름</h2><div class="field"><label for="singleIncome">2027~33년 월 실수령 (만원)</label><input id="singleIncome" type="number" value="370"></div><div class="field"><label for="singleExpense">2027~33년 월 지출 (만원)</label><input id="singleExpense" type="number" value="250"></div><div class="field"><label for="spouseIncome">배우자 월 실수령 (만원)</label><input id="spouseIncome" type="number" value="250"></div><div class="field"><label for="marriedExpense">결혼 후 생활비 (만원)</label><input id="marriedExpense" type="number" value="300"></div><div class="field"><label for="rent">2026년 기준 월세 (만원)</label><input id="rent" type="number" value="45"></div><div class="field"><label for="rentGrowth">월세 연 상승률 (%)</label><input id="rentGrowth" type="number" value="2.33" step=".01"></div><p class="hint">남양읍 단독·다가구 원룸 월세 실거래 중앙값: 2023년 42만 원, 2026년 45만 원. 3년 연평균 변동률 약 2.33%를 단순 연장한 가정입니다. 2033년 52.9만 원, 결혼 후 첫해인 2034년 약 54.1만 원으로 매년 조정합니다.</p><div class="field"><label for="utilities">관리비·공과금 (만원)</label><input id="utilities" type="number" value="35"></div><div class="field"><label for="reserveMonthly">결혼 후 별도 예비적립 (만원/월)</label><input id="reserveMonthly" type="number" value="15"></div><div class="field"><label for="dormEnd">기숙사 퇴거 (연월)</label><input id="dormEnd" type="month" min="2027-01" max="2033-12" value="2033-12"></div><p class="hint">기본 5년에 2년 연장해 2033년 12월(결혼)까지 거주하는 가정입니다. 퇴거를 앞당기면 그때부터 월세·관리비(기숙사 관리비 20만 원 대신)를 내고 월세보증금도 그때 냅니다.</p></section>
+<section class="panel"><h2>④ 부채·초기자금</h2><div class="field"><label for="initialCash">2026년 현금·예금 (만원)</label><input id="initialCash" type="number" value="1800"></div><div class="field"><label for="bankDebt">2026년 상환 은행대출 (만원)</label><input id="bankDebt" type="number" value="1000"></div><div class="field"><label for="parentDebt">부모님 차입금 (만원)</label><input id="parentDebt" type="number" value="5000"></div><div class="field"><label for="parentPay">2034년 이후 월 상환상한 (만원)</label><input id="parentPay" type="number" value="100"></div><div class="field"><label for="parentInterest">부모님 차입금 연이율 (%)</label><input id="parentInterest" type="number" value="0" step=".1"></div><div class="field"><label for="emergency">비상예비금 목표 (만원)</label><input id="emergency" type="number" value="1500"></div><div class="field"><label for="wedding">2033년 결혼비용 (만원)</label><input id="wedding" type="number" value="5000"></div><div class="field"><label for="rentDeposit">2033년 월세보증금 (만원)</label><input id="rentDeposit" type="number" value="500"></div></section>
+<section class="panel"><h2>⑤ 주택담보대출</h2><div class="field"><label for="ltv">LTV 가정 (%)</label><input id="ltv" type="number" value="70" min="0" max="100"></div><div class="field"><label for="mortgageRate">주담대 연이율 (%)</label><input id="mortgageRate" type="number" value="5" step=".1"></div><div class="field"><label for="mortgageYears">대출기간 (년)</label><input id="mortgageYears" type="number" value="30"></div><div class="field"><label for="costs">매입 부대비용 (만원)</label><input id="costs" type="number" value="600"></div><div class="field"><label for="ownerCost">매입 후 월 유지비 (만원)</label><input id="ownerCost" type="number" value="25"></div><label class="switch"><input id="requireDebtFree" type="checkbox" checked>부모님 빚 완납 후 매입</label><p class="hint">주담대 승인은 별도입니다. 월 상환액과 매입 후 현금흐름을 계산하지만 DSR 심사 결과를 보장하지 않습니다.</p></section>
+</aside><main>
+<section class="panel"><h2>선택한 시나리오 결과</h2>
+<div class="result-hero"><div><span class="kicker">가장 빠른 주택 매입자금 충족 시점</span><strong id="purchase">—</strong><span class="detail">매월 말 자금 충족 여부 확인 · 실제 대출 승인과는 별개</span></div><div><span class="kicker">매입 후 예상 월 잔여현금</span><strong id="postCash">—</strong></div></div>
+<div class="result-section"><h3>① 보증금 회수와 부모님 빚</h3><div class="cards">
+<div class="stat"><small>보증금 회수액</small><strong id="recovered">—</strong></div>
+<div class="stat"><small>회수 직후 부모님 빚</small><strong id="debtAfter">—</strong></div>
+<div class="stat"><small>부모님 빚 완납 연도</small><strong id="debtFree">—</strong></div>
+</div></div>
+<div class="result-section"><h3>② 주택 매입에 필요한 돈</h3><div class="cards">
+<div class="stat"><small>예상 아파트 매매가격</small><strong id="price">—</strong></div>
+<div class="stat"><small>필요 자기자금</small><strong id="equity">—</strong></div>
+<div class="stat"><small>확보한 주택자금</small><strong id="housing">—</strong></div>
+</div></div>
+<div class="result-section"><h3>③ 매입 후 매달 갚을 돈</h3><div class="cards">
+<div class="stat"><small>주담대 예상 월 상환액</small><strong id="payment">—</strong></div><div class="stat"><small>매입 시 결혼 후 예비적립 누계</small><strong id="reserveAtBuy">—</strong></div>
+</div></div><div class="note" id="alert"></div><div class="actions"><button class="action primary" id="csv">연도별 계산 CSV 저장</button><button class="action" id="reset">기본값 복원</button></div></section>
+<section class="panel"><h2>회수율별 비교 (다른 조건 동일)</h2><div class="scroll"><table><thead><tr><th>회수율</th><th>회수금</th><th>부모님 빚 완납</th><th>매입자금 충족</th><th>예상 매매가격</th><th>주담대 월상환</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+<section class="panel"><h2>연도별 자금흐름</h2><p class="sub">각 연도 12월 말 잔액. 주택자금에는 결혼 후 돌려받을 월세보증금을 포함합니다. 매입 가능 여부는 매월 말 판단하며, 매입한 해부터는 필요 자기자금·부족/초과 대신 ‘매입 완료’로 표시합니다.</p><svg id="chart" viewBox="0 0 680 230" role="img" aria-label="주택자금과 필요 자기자금의 연도별 비교"></svg><div class="legend"><span><i class="dot" style="background:#2363a7"></i>주택자금</span><span><i class="dot" style="background:#d18a32"></i>필요 자기자금</span></div><div class="scroll"><table><thead><tr><th>연도</th><th>회수액</th><th>부모님 빚</th><th>비상예비금</th><th>월세/월(연평균)</th><th>주택자금</th><th>예상 집값</th><th>필요 자기자금</th><th>부족/초과</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
+<section class="panel"><h2>계산 원칙 및 주의사항</h2><p class="foot">① 2026년 은행대출 1,000만 원은 현금·예금 1,800만 원에서 한 번만 차감합니다. ② 비상예비금 1,500만 원은 주택구입에 사용하지 않습니다. ③ 결혼비용 5,000만 원과 월세보증금 500만 원을 2033년 말 차감합니다. ④ 회수금은 지정 연도 1월에만 유입되며 그 전에는 사용하지 않습니다. ⑤ 부모님 빚은 2033년까지 원금상환 유예, 2034년부터 월 최대 100만 원을 상환합니다. 이자율을 넣으면 유예 기간에도 이자가 원금에 붙습니다. ⑥ 부채 무이자이고 회수금이 매입 이전에 동일하게 들어오면 회수 연도만 달라도 최종 매입 연도가 같을 수 있습니다. 이것은 반드시 오류를 뜻하지 않습니다. ⑦ 전세보증금 총액은 1억 원 기준이며 입력값으로 바꿀 수 있습니다. 주식·청약·연금 자산은 제외합니다. 월세보증금은 매입 잔금일에 전액 반환받는다고 가정해 주택구입자금에 포함하며, 실제 반환 시점이 다르면 매입 가능 시점도 달라집니다. ⑧ 2026년 월세 45만 원에 연 2.33% 상승을 적용하며, 2034년부터 매입 전까지 월세 지출을 반영합니다. 매입 다음 달부터 월세·임차 관리비 대신 주담대 원리금·자가 유지비를 반영합니다. 관리비·공과금 35만 원은 물가상승을 적용하지 않은 고정 가정입니다. 연도별 실거래 중앙값의 차이는 동일 주택의 실제 임대료 상승률과 다를 수 있습니다. ⑨ 매입 가능 시점은 매월 말 기준이고 매입 다음 달부터 대출 상환을 시작합니다. 실제 주택담보대출 한도는 LTV뿐 아니라 DSR 등 심사·규제에 따라 달라집니다. 소득·지출·금리·주택가격 상승률은 가정입니다.</p></section>
+</main></div></div>
+<script>
+// 부동산 설계 시뮬레이터 계산 엔진 v2 (원본 로직 + 버그 수정)
+const DEFAULTS={rate:50,recoveryYear:2031,depositTotal:10000,growth:3.18,price2026:17950,singleIncome:370,singleExpense:250,spouseIncome:250,marriedExpense:300,rent:45,rentGrowth:2.33,utilities:35,dormFee:20,dormEnd:"2033-12",reserveMonthly:15,initialCash:1800,bankDebt:1000,parentDebt:5000,parentPay:100,parentInterest:0,emergency:1500,wedding:5000,rentDeposit:500,ltv:70,mortgageRate:5,mortgageYears:30,costs:600,ownerCost:25,requireDebtFree:true};
+function mortgage(principal,rate,years){if(principal<=0)return 0;const n=years*12,r=rate/1200;return r===0?principal/n:principal*r/(1-Math.pow(1+r,-n))}
+function simulate(a){
+ const errors=[],notes=[];
+ for(const [k,v] of Object.entries(a)){if(k==='requireDebtFree'||k==='dormEnd')continue;if(!Number.isFinite(v))errors.push(k+' 값이 유효하지 않습니다.');}
+ if(a.initialCash<a.bankDebt)errors.push('2026년 은행대출 상환 현금이 부족합니다.');
+ if(a.singleIncome<a.singleExpense)errors.push('기숙사 기간 월 지출이 소득을 초과합니다.');
+ if(a.price2026<=0||a.mortgageYears<=0||a.ltv<0||a.ltv>100||a.growth<=-100||a.parentInterest<0||a.mortgageRate<0||a.rentGrowth<=-100||a.parentPay<0||a.rentDeposit<0||a.wedding<0||a.emergency<0||a.depositTotal<0)errors.push('가격·금리·대출·지출 설정을 확인하세요.');
+ if(a.rate>0&&!(Number.isInteger(a.recoveryYear)&&a.recoveryYear>=2027&&a.recoveryYear<=2070))errors.push('회수 연도는 2027~2070 사이의 정수로 입력하세요.');
+ const de=/^(\d{4})-(\d{2})$/.exec(a.dormEnd||'2033-12');const dormEndIdx=de?(+de[1])*12+(+de[2]-1):2033*12+11;
+ if(dormEndIdx>2033*12+11)errors.push('기숙사 퇴거는 2033년 12월(결혼) 이전이어야 합니다.');
+ let cash=a.initialCash-a.bankDebt,emergency=Math.min(Math.max(cash,0),a.emergency),house=cash-emergency,debt=a.parentDebt,extraReserve=0,debtFree=debt<=0?2026:null,first=null,rows=[],recoveryAfterDebt=null,negativeWedding=false,firstDeficit=null,deficitMonths=0;
+ let owned=false,loanBalance=0,loanPayment=0,loanMonths=0,depositHeld=0,depositPaid=false;const path=[];
+ const totalRecovery=a.depositTotal*a.rate/100;
+ for(let year=2027;year<=2070;year++){
+  let recoveredYear=0,principalPaid=0,interestPaid=0,annualRent=0,annualMortgage=0;
+  for(let month=1;month<=12;month++){
+   const idx=year*12+month-1;
+   if(year===a.recoveryYear&&month===1&&totalRecovery>0){recoveredYear=totalRecovery;const paid=Math.min(debt,totalRecovery);debt-=paid;principalPaid+=paid;house+=totalRecovery-paid;recoveryAfterDebt=debt;if(debt<1e-8&&debtFree===null)debtFree=year;}
+   const pre=year<=2033,inDorm=idx<=dormEndIdx;
+   const income=pre?a.singleIncome:a.singleIncome+a.spouseIncome;
+   // 기숙사 퇴거 후(결혼 전)에는 월세 + 관리비·공과금을 내고 기숙사 관리비(지출에 포함된 20)는 빠진다
+   if(pre&&!inDorm&&!depositPaid){house-=a.rentDeposit;depositHeld=a.rentDeposit;depositPaid=true;}
+   const rentNow=a.rent*Math.pow(1+a.rentGrowth/100,year-2026);
+   const rent=(!owned&&(!pre||!inDorm))?rentNow:0;
+   const expenses=pre?a.singleExpense+(inDorm?0:rent+a.utilities-a.dormFee):a.marriedExpense+(owned?a.ownerCost:a.utilities)+rent;
+   annualRent+=rent;
+   let surplus=income-expenses;
+   if(owned&&loanMonths>0){const interest=loanBalance*a.mortgageRate/1200,paid=Math.min(loanPayment,loanBalance+interest);const principal=Math.max(0,paid-interest);loanBalance=Math.max(0,loanBalance-principal);loanMonths--;surplus-=paid;annualMortgage+=paid;}
+   if(debt>0&&a.parentInterest>0&&pre){ // 거치 기간에도 이자는 원금에 붙는다
+     const intr=debt*a.parentInterest/1200;debt+=intr;notes.push('2033년까지 원금 거치 기간의 부모님 차입금 이자는 원금에 더해집니다.');}
+   if(!pre){const reserve=Math.min(a.reserveMonthly,Math.max(0,surplus));surplus-=reserve;extraReserve+=reserve;
+    if(debt>0){const interest=debt*a.parentInterest/1200;const pay=Math.min(Math.max(0,surplus),a.parentPay);const actualInterest=Math.min(pay,interest);interestPaid+=actualInterest;surplus-=actualInterest;
+     if(actualInterest<interest-1e-8){debt+=interest-actualInterest;notes.push('갚지 못한 부모님 차입금 이자는 원금에 더해집니다.');}
+     const principal=Math.min(debt,Math.max(0,pay-actualInterest));debt-=principal;principalPaid+=principal;surplus-=principal;
+     if(debt<1e-8){debt=0;if(debtFree===null)debtFree=year;}
+    }
+   }
+   if(surplus<-1e-8){deficitMonths++;if(!firstDeficit)firstDeficit=year+'년 '+month+'월';surplus=0;}
+   const topUp=Math.min(surplus,Math.max(0,a.emergency-emergency));emergency+=topUp;surplus-=topUp;
+   house+=surplus;
+   if(year===2033&&month===12){house-=a.wedding+(depositPaid?0:a.rentDeposit);if(!depositPaid){depositHeld=a.rentDeposit;depositPaid=true;}if(house<-1e-8)negativeWedding=true;}
+   if(pre&&!inDorm&&house<-1e-8&&!negativeWedding){negativeWedding=true;}
+   if(!owned&&year>=2034&&!negativeWedding&&firstDeficit===null&&errors.length===0){
+    const price=a.price2026*Math.pow(1+a.growth/100,year-2026+(month-12)/12);
+    const need=price*(1-a.ltv/100)+a.costs,loan=price*a.ltv/100,payment=mortgage(loan,a.mortgageRate,a.mortgageYears);
+    const postCash=a.singleIncome+a.spouseIncome-a.marriedExpense-a.ownerCost-a.reserveMonthly-payment-(debt>0?Math.min(a.parentPay,debt+debt*a.parentInterest/1200):0);
+    const available=house+depositHeld;
+    if(available>=need-1e-8&&(!a.requireDebtFree||debt<1e-8)&&postCash>=-1e-8){
+     first={year,month,price,need,loan,payment,postCash,house:available,debt};
+     house=available-need;depositHeld=0;owned=true;loanBalance=loan;loanPayment=payment;loanMonths=Math.round(a.mortgageYears*12);
+    }
+   }
+   path.push({y:year,m:month,fund:house+depositHeld,owned,need:a.price2026*Math.pow(1+a.growth/100,year-2026+(month-12)/12)*(1-a.ltv/100)+a.costs});
+  }
+  const price=a.price2026*Math.pow(1+a.growth/100,year-2026),need=price*(1-a.ltv/100)+a.costs;
+  const payment=owned?loanPayment:mortgage(price*a.ltv/100,a.mortgageRate,a.mortgageYears);
+  rows.push({year,recoveredYear,principalPaid,interestPaid,debt,emergency,extraReserve,house,price,need,gap:house+depositHeld-need,payment,rent:annualRent/12,mortgagePaid:annualMortgage,owned,boughtThisYear:!!first&&first.year===year,loanBalance,depositHeld});
+ }
+ if(firstDeficit)errors.push(firstDeficit+'부터 '+deficitMonths+'개월 동안 현금흐름이 적자입니다. 지출이나 소득 가정을 확인하세요.');
+ if(negativeWedding)errors.push('결혼비용·월세보증금(또는 기숙사 퇴거 후 월세)을 마련하지 못합니다. 현재 설정에서 매입 시점을 산출하지 않습니다.');
+ return {first:errors.length?null:first,path,rows,debtFree,recovered:totalRecovery,debtAfter:recoveryAfterDebt,errors:[...new Set(errors)],notes:[...new Set(notes)],extraReserve};
+}
+
+const defaults=DEFAULTS;
+const $=id=>document.getElementById(id), keys=Object.keys(defaults), fmt=n=>Math.round(n).toLocaleString('ko-KR')+'만 원', rateList=[0,30,50,70,100],growthList=[[-1.4,'5년 -1.40%'],[3.18,'3년 +3.18%'],[6.2,'7년 +6.20%']];
+const hidden=new Set(['dormFee']);
+function read(){const a={...defaults};for(const k of keys){if(hidden.has(k))continue;const el=$(k);if(!el)continue;a[k]=k==='requireDebtFree'?el.checked:(k==='dormEnd'?el.value:Number(el.value));}return a}
+function render(){const a=read();$('rateRange').value=a.rate;$('rateButtons').innerHTML=rateList.map(v=>`<button class="${v===a.rate?'active':''}" data-rate="${v}">${v}%</button>`).join('');$('growthButtons').innerHTML=growthList.map(([v,l])=>`<button class="${Math.abs(v-a.growth)<.015?'active':''}" data-growth="${v}">${l}</button>`).join('');
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{$('rate').value=b.dataset.rate;render()});document.querySelectorAll('[data-growth]').forEach(b=>b.onclick=()=>{$('growth').value=b.dataset.growth;render()});
+const r=simulate(a),f=r.first,set=(id,v)=>$(id).textContent=v;
+set('recovered',fmt(r.recovered));set('debtAfter',a.rate===0?'회수 없음':r.debtAfter===null?'미회수':fmt(r.debtAfter));set('debtFree',r.debtFree?r.debtFree+'년':'2070년까지 미완납');set('purchase',f?f.year+'년 '+f.month+'월':'조건 미충족');set('price',f?fmt(f.price):'—');set('equity',f?fmt(f.need):'—');set('housing',f?fmt(f.house):'—');set('payment',f?fmt(f.payment)+'/월':'—');set('postCash',f?fmt(f.postCash)+'/월':'—');
+const buyRow=f?r.rows.find(z=>z.year===f.year):null;set('reserveAtBuy',f?fmt(Math.max(0,(f.year-2034)*12+f.month)*a.reserveMonthly):'—');
+let msg=r.errors.length?'⚠ '+r.errors.join(' '):f?`${f.year}년 ${f.month}월 말 기준 확보 주택자금(월세보증금 반환 포함) ${fmt(f.house)}, 필요 자기자금 ${fmt(f.need)}. 매입 다음 달부터 월세 대신 주담대·자가 유지비를 적용합니다. 주담대 승인은 별도입니다.`:'2070년까지 자금·부채·월 상환여력 조건을 동시에 충족하지 못합니다.';
+if(r.notes.length)msg+=' '+r.notes.join(' ');
+if(a.rate>0&&a.recoveryYear>2033)msg+=' 보증금 회수 전에는 해당 회수금을 사용할 수 없습니다.';
+if(a.rate===0)msg+=' 회수율 0%이므로 회수 연도를 바꿔도 결과는 같습니다.';
+$('alert').textContent=msg;$('alert').classList.toggle('warn',r.errors.length>0);
+$('compare').innerHTML=rateList.map(v=>{const z=simulate({...a,rate:v}),q=z.first;return `<tr class="${v===a.rate?'selected':''}"><td>${v}%</td><td>${fmt(z.recovered)}</td><td>${z.debtFree?z.debtFree+'년':'미완납'}</td><td>${q?q.year+'년 '+q.month+'월':'미충족'}</td><td>${q?fmt(q.price):'—'}</td><td>${q?fmt(q.payment):'—'}</td></tr>`}).join('');
+let end=f?Math.min(2070,f.year+2):2047,visible=r.rows.filter(z=>z.year<=end);
+$('timeline').innerHTML=visible.map(z=>{const done=f&&z.year>=f.year;const fund=z.house+z.depositHeld;return `<tr class="${f&&z.year===f.year?'selected':''}"><td>${z.year}</td><td>${fmt(z.recoveredYear)}</td><td>${fmt(z.debt)}</td><td>${fmt(z.emergency)}</td><td>${z.rent?z.rent.toFixed(1)+"만 원":"—"}</td><td>${done?fmt(fund)+' (매입 후 잔액)':fmt(fund)}</td><td>${fmt(z.price)}</td><td>${done?'매입 완료':fmt(z.need)}</td><td>${done?(z.year===f.year?f.month+'월 매입':'—'):fmt(z.gap)}</td></tr>`}).join('');draw(visible,f);window.currentRows=r.rows;
+}
+function draw(rows,f){const svg=$('chart');if(!rows.length)return;
+ let pts=rows.filter(z=>!f||z.year<f.year).map(z=>({x:z.year,house:z.house+z.depositHeld,need:z.need}));
+ if(f)pts.push({x:f.year+(f.month-12)/12,house:f.house,need:f.need});
+ if(!pts.length)return;
+ const W=680,H=230,left=66,right=12,top=15,bottom=30,max=Math.max(1,...pts.flatMap(z=>[Math.max(0,z.house),z.need]))*1.1,lo=Math.floor(pts[0].x),hi=Math.ceil(pts[pts.length-1].x),x=yr=>left+(yr-lo)/Math.max(1,hi-lo)*(W-left-right),y=v=>H-bottom-Math.max(0,v)/max*(H-top-bottom);let out='';
+ for(let i=0;i<=4;i++){let v=max*i/4,yy=y(v);out+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e4eaf2"/><text x="${left-7}" y="${yy+4}" text-anchor="end" font-size="11" fill="#718096">${Math.round(v).toLocaleString()}</text>`}
+ for(let i=0;i<=4;i++){let yr=Math.round(lo+(hi-lo)*i/4);out+=`<text x="${x(yr)}" y="${H-9}" text-anchor="middle" font-size="11" fill="#718096">${yr}</text>`}
+ for(const [key,col] of [['house','#2363a7'],['need','#d18a32']])out+=`<polyline fill="none" stroke="${col}" stroke-width="3" points="${pts.map(z=>`${x(z.x)},${y(z[key])}`).join(' ')}"/>`;
+ if(f){const p=pts[pts.length-1];out+=`<circle cx="${x(p.x)}" cy="${y(p.house)}" r="5" fill="#2363a7"/><text x="${x(p.x)-6}" y="${y(p.house)-9}" text-anchor="end" font-size="11" fill="#2363a7">${f.year}.${f.month} 매입</text>`}
+ svg.innerHTML=out}
+keys.forEach(k=>{const el=$(k);if(el)el.addEventListener(k==='requireDebtFree'?'change':'input',render)});$('rateRange').addEventListener('input',e=>{$('rate').value=e.target.value;render()});$('reset').onclick=()=>{keys.forEach(k=>{const el=$(k);if(!el)return;if(k==='requireDebtFree')el.checked=defaults[k];else el.value=defaults[k]});render()};
+$('csv').onclick=()=>{let lines=[['연도','회수금(만원)','부모님상환원금(만원)','부모님이자(만원)','부모님부채(만원)','비상예비금(만원)','결혼후예비적립누계(만원)','월세(만원/월)','주택자금(보증금포함,만원)','예상매매가(만원)','필요자기자금(만원)','자금차액(만원)','주담대월상환(만원)','주담대연간납부(만원)','주담대잔액(만원)','자가보유(1/0)'].join(',')];window.currentRows.forEach(z=>lines.push([String(z.year),...[z.recoveredYear,z.principalPaid,z.interestPaid,z.debt,z.emergency,z.extraReserve,z.rent,z.house+z.depositHeld,z.price,z.need,z.gap,z.payment,z.mortgagePaid,z.loanBalance].map(v=>Number(v).toFixed(2)),z.owned?'1':'0'].join(',')));const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='전세보증금_연도별_현금흐름.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+</script></body></html>

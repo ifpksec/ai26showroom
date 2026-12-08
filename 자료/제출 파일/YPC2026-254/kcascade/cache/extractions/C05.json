@@ -1,0 +1,93 @@
+{
+  "consultation_id": "C05",
+  "extraction": {
+    "items": [
+      {
+        "field": "retirement_age_head",
+        "value": "60",
+        "unit": "세",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 지난번에 60세에 은퇴한다고 했는데, 회사에서 62세까지 재고용이 될 수도 있다고 하네요.",
+          "가구주: 아직 확정은 아니고 내년에 공지가 나온대요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "62세까지 재고용이 되면 그때까지 일하실 계획이신가요? 재고용이 안 되면 은퇴 시점은 60세 그대로인가요?",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "내년",
+        "change_type": "미정",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "reemployment_until_62",
+        "value": "62",
+        "unit": "세",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 지난번에 60세에 은퇴한다고 했는데, 회사에서 62세까지 재고용이 될 수도 있다고 하네요.",
+          "가구주: 아직 확정은 아니고 내년에 공지가 나온대요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "재고용 제도 공지는 내년 언제쯤 나오나요? 재고용 시 급여 수준(세전·세후)과 근무 조건은 어떻게 될 것으로 들으셨나요?",
+        "bound": "upper",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "내년",
+        "change_type": "미정",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "sibling_contribution",
+        "value": "40",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "가구주: 그리고 누나가 보태는 거, 지난번엔 일 년에 480이라고 했잖아요. 어제 다시 통화하니까 매달 40만 원씩 보내겠다고 하더라고요.",
+          "가구주: 누나는 그렇게 말했는데 매형 동의는 아직 못 받았대요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누나분의 매달 40만 원 지원이 지난번 말씀하신 일 년 480만 원을 대체하는 것인가요? 매형 동의는 언제쯤 확인될 수 있고, 언제부터 언제까지 보내주시는 건가요?",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "미정",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      }
+    ],
+    "missing_info": [
+      "재고용 시 급여 수준(세전/세후) 및 근무 형태",
+      "재고용 여부 공지의 구체적 시점",
+      "누나 지원금 시작 시점 및 종료 시점(sibling_contribution_end)",
+      "매형 동의 여부 확인 결과 및 동의하지 않을 경우의 지원 금액",
+      "가구주·배우자 현재 소득(세전/세후)",
+      "현금성 자산, 주택담보대출 잔액·금리·잔여기간",
+      "어머니 장기요양 등급, 돌봄 방식 및 비용(공단 부담 전후 구분)"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatK9hY5S9TXAJ52c5Jj",
+    "prompt_version": "m4-v3",
+    "text_sha256": "82ab2449a02d2377736c560d2b77dce3009c167e9c98bc725cdf4d19da1638c3",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:42:41+00:00"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "consultation_id": "H01",
+  "extraction": {
+    "items": [
+      {
+        "field": "care_mode",
+        "value": "어머님 집에서 계속 지내시는 걸로",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "플래너: 어머님 집에서 계속 지내시는 걸로 생각하고 계신 거죠?",
+          "가구주: 네. 어머니가 집을 떠나는 건 싫다고 하셔서 일단 집 안부터 좀 손보려고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "'일단' 집에서 지내시는 것으로 하셨는데, 재가 돌봄을 가구 전체의 결정으로 보고 계획을 세워도 될까요? 시설 이용을 다시 검토할 조건(예: 상태 악화)이 있으신가요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "care_mode_preference_mother",
+        "value": "집을 떠나는 건 싫다",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 네. 어머니가 집을 떠나는 건 싫다고 하셔서 일단 집 안부터 좀 손보려고요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님께서 직접 집에서 계속 지내고 싶다고 말씀하신 내용을 다음 상담 때 어머님께 직접 확인할 수 있을까요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "care_safety_concern_spouse",
+        "value": "화장실이랑 현관 쪽이 걱정돼요. 미끄럼 방지하고 손잡이도 달아야 할 것 같아요.",
+        "unit": "text",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "배우자: 화장실이랑 현관 쪽이 걱정돼요. 미끄럼 방지하고 손잡이도 달아야 할 것 같아요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "화장실·현관 외에 어머님 안전이 걱정되는 곳이 더 있나요? 미끄럼 방지와 손잡이 설치가 꼭 필요한 공사인지 업체 방문 후 확인해 주시겠어요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "200",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "unknown",
+        "evidence": [
+          "배우자: 업체 견적은 받아놨어요. 한 200만 원쯤 생각하고 있어요.",
+          "배우자: 아, 견적 받았다는 건 제가 잘못 말했네요. 업체에 사진만 보내놨어요. 200만 원은 인터넷에서 본 가격이에요."
+        ],
+        "status": "conflicting",
+        "follow_up_question": "주택 개보수 공사비 200만 원은 업체 견적이 아니라 인터넷 가격이라고 정정하셨는데, 업체 실제 견적이 나오면 금액과 공사 항목을 알려주시겠어요?",
+        "bound": "approx",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "other",
+        "value": "150",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 저는 150만 원까지만 썼으면 좋겠어요. 지금 현금도 넉넉한 편이 아니라서요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "upper",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "other",
+        "value": "150",
+        "unit": "만원",
+        "period": "one_time",
+        "tax_basis": "na",
+        "scope": "household",
+        "evidence": [
+          "가구주: 그럼 150만 원 안에서 되는 것부터 하고, 나머지는 견적 나오면 다시 생각하죠.",
+          "플래너: 네, 업체 견적이 나오는 대로 실제 필요한 공사와 비용을 구분해서 다시 확인하겠습니다."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "주택 개보수를 우선 150만 원 안에서 진행하는 것에 배우자분도 동의하시나요? 견적이 150만 원을 넘으면 나머지 공사는 어떻게 하실 계획인가요?",
+        "bound": "upper",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "견적 나오면",
+        "change_type": "미정",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "min_liquidity_preference",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "individual",
+        "evidence": [
+          "가구주: 저는 150만 원까지만 썼으면 좋겠어요. 지금 현금도 넉넉한 편이 아니라서요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "현금이 넉넉하지 않다고 하셨는데, 현재 보유 현금은 얼마이고 비상자금으로 최소 얼마는 남겨두고 싶으신가요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      }
+    ],
+    "missing_info": [
+      "주택 개보수 업체 실제 견적 금액과 공사 항목",
+      "현재 보유 현금(cash_assets) 규모",
+      "어머니 장기요양등급 및 복지용구·주택개조 관련 공적 지원 적용 여부",
+      "개보수 공사비 부담 주체(고객 가구·누나·어머니 분담 여부)",
+      "어머니 본인의 재가 돌봄 의사 직접 확인",
+      "재가 돌봄 시 월 돌봄 비용(본인부담 기준 여부 포함)",
+      "개보수 예산 150만 원 상한에 대한 배우자 동의 여부"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgcZbyzu3Z8oQ7iM9kNgY",
+    "prompt_version": "m4-v3",
+    "text_sha256": "ab70824b26cbf6dcd5f954013165230ab076f511dcfea7dbf51eb6a51de93eba",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-11-01T16:58:42+00:00"
+  }
+}

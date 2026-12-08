@@ -1,0 +1,1707 @@
+{
+  "thresholds": {
+    "36개월": {
+      "value": 306,
+      "capped": false,
+      "method": "binary",
+      "evaluations": 23,
+      "start": "2026-11",
+      "duration": 36,
+      "growth": 0.03,
+      "basis": "돌봄 시작연도 월 순돌봄비(만원), 이후 매년 1월 상승률만큼 증가. 가족 분담액과 무관",
+      "check_value_feasible": true,
+      "check_value_plus_1_feasible": false,
+      "first_violation_month_at_value_plus_1": "2029-04",
+      "events_at_value_plus_1": [
+        {
+          "month": "2029-04",
+          "goal": "liquidity",
+          "detail": "월말 현금 3066 < 최소유동성 3082"
+        }
+      ]
+    },
+    "60개월": {
+      "value": 287,
+      "capped": false,
+      "method": "binary",
+      "evaluations": 23,
+      "start": "2026-11",
+      "duration": 60,
+      "growth": 0.03,
+      "basis": "돌봄 시작연도 월 순돌봄비(만원), 이후 매년 1월 상승률만큼 증가. 가족 분담액과 무관",
+      "check_value_feasible": true,
+      "check_value_plus_1_feasible": false,
+      "first_violation_month_at_value_plus_1": "2031-07",
+      "events_at_value_plus_1": [
+        {
+          "month": "2031-07",
+          "goal": "liquidity",
+          "detail": "월말 현금 3320 < 최소유동성 3334"
+        }
+      ]
+    },
+    "120개월": {
+      "value": 287,
+      "capped": false,
+      "method": "binary",
+      "evaluations": 23,
+      "start": "2026-11",
+      "duration": 120,
+      "growth": 0.03,
+      "basis": "돌봄 시작연도 월 순돌봄비(만원), 이후 매년 1월 상승률만큼 증가. 가족 분담액과 무관",
+      "check_value_feasible": true,
+      "check_value_plus_1_feasible": false,
+      "first_violation_month_at_value_plus_1": "2031-07",
+      "events_at_value_plus_1": [
+        {
+          "month": "2031-07",
+          "goal": "liquidity",
+          "detail": "월말 현금 3320 < 최소유동성 3334"
+        }
+      ]
+    },
+    "무기한": {
+      "value": 202,
+      "capped": false,
+      "method": "binary",
+      "evaluations": 21,
+      "start": "2026-11",
+      "duration": null,
+      "growth": 0.03,
+      "basis": "돌봄 시작연도 월 순돌봄비(만원), 이후 매년 1월 상승률만큼 증가. 가족 분담액과 무관",
+      "check_value_feasible": true,
+      "check_value_plus_1_feasible": false,
+      "first_violation_month_at_value_plus_1": "2041-12",
+      "events_at_value_plus_1": [
+        {
+          "month": "2041-12",
+          "goal": "liquidity",
+          "detail": "월말 현금 2530 < 최소유동성 2706"
+        },
+        {
+          "month": "2041-12",
+          "goal": "retirement_gap",
+          "detail": "가구주 은퇴 후 국민연금 개시 전후 소득공백 구간 최소유동성 미달"
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "home": {
+      "max_affordable_care_months": {
+        "value": 182,
+        "censored": true,
+        "method": "direct",
+        "start": "2026-11",
+        "horizon_months": 182,
+        "label": "분석기간 내 실패 없음(≥182개월, censored)",
+        "note": "분석기간(2041-12) 끝까지 실패가 없다는 우측 절단(censored) 결과 — 최대 지속기간이 182개월이라는 뜻이 아니다",
+        "long_term_reference_months": 366,
+        "long_term_depletion_month": "2057-05",
+        "long_term_reference_note": "장기 보조계산(배우자 90세, 돌봄이 2041 이후에도 계속) 참고: 2057-05 자금 고갈 → 돌봄 시작 후 약 366개월"
+      },
+      "by_duration": {
+        "36개월": {
+          "judge": {
+            "threshold": 306,
+            "net_burden_first_month": 110.8942,
+            "gross_burden_first_month": 110.8942,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "home",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 36
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "home",
+              "in_care": true,
+              "service_cost": 227.628,
+              "covered": 227.628,
+              "over_limit": 0.0,
+              "copay": 34.1442,
+              "uncovered": 76.75,
+              "gross_burden": 110.8942,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 110.8942
+            },
+            "care_total_net_in_sim": 4215.983458194,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_home_monthly_limit_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 47232.114682171654,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 47232.114682171654
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 57416.131777161245
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 67504.69011518284
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 56650.820978694
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 47232.114682171654,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 52998.029384115565,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 54003.08180613615,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "60개월": {
+          "judge": {
+            "threshold": 287,
+            "net_burden_first_month": 110.8942,
+            "gross_burden_first_month": 110.8942,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "home",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 60
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "home",
+              "in_care": true,
+              "service_cost": 227.628,
+              "covered": 227.628,
+              "over_limit": 0.0,
+              "copay": 34.1442,
+              "uncovered": 76.75,
+              "gross_burden": 110.8942,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 110.8942
+            },
+            "care_total_net_in_sim": 7241.6541305980145,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_home_monthly_limit_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 44365.77856016274,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 44365.77856016274
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 54622.87324653037
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 64711.659202495895
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 53855.80144786567
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 44365.77856016274,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 50131.69326210665,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 51136.745684127236,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "120개월": {
+          "judge": {
+            "threshold": 287,
+            "net_burden_first_month": 110.8942,
+            "gross_burden_first_month": 110.8942,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "home",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 120
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "home",
+              "in_care": true,
+              "service_cost": 227.628,
+              "covered": 227.628,
+              "over_limit": 0.0,
+              "copay": 34.1442,
+              "uncovered": 76.75,
+              "gross_burden": 110.8942,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 110.8942
+            },
+            "care_total_net_in_sim": 15636.7160192478,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_home_monthly_limit_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 36796.40892280494,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 36796.40892280494
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 47201.17003294383
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 57400.80107552018
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 46422.578090080046
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 36796.40892280494,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 42562.32362474885,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 43567.37604676944,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "무기한": {
+          "judge": {
+            "threshold": 202,
+            "net_burden_first_month": 110.8942,
+            "gross_burden_first_month": 110.8942,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "home",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": null
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "home",
+              "in_care": true,
+              "service_cost": 227.628,
+              "covered": 227.628,
+              "over_limit": 0.0,
+              "copay": 34.1442,
+              "uncovered": 76.75,
+              "gross_burden": 110.8942,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 110.8942
+            },
+            "care_total_net_in_sim": 25714.43271948351,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_home_monthly_limit_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 28537.022600368495,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 28537.022600368495
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 38971.88022650068
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 49277.68696145263
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 38191.43008759065
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 28537.022600368495,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": 46254.233297584775,
+                "surplus": -17717.21069721628,
+                "ok": false,
+                "nominal_gap_total": 68385.35853510117,
+                "depletion_month": "2057-05",
+                "spouse_age_at_depletion": 80
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": 55757.12807360914,
+                "surplus": -27220.10547324065,
+                "ok": false,
+                "nominal_gap_total": 89697.73911001747,
+                "depletion_month": "2057-05",
+                "spouse_age_at_depletion": 80
+              }
+            ]
+          }
+        }
+      }
+    },
+    "facility": {
+      "max_affordable_care_months": {
+        "value": 182,
+        "censored": true,
+        "method": "direct",
+        "start": "2026-11",
+        "horizon_months": 182,
+        "label": "분석기간 내 실패 없음(≥182개월, censored)",
+        "note": "분석기간(2041-12) 끝까지 실패가 없다는 우측 절단(censored) 결과 — 최대 지속기간이 182개월이라는 뜻이 아니다",
+        "long_term_reference_months": 399,
+        "long_term_depletion_month": "2060-02",
+        "long_term_reference_note": "장기 보조계산(배우자 90세, 돌봄이 2041 이후에도 계속) 참고: 2060-02 자금 고갈 → 돌봄 시작 후 약 399개월"
+      },
+      "by_duration": {
+        "36개월": {
+          "judge": {
+            "threshold": 306,
+            "net_burden_first_month": 101.804,
+            "gross_burden_first_month": 101.804,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "facility",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 36
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "facility",
+              "in_care": true,
+              "service_cost": 259.02,
+              "covered": 259.02,
+              "over_limit": 0.0,
+              "copay": 51.804,
+              "uncovered": 50.0,
+              "gross_burden": 101.804,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 101.804
+            },
+            "care_total_net_in_sim": 3899.5508749344,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_facility_daily_cost_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              },
+              {
+                "key": "ltc_facility_eligible_grades",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 47658.72245286219,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 47658.72245286219
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 57834.034281211
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 67922.59261923264
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 57068.72348274378
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 47658.72245286219,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 53424.6371548061,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 54429.689576826684,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "60개월": {
+          "judge": {
+            "threshold": 287,
+            "net_burden_first_month": 101.804,
+            "gross_burden_first_month": 101.804,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "facility",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 60
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "facility",
+              "in_care": true,
+              "service_cost": 259.02,
+              "covered": 259.02,
+              "over_limit": 0.0,
+              "copay": 51.804,
+              "uncovered": 50.0,
+              "gross_burden": 101.804,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 101.804
+            },
+            "care_total_net_in_sim": 6696.813701204797,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_facility_daily_cost_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              },
+              {
+                "key": "ltc_facility_eligible_grades",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 45087.53560678539,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 45087.53560678539
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 55325.7299640028
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 65414.28830202441
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 54560.41916553555
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 45087.53560678539,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 50853.45030872931,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 51858.50273074989,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "120개월": {
+          "judge": {
+            "threshold": 287,
+            "net_burden_first_month": 101.804,
+            "gross_burden_first_month": 101.804,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "facility",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": 120
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "facility",
+              "in_care": true,
+              "service_cost": 259.02,
+              "covered": 259.02,
+              "over_limit": 0.0,
+              "copay": 51.804,
+              "uncovered": 50.0,
+              "gross_burden": 101.804,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 101.804
+            },
+            "care_total_net_in_sim": 14462.515023547228,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_facility_daily_cost_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              },
+              {
+                "key": "ltc_facility_eligible_grades",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 38287.713459108345,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 38287.713459108345
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 48671.16888596718
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 58834.92388399459
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 47893.61689357532
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 38287.713459108345,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": -5765.914701943915,
+                "surplus": 44053.62816105226,
+                "ok": true,
+                "nominal_gap_total": -8385.684912638337,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": -6770.967123964497,
+                "surplus": 45058.68058307284,
+                "ok": true,
+                "nominal_gap_total": -10638.23781404909,
+                "depletion_month": null,
+                "spouse_age_at_depletion": null
+              }
+            ]
+          }
+        },
+        "무기한": {
+          "judge": {
+            "threshold": 202,
+            "net_burden_first_month": 101.804,
+            "gross_burden_first_month": 101.804,
+            "contributions_used_first_month": 0.0,
+            "within_threshold_first_month": true,
+            "goals_met": true,
+            "verdict": "충족",
+            "first_violation_month": null,
+            "events": [],
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "conditional_on_assumptions": false,
+            "consistency_note": null
+          },
+          "transmission": {
+            "scenario": {
+              "mode": "facility",
+              "grade": 2,
+              "start": "2026-11",
+              "duration": null
+            },
+            "care_first_month": {
+              "month": "2026-11",
+              "mode": "facility",
+              "in_care": true,
+              "service_cost": 259.02,
+              "covered": 259.02,
+              "over_limit": 0.0,
+              "copay": 51.804,
+              "uncovered": 50.0,
+              "gross_burden": 101.804,
+              "mother": 0.0,
+              "sibling": 0.0,
+              "contributions_used": 0.0,
+              "net": 101.804
+            },
+            "care_total_net_in_sim": 23782.5275099442,
+            "excluded_contributions": [
+              {
+                "id": "mother",
+                "who": "어머니(연금)",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              },
+              {
+                "id": "sibling",
+                "who": "누나",
+                "monthly": null,
+                "status": "needs_confirmation",
+                "approved": false
+              }
+            ],
+            "policy_basis": [
+              {
+                "key": "ltc_copay_rate",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/법령/노인장기요양보험법"
+              },
+              {
+                "key": "ltc_facility_daily_cost_2026",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              },
+              {
+                "key": "ltc_facility_eligible_grades",
+                "status": "needs_confirmation",
+                "source_url": "https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"
+              }
+            ],
+            "baseline": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "shock": {
+              "goals_met": true,
+              "first_violation_month": null,
+              "events": []
+            },
+            "education": {
+              "edu_fund_shortfall_base": 0.0,
+              "edu_fund_shortfall_shock": 0.0,
+              "education_ok_base": true,
+              "education_ok_shock": true
+            },
+            "retirement": {
+              "assets_base": 51380.572477213966,
+              "assets_shock": 30847.40857429463,
+              "shortfall_base": 0.0,
+              "shortfall_shock": 0.0
+            },
+            "first_drawdown": {
+              "base": "2026-11",
+              "shock": "2026-11"
+            },
+            "retire_timing": [
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 30847.40857429463
+              },
+              {
+                "head_retire_age": 61,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 41262.607814638264
+              },
+              {
+                "head_retire_age": 62,
+                "spouse_retire_age": 60,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 51538.31088922736
+              },
+              {
+                "head_retire_age": 60,
+                "spouse_retire_age": 62,
+                "baseline_goals_met": true,
+                "shock_goals_met": true,
+                "shock_first_violation_month": null,
+                "shock_retirement_assets": 40483.01278326921
+              }
+            ]
+          },
+          "long_term": {
+            "as_of": "2041-12",
+            "available_assets": 30847.40857429463,
+            "assumptions": {
+              "return": 0.03,
+              "inflation": 0.02,
+              "monthly_living_at_as_of": 428.6275365472963,
+              "retirement_living": {
+                "monthly": 298.1,
+                "price_year": 2024,
+                "covers": [
+                  "consumption",
+                  "insurance"
+                ],
+                "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+              },
+              "both_alive": true
+            },
+            "horizons": [
+              {
+                "spouse_age": 90,
+                "end_month": "2066-09",
+                "required_pv_at_as_of": 42340.48629285763,
+                "surplus": -11493.077718563003,
+                "ok": false,
+                "nominal_gap_total": 62610.36546754544,
+                "depletion_month": "2060-02",
+                "spouse_age_at_depletion": 83
+              },
+              {
+                "spouse_age": 95,
+                "end_month": "2071-09",
+                "required_pv_at_as_of": 51052.64065137827,
+                "surplus": -20205.23207708364,
+                "ok": false,
+                "nominal_gap_total": 82149.281684915,
+                "depletion_month": "2060-02",
+                "spouse_age_at_depletion": 83
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "long_term": {
+    "baseline": {
+      "as_of": "2041-12",
+      "available_assets": 51380.572477213966,
+      "assumptions": {
+        "return": 0.03,
+        "inflation": 0.02,
+        "monthly_living_at_as_of": 428.6275365472963,
+        "retirement_living": {
+          "monthly": 298.1,
+          "price_year": 2024,
+          "covers": [
+            "consumption",
+            "insurance"
+          ],
+          "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+        },
+        "both_alive": true
+      },
+      "horizons": [
+        {
+          "spouse_age": 90,
+          "end_month": "2066-09",
+          "required_pv_at_as_of": -5765.914701943915,
+          "surplus": 57146.48717915788,
+          "ok": true,
+          "nominal_gap_total": -8385.684912638337,
+          "depletion_month": null,
+          "spouse_age_at_depletion": null
+        },
+        {
+          "spouse_age": 95,
+          "end_month": "2071-09",
+          "required_pv_at_as_of": -6770.967123964497,
+          "surplus": 58151.53960117846,
+          "ok": true,
+          "nominal_gap_total": -10638.23781404909,
+          "depletion_month": null,
+          "spouse_age_at_depletion": null
+        }
+      ]
+    }
+  },
+  "threshold_table": [
+    {
+      "duration": 36,
+      "label": "36개월",
+      "threshold": 306,
+      "care_end_month": "2029-10",
+      "binding_month_at_plus_1": "2029-04",
+      "binding_goals": [
+        "최소 유동성"
+      ],
+      "binding_before_care_end": true
+    },
+    {
+      "duration": 60,
+      "label": "60개월",
+      "threshold": 287,
+      "care_end_month": "2031-10",
+      "binding_month_at_plus_1": "2031-07",
+      "binding_goals": [
+        "최소 유동성"
+      ],
+      "binding_before_care_end": true
+    },
+    {
+      "duration": 120,
+      "label": "120개월",
+      "threshold": 287,
+      "care_end_month": "2036-10",
+      "binding_month_at_plus_1": "2031-07",
+      "binding_goals": [
+        "최소 유동성"
+      ],
+      "binding_before_care_end": true,
+      "same_as_previous_reason": "60개월·120개월 모두 임계점+1에서 처음 깨지는 달이 2031-07(최소 유동성)로, 60개월 돌봄 종료월(2031-10)보다 앞이다. 그 달까지의 돌봄비 경로가 두 기간에서 같아 임계점이 같다 (그 뒤 남은 돌봄 기간은 결속하지 않음)"
+    },
+    {
+      "duration": null,
+      "label": "무기한",
+      "threshold": 202,
+      "care_end_month": "2041-12 이후",
+      "binding_month_at_plus_1": "2041-12",
+      "binding_goals": [
+        "은퇴 후 소득공백 유동성",
+        "최소 유동성"
+      ],
+      "binding_before_care_end": true
+    }
+  ],
+  "unlimited_definition": "'무기한' = 돌봄이 시뮬레이션 종료(2041-12)까지 계속된다는 뜻이다. 금액 임계점은 2041-12까지의 월별 목표(유동성·교육·2041-12 은퇴목표)로 판정하고, 2041-12 은퇴목표(배우자 90세까지 필요액)에는 2041 이후 돌봄비를 넣지 않는다. 2041 이후 돌봄비는 장기 보조계산(배우자 90·95세)에만 넣는다"
+}

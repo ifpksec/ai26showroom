@@ -1,0 +1,53 @@
+{
+  "frozen_at": "2026-11-01T16:25:47+00:00",
+  "frozen_by": "조",
+  "prompt_version": "m4-v3",
+  "model": "claude-opus-5-5",
+  "files": {
+    "kcascade/extraction/llm.py": "c4ac1c789ae8997f1b5d174bb36c6a8b4554bb54e1b2468e413e989e5ce69827",
+    "kcascade/extraction/schema.py": "af46c54b370aae30dccca0698d663ce1c95ca63e4f8905f998a3948fe9944018",
+    "kcascade/extraction/validate.py": "b8d7cb8fb7c48f7f5f4ef8efeeaad22cb95c2cb73588235067107084c36d8f30",
+    "kcascade/extraction/evaluate.py": "00e625dba9e9fd302e9b9348aac914fda003de3e35fe087496f1d99a1684032e",
+    "kcascade/extraction/mapping.py": "47b71f1fbba65fd488e89e46e3405b8f0a39480f863eadcff1aff2814ec8ba04",
+    "kcascade/extraction/corpus.py": "97111076cbfc6b6161d9cbb007a321104651ac939586094e125f83fd17654375",
+    "kcascade/extraction/holdout.py": "e8e18c229a0da2b09c9ce73a0d2487a215268fa9f0aff72805ddc22e6cd482f0",
+    "scripts/run_m4.py": "64ceb2baa898ac31a6bcc29bdeaf19a82f624316fe0245f8bf03dea40895d2c0",
+    "scripts/run_holdout.py": "ca23f9a72d4ef7c3086f35c1d7a897c74b53c254a6d0abcf74a3a5d74009c4f5"
+  },
+  "combined_sha256": "37a55352f16f319c62f39f1e8b3abdf9b86d34ffe6b8109dfdee4dbfd29a44d4",
+  "note": "1차 동결(c6a9afb) 이후 평가기만 변경 (7차: evaluate.py 근거 겹침 1:1 짝짓기·정답 null 차원·요약 표현 값 미채점, holdout.py·run_holdout.py 미공개 리포트 채점 차원 표시·동결 기록 이력). llm.py·schema.py 해시는 1차와 동일",
+  "changed_since_previous": [
+    "kcascade/extraction/evaluate.py",
+    "kcascade/extraction/holdout.py",
+    "scripts/run_holdout.py"
+  ],
+  "unchanged_since_previous": [
+    "kcascade/extraction/corpus.py",
+    "kcascade/extraction/llm.py",
+    "kcascade/extraction/mapping.py",
+    "kcascade/extraction/schema.py",
+    "kcascade/extraction/validate.py",
+    "scripts/run_m4.py"
+  ],
+  "history": [
+    {
+      "frozen_at": "2026-10-31T19:54:48+00:00",
+      "frozen_by": "조",
+      "prompt_version": "m4-v3",
+      "model": "claude-opus-5-5",
+      "files": {
+        "kcascade/extraction/llm.py": "c4ac1c789ae8997f1b5d174bb36c6a8b4554bb54e1b2468e413e989e5ce69827",
+        "kcascade/extraction/schema.py": "af46c54b370aae30dccca0698d663ce1c95ca63e4f8905f998a3948fe9944018",
+        "kcascade/extraction/validate.py": "b8d7cb8fb7c48f7f5f4ef8efeeaad22cb95c2cb73588235067107084c36d8f30",
+        "kcascade/extraction/evaluate.py": "46e178919e11e306d6dc4de0dcbfe0d9e95e25482582b6fcfd3619d0e2a4d432",
+        "kcascade/extraction/mapping.py": "47b71f1fbba65fd488e89e46e3405b8f0a39480f863eadcff1aff2814ec8ba04",
+        "kcascade/extraction/corpus.py": "97111076cbfc6b6161d9cbb007a321104651ac939586094e125f83fd17654375",
+        "kcascade/extraction/holdout.py": "18ed0e41451722f2f5b7d18b0479620872f0f41924f1b5c0a68484a9e9a42305",
+        "scripts/run_m4.py": "64ceb2baa898ac31a6bcc29bdeaf19a82f624316fe0245f8bf03dea40895d2c0",
+        "scripts/run_holdout.py": "a121e23467a42e9ffc9cf85187e97250a864f1b0ab3957530d8a4a7f36d67992"
+      },
+      "combined_sha256": "8c12e91ab5a831c15f7a8e21a37fbd9dc4e2ce36f2a4d04e7f96e70346e6ccdc",
+      "commit": "c6a9afb"
+    }
+  ]
+}

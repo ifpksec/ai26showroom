@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "key": "field_recall",
+      "label": "항목 회수율",
+      "original": 0.9555555555555556,
+      "adjusted": 0.9555555555555556,
+      "final": 0.9555555555555556,
+      "adjusted_applied": false
+    },
+    {
+      "key": "value_accuracy",
+      "label": "값 정확도",
+      "original": 0.7777777777777778,
+      "adjusted": 0.8666666666666667,
+      "final": 0.9111111111111111,
+      "adjusted_applied": true
+    },
+    {
+      "key": "status_accuracy",
+      "label": "status 정확도",
+      "original": 0.7111111111111111,
+      "adjusted": 0.7111111111111111,
+      "final": 0.7111111111111111,
+      "adjusted_applied": false
+    },
+    {
+      "key": "period_accuracy",
+      "label": "월/연 정확도",
+      "original": 0.8604651162790697,
+      "adjusted": 0.8604651162790697,
+      "final": 0.9534883720930233,
+      "adjusted_applied": false
+    },
+    {
+      "key": "tax_basis_accuracy",
+      "label": "세전/세후 정확도",
+      "original": 0.9302325581395349,
+      "adjusted": 0.9302325581395349,
+      "final": 0.9767441860465116,
+      "adjusted_applied": false
+    },
+    {
+      "key": "scope_accuracy",
+      "label": "범위(scope) 정확도",
+      "original": 0.6744186046511628,
+      "adjusted": 0.6744186046511628,
+      "final": 0.7674418604651163,
+      "adjusted_applied": false
+    },
+    {
+      "key": "bound",
+      "label": "경계(bound) 정확도",
+      "original": 1.0,
+      "adjusted": 0.8888888888888888,
+      "final": 0.9259259259259259,
+      "adjusted_applied": true
+    },
+    {
+      "key": "evidence_valid_rate",
+      "label": "원문 근거 통과율",
+      "original": 0.9795918367346939,
+      "adjusted": 0.9795918367346939,
+      "final": 0.9795918367346939,
+      "adjusted_applied": false
+    },
+    {
+      "key": "false_confirmation_rate",
+      "label": "잘못된 확정률",
+      "original": 0.0,
+      "adjusted": 0.0,
+      "final": 0.0,
+      "adjusted_applied": false
+    }
+  ],
+  "pending_approval": [],
+  "final_status": "승인 완료",
+  "n_items_v4": 45,
+  "n_items_v5": 45,
+  "n_unconfirmed_v4": 16,
+  "n_unconfirmed_v5": 16,
+  "attribute_counts_v4": {
+    "bound": 3,
+    "effective_start": 2,
+    "effective_end": 0,
+    "potential_change_from": 1,
+    "change_type": 1,
+    "agreement": 5,
+    "cost_basis": 3
+  },
+  "attribute_counts_v5": {
+    "bound": 4,
+    "effective_start": 2,
+    "effective_end": 0,
+    "potential_change_from": 1,
+    "change_type": 1,
+    "agreement": 6,
+    "cost_basis": 4
+  },
+  "evaluator": "7차 보완 (근거 겹침 1:1 짝짓기, 정답 null 차원·요약 표현 값 미채점)",
+  "adjusted_n": {
+    "v4": {
+      "value_accuracy": "39/45",
+      "bound": "24/27"
+    },
+    "v5": {
+      "value_accuracy": "41/45",
+      "bound": "25/27"
+    }
+  }
+}

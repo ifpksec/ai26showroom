@@ -1,0 +1,717 @@
+{
+  "_meta": {
+    "description": "가상 고객 (B안). 실존 인물 아님. 단위 만원, 기간 월. 대표가구 숫자는 팀 MDIS 조사(확정표 2차) 기반 example. official_stat=공식 통계 출처값(고객 확정 아님)",
+    "status_values": [
+      "example",
+      "official_stat",
+      "confirmed",
+      "needs_confirmation",
+      "conflicting",
+      "assumed"
+    ],
+    "price_base_year": 2026,
+    "balance_sheet_as_of": "2026-10-29",
+    "decisions": [
+      "docs/decisions_2026-10-29.md",
+      "docs/decisions_2026-10-29_2.md"
+    ]
+  },
+  "simulation": {
+    "start": "2026-11",
+    "end": "2041-12",
+    "status": "assumed",
+    "note": "설계서 Ⅲ-1"
+  },
+  "persons": {
+    "head": {
+      "label": "가구주",
+      "birth_month": "1974-05",
+      "occupation": "상용근로자",
+      "retire_age": 60,
+      "status": "example",
+      "risk_profile": "위험기피",
+      "risk_note": "부부 모두 위험기피 성향 (팀 확정표 1차 A-4) — 수익률 가정 근거"
+    },
+    "spouse": {
+      "label": "배우자",
+      "birth_month": "1976-09",
+      "occupation": "상용근로자",
+      "retire_age": 60,
+      "status": "example",
+      "risk_profile": "위험기피",
+      "risk_note": "부부 모두 위험기피 성향 (팀 확정표 1차 A-4) — 수익률 가정 근거"
+    },
+    "child": {
+      "label": "자녀",
+      "birth_month": "2009-03",
+      "status": "example",
+      "note": "2026년 고2, 2028학년도 대학 입학 가정. 성별 남(example, 고정) — 군 복무 경로 적용 대상",
+      "sex": "male"
+    },
+    "mother": {
+      "label": "어머니",
+      "birth_month": "1946-06",
+      "status": "example",
+      "note": "장기요양 2등급 판정 직후 (등급은 care.ltc_grade). 아버지 사망, 단독 거주"
+    }
+  },
+  "incomes": [
+    {
+      "id": "salary_head",
+      "owner": "head",
+      "type": "salary",
+      "net_monthly": 560,
+      "gross_monthly": 720,
+      "annual_growth": 0.02,
+      "status": "example",
+      "note": "상여 포함 월평균. net=세후 실수령, gross=세전",
+      "source": "MDIS 2025 가계금융복지조사, 50~59세 부부 상용근로·3인·수도권 자가 가구 가중평균 연소득 14,977(n=55)과 비교 검증 (부부 세전 연 14,040)"
+    },
+    {
+      "id": "salary_spouse",
+      "owner": "spouse",
+      "type": "salary",
+      "net_monthly": 360,
+      "gross_monthly": 450,
+      "annual_growth": 0.02,
+      "status": "example",
+      "source": "MDIS 2025 가계금융복지조사, 50~59세 부부 상용근로·3인·수도권 자가 가구 가중평균 연소득 14,977(n=55)과 비교 검증 (부부 세전 연 14,040)"
+    },
+    {
+      "id": "nps_head",
+      "owner": "head",
+      "type": "national_pension",
+      "status": "assumed",
+      "note": "공단 산식(kcascade/nps.py)으로 2026년 가치 산출 → 개시 시점까지 물가 2% 증액, 개시 후 매년 1월 물가 증액. 가입 2000-01부터 60세 퇴직까지 연속, 60~64세 미가입, B=1.7A (생애 평균 재평가소득 비율 가정)",
+      "method": "nps_formula",
+      "join_month": "2000-01",
+      "b_ratio": 1.7
+    },
+    {
+      "id": "nps_spouse",
+      "owner": "spouse",
+      "type": "national_pension",
+      "status": "assumed",
+      "method": "nps_formula",
+      "join_month": "2000-01",
+      "b_ratio": 1.2,
+      "note": "공단 산식(kcascade/nps.py)으로 2026년 가치 산출 → 개시 시점까지 물가 2% 증액, 개시 후 매년 1월 물가 증액. 가입 2000-01부터 60세 퇴직까지 연속, 60~64세 미가입, B=1.2A (생애 평균 재평가소득 비율 가정)"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "housing_utility",
+      "name": "관리비·공과금",
+      "monthly": 33.31,
+      "kind": "fixed",
+      "essential": true,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "insurance",
+      "name": "보장성 보험료",
+      "monthly": 60,
+      "kind": "fixed",
+      "essential": true,
+      "status": "assumed",
+      "category": "insurance",
+      "note": "보장성 보험료 월 60 유지(assumed) — 간병 보장 없음 (팀 확정표 1차 A-11). 소비지출 490.9 안의 '보험' 항목 (가계동향조사 분류, KIRI Monthly 제14호 https://www.kiri.or.kr/report/downloadFile.do?docId=359 — V08)",
+      "in_consumption": true
+    },
+    {
+      "id": "telecom",
+      "name": "통신비",
+      "monthly": 14.8,
+      "kind": "fixed",
+      "essential": true,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "food_living",
+      "name": "식비·생활용품",
+      "monthly": 133.25,
+      "kind": "variable",
+      "essential": true,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "transport",
+      "name": "교통·차량유지",
+      "monthly": 29.61,
+      "kind": "variable",
+      "essential": true,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "medical",
+      "name": "의료비(가구)",
+      "monthly": 14.8,
+      "kind": "variable",
+      "essential": true,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "child_tutoring",
+      "name": "자녀 사교육비",
+      "monthly": 79.3,
+      "kind": "variable",
+      "essential": false,
+      "end": "2027-11",
+      "status": "official_stat",
+      "category": "consumption",
+      "source": "2025 초중고 사교육비조사, 사교육 참여 고등학생 1인당 월평균 79.3만원 (통계청·교육부). https://mobile.newsis.com/view/NISX20260313_0003547597 — 원 보도자료 재확인 TODO",
+      "in_consumption": true
+    },
+    {
+      "id": "child_college_living",
+      "name": "자녀 대학 생활비(등록금 별도, 재학 중인 달만)",
+      "monthly": 50,
+      "kind": "variable",
+      "essential": true,
+      "status": "assumed",
+      "follows": "enrollment",
+      "category": "education",
+      "source": "알바몬 2024 대학생 월 용돈 평균 51만원 (2차자료)"
+    },
+    {
+      "id": "leisure",
+      "name": "여가·외식·여행",
+      "monthly": 88.82,
+      "kind": "variable",
+      "essential": false,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "family_events",
+      "name": "경조사·기타",
+      "monthly": 37.01,
+      "kind": "variable",
+      "essential": false,
+      "status": "example",
+      "category": "consumption",
+      "source": "2025 가계동향조사, 50~54세 맞벌이·부부 상용근로·3인·자가 가구 61가구 가중평균 소비지출 월 490.9(490.93) — 필터 조건을 달리한 59가구 재집계 492.92와 비교 검토(보고서 Ⅱ장 2.1) (사교육 79.3·보험료 60 포함 — 보험료는 소비지출의 '보험' 항목, V08). 나머지 항목은 기존 비율대로 351.6으로 비례 축소 (4차 1-1, 이전 411.6은 보험료 이중 계산)",
+      "in_consumption": true
+    },
+    {
+      "id": "mother_allowance",
+      "name": "어머니 용돈 (가구간이전)",
+      "monthly": 30,
+      "kind": "variable",
+      "essential": false,
+      "category": "transfer",
+      "replaced_by_care": true,
+      "post_2041": false,
+      "status": "example",
+      "note": "돌봄 전 월 30 → 돌봄 기간에는 돌봄 순부담으로 흡수(용돈 항목 제거). 2041 이후 장기계산 제외 (팀 확정표 1차 A-9)"
+    },
+    {
+      "id": "property_tax",
+      "name": "재산세",
+      "monthly": 25,
+      "months": [
+        7,
+        9
+      ],
+      "kind": "fixed",
+      "essential": true,
+      "category": "tax",
+      "status": "assumed",
+      "note": "연 50, 7·9월 반씩 (팀 확정표 2차 5)"
+    },
+    {
+      "id": "car_tax",
+      "name": "자동차세",
+      "monthly": 25,
+      "months": [
+        6,
+        12
+      ],
+      "kind": "fixed",
+      "essential": true,
+      "category": "tax",
+      "status": "assumed",
+      "note": "연 50, 6·12월 반씩 (팀 확정표 2차 5)"
+    },
+    {
+      "id": "car_replacement",
+      "name": "자동차 교체 (순지출)",
+      "monthly": 2500,
+      "start": "2031-06",
+      "end": "2031-06",
+      "nominal": true,
+      "kind": "variable",
+      "essential": false,
+      "category": "one_time",
+      "status": "assumed",
+      "note": "신차 3,500 − 기존 차 매각 1,000 = 2,500 (명목, 2031-06 1회, 팀 확정표 2차 5)"
+    }
+  ],
+  "savings_plans": [
+    {
+      "id": "save_edu",
+      "to": "edu_fund",
+      "monthly": 50,
+      "end": "last_tuition",
+      "status": "example",
+      "note": "교육 경로의 마지막 등록금 납부월까지"
+    },
+    {
+      "id": "save_invest",
+      "to": "investments",
+      "monthly": 30,
+      "end": "retire:head",
+      "status": "example"
+    },
+    {
+      "id": "save_pension_head",
+      "to": "pension_head",
+      "monthly": 20,
+      "end": "retire:head",
+      "status": "example"
+    },
+    {
+      "id": "save_pension_spouse",
+      "to": "pension_spouse",
+      "monthly": 15,
+      "end": "retire:spouse",
+      "status": "example"
+    }
+  ],
+  "assets": [
+    {
+      "id": "cash",
+      "name": "입출금·예금·CMA",
+      "category": "cash_equivalent",
+      "balance": 2000,
+      "return_class": "cash",
+      "status": "assumed",
+      "source": "금융자산 12,000 배분 (assumed): MDIS 동일 조건 가구 가중중앙값 12,140(n=55) 참고 (팀 확정표 2차 1-2)"
+    },
+    {
+      "id": "edu_fund",
+      "name": "자녀 교육자금 적금",
+      "category": "savings_investment",
+      "balance": 1500,
+      "return_class": "edu_fund",
+      "earmark": "education",
+      "status": "assumed",
+      "note": "용도 확정 자금 — 유동성에 중복 계산하지 않음",
+      "source": "금융자산 12,000 배분 (assumed): MDIS 동일 조건 가구 가중중앙값 12,140(n=55) 참고 (팀 확정표 2차 1-2)"
+    },
+    {
+      "id": "investments",
+      "name": "펀드·예금형 투자 (위험기피: 예금·채권 위주)",
+      "category": "savings_investment",
+      "balance": 4000,
+      "return_class": "investments",
+      "status": "assumed",
+      "source": "금융자산 12,000 배분 (assumed): MDIS 동일 조건 가구 가중중앙값 12,140(n=55) 참고 (팀 확정표 2차 1-2)"
+    },
+    {
+      "id": "pension_head",
+      "name": "가구주 개인연금·IRP",
+      "category": "retirement",
+      "owner": "head",
+      "balance": 2800,
+      "return_class": "pension",
+      "status": "assumed",
+      "source": "금융자산 12,000 배분 (assumed): MDIS 동일 조건 가구 가중중앙값 12,140(n=55) 참고 (팀 확정표 2차 1-2)"
+    },
+    {
+      "id": "pension_spouse",
+      "name": "배우자 개인연금·IRP",
+      "category": "retirement",
+      "owner": "spouse",
+      "balance": 1700,
+      "return_class": "pension",
+      "status": "assumed",
+      "source": "금융자산 12,000 배분 (assumed): MDIS 동일 조건 가구 가중중앙값 12,140(n=55) 참고 (팀 확정표 2차 1-2)"
+    },
+    {
+      "id": "house",
+      "name": "자가주택 (경기도 아파트)",
+      "category": "use",
+      "balance": 60000,
+      "status": "example",
+      "note": "비유동자산 — 돌봄비·생활비 재원으로 쓰지 않음",
+      "source": "MDIS 50~54세 동일 조건 거주주택 중앙값 60,000(n=21)"
+    },
+    {
+      "id": "car",
+      "name": "자동차",
+      "category": "use",
+      "balance": 1200,
+      "status": "example"
+    }
+  ],
+  "debts": [
+    {
+      "id": "mortgage",
+      "name": "주택담보대출",
+      "type": "housing",
+      "balance": 12000,
+      "annual_rate": 0.045,
+      "remaining_months": 90,
+      "method": "annuity",
+      "status": "example",
+      "note": "원리금균등, 고정 4.5%, 2026-11~2034-04 (90개월, 가구주 은퇴 전 완납)",
+      "source": "MDIS 50~59세 가구주 상용근로·수도권 자가·담보대출 보유 가구 중앙값 11,232(n=244) 참고. 금리: 한국은행 2026-08 예금은행 주담대 신규취급 4.66%(고정형 4.88%), 기존 대출이라 4.0~4.5% 중 보수적 상단 https://biz.sbs.co.kr/amp/article/20000337490"
+    }
+  ],
+  "goals": [
+    {
+      "id": "education",
+      "type": "education",
+      "label": "자녀 대학 등록금 8학기 (학기 목록, 휴학 공백 반영)",
+      "first_academic_year": 2028,
+      "semesters": 8,
+      "payment_months": [
+        2,
+        8
+      ],
+      "tuition_policy_key": "tuition_annual_avg_4yr_private_2026",
+      "annual_tuition_override": null,
+      "priority": 1,
+      "adjustable": false,
+      "status": "example",
+      "path": "base",
+      "path_note": "교육 경로는 base(기본) / retake(재수) / military(군 복무) / retake_military. 재수 가능성은 상담 C02에서 needs_confirmation — 기본 시나리오는 base, 나머지는 교육 경로 민감도 표로만 비교",
+      "retake": {
+        "delay_years": 1,
+        "cost_monthly": 165,
+        "cost_months": 10,
+        "status": "assumed",
+        "todo": "재수종합반 시장 추정 월 165 × 10개월 (공식 통계 없음, assumed) https://glasswallet.com/calculate/repeat-student-cost/repeat-course-comparison/"
+      },
+      "military": {
+        "leave_after_semesters": 4,
+        "status": "example",
+        "note": "2학년(4학기)을 마친 뒤 입대 가정. 복무기간은 policy military_service_months (needs_confirmation)"
+      },
+      "scholarship_annual": 0,
+      "scholarship_note": "국가장학금 기본 미반영. 민감도 1건: 8구간 연 360 (policy national_scholarship_bracket8_annual)"
+    },
+    {
+      "id": "retirement",
+      "type": "retirement",
+      "label": "2041-12 은퇴 금융자산 목표 = 장기 필요액(배우자 90세) 현재가치",
+      "target_financial_assets": null,
+      "due": "2041-12",
+      "priority": 2,
+      "adjustable": true,
+      "status": "example",
+      "note": "고정 금액 대신 kcascade/longterm.required_pv 로 계산 (E03). 금융자산은 세후(연금계좌 인출세 반영), 주택·교육자금 제외",
+      "target_spouse_age": 90
+    },
+    {
+      "id": "liquidity",
+      "type": "min_liquidity",
+      "label": "최소 유동성",
+      "essential_months": 6,
+      "override_amount": null,
+      "priority": 1,
+      "adjustable": true,
+      "status": "assumed",
+      "note": "필수지출(필수 생활비+부채상환) 6개월분. 법정·교재 기준이 아닌 프로젝트 자체 보수적 가정 (설계서 Ⅰ-2 목표 C)"
+    }
+  ],
+  "care": {
+    "status": "needs_confirmation",
+    "note": "미확정 값은 null 또는 needs_confirmation. 분담액은 confirmed 이거나 사람이 승인한 시나리오 가정(assumed+approved)일 때만 계산에 반영",
+    "ltc_grade": {
+      "value": 2,
+      "status": "example"
+    },
+    "care_mode": {
+      "value": "home",
+      "status": "example",
+      "note": "이 가족은 재가로 결정 (방문요양 + 낮 주야간보호). 시설입소(요양원)는 비교 대안으로만 유지 (팀 확정표 1차 A-8)"
+    },
+    "care_start_month": {
+      "value": "2026-11",
+      "status": "example"
+    },
+    "care_duration_months": {
+      "value": null,
+      "status": "needs_confirmation",
+      "note": "기본 36개월은 재무설계를 위한 기본 계획기간(명시적 시나리오 가정)이며, 60·120개월을 장기화 스트레스로 비교한다 (scenario_settings). 참고 자료: 장기요양 인정 후 사망까지 평균 516.2일 — 2차 자료, 연구 대상·기간에 따라 다름 (4차 2)"
+    },
+    "copay_reduction": {
+      "value": 0.0,
+      "status": "example",
+      "note": "감경 비대상 가정 (맞벌이 소득 기준)"
+    },
+    "home_uncovered_monthly": {
+      "value": 76.75,
+      "status": "assumed",
+      "fixed_items": {
+        "주야간 식비·간식": 11,
+        "소모품": 5
+      },
+      "weekend_caregiver": {
+        "label": "주말 간병인",
+        "days_per_month": 4.5,
+        "daily_cost": 13.5,
+        "note": "월 4.5일 × 13.5 = 60.75. 간병퇴직(S8)이면 0일(부인이 주말 직접 돌봄), 주말 전부 구매는 8.5일 (팀 확정표 3차)"
+      },
+      "note": "value = 고정 항목 합 + 주말 간병인 일수 × 일당 (care.home_uncovered가 계산, value는 표시·대조용). 비공식 시세(assumed). 나머지 주말은 가족 돌봄(비용 0, 시간 부담은 보고서 서술). https://glasswallet.com/calculate/long-term-care/cost-guide , https://kormedi.com/1669200/"
+    },
+    "facility_uncovered_monthly": {
+      "value": 50,
+      "status": "example",
+      "note": "시설 비급여 50 유지(example). 시설입소는 요양원(요양병원 아님), 비교 대안"
+    },
+    "contributions": [
+      {
+        "id": "mother",
+        "who": "어머니(연금)",
+        "monthly": null,
+        "status": "needs_confirmation",
+        "input_approved": false,
+        "start": null,
+        "end": null,
+        "note": "어머니 연금 중 돌봄비 사용 확정액만 반영",
+        "evidence_verified": false
+      },
+      {
+        "id": "sibling",
+        "who": "누나",
+        "monthly": null,
+        "status": "needs_confirmation",
+        "input_approved": false,
+        "start": null,
+        "end": null,
+        "note": "분담 의사 있음, 금액 미확정",
+        "evidence_verified": false
+      }
+    ],
+    "caregiver_quit_intent": {
+      "value": null,
+      "status": "needs_confirmation",
+      "note": "가족 근로자가 돌봄을 이유로 퇴직·휴직을 검토하는지 (상담 추출 항목 caregiver_quit_intent와 연결). 값이 있으면 조기경보 R7. 상담 기록에는 아직 없음 → null"
+    },
+    "scenario_assumptions": {
+      "status": "assumed",
+      "note": "M3 시나리오 S3·S4·S5 전용 '시나리오 가정'. 2026-10-28 팀(사용자) 승인. 확정값 아님 — 결과에 '가정 기반' 표시. 기본 contributions(needs_confirmation)는 그대로 둔다",
+      "contributions": [
+        {
+          "id": "sibling",
+          "who": "누나",
+          "monthly": 40,
+          "status": "assumed",
+          "input_approved": true,
+          "approved_note": "2026-10-28 사용자 승인 (시나리오 가정)",
+          "start": null,
+          "end": null
+        },
+        {
+          "id": "mother",
+          "who": "어머니(연금)",
+          "monthly": 30,
+          "status": "assumed",
+          "input_approved": true,
+          "approved_note": "2026-10-28 사용자 승인 (시나리오 가정)",
+          "start": null,
+          "end": null
+        }
+      ]
+    },
+    "home_service_plan": {
+      "status": "example",
+      "items": [
+        {
+          "service": "주야간보호 2등급 8~10시간",
+          "policy_key": "ltc_day_night_care_daily_2026",
+          "per_grade": true,
+          "count_per_month": 22
+        },
+        {
+          "service": "방문요양 180분",
+          "policy_key": "ltc_home_visit_180min_2026",
+          "per_grade": false,
+          "count_per_month": 15
+        }
+      ],
+      "note": "2026 가격 급여 이용계획 = 6.459×22 + 5.702×15 = 227.628 (월 한도 233.12 이내) (팀 확정표 2차 4)"
+    },
+    "facility_house_option": {
+      "value": "rent",
+      "status": "assumed",
+      "rent_monthly": 70,
+      "rent_basis": "순임대수입 — 공실·유지비를 뺀 값으로 가정 (assumed, TODO: 인근 시세·공실률 확인)",
+      "source": "어머니 임대수입",
+      "start_delay_months": 3,
+      "start_delay_note": "입소 후 3개월 뒤부터 반영 — 공실·임대 준비기간 (assumed)",
+      "gates": {
+        "mother_consent": {
+          "status": "assumed",
+          "approved": true,
+          "note": "어머니 동의 — S2-R·S4-R 조건부 시나리오 가정(성사 시). 실제 확인 전"
+        },
+        "rentable": {
+          "status": "assumed",
+          "approved": true,
+          "note": "임대 가능 상태(수리·세입자 확보) — 조건부 시나리오 가정"
+        },
+        "care_use_consent": {
+          "status": "assumed",
+          "approved": true,
+          "note": "임대수입을 돌봄비에 쓰는 데 대한 어머니·누나 동의 — 조건부 시나리오 가정"
+        }
+      },
+      "note": "임대수입은 고객 가구 소득이 아니라 어머니 분담(출처 = 어머니 임대수입)이다. 시설 기본(S2·S4)에는 넣지 않고 조건부 시나리오(S2-R·S4-R)에서만, 세 승인 게이트가 모두 승인일 때 반영 (4차 1-5). 어머니 집 시세 약 3억(example). 매각·주택연금은 확장 대안(주택연금 요양시설 입소 예외 여부 needs_confirmation)"
+    }
+  },
+  "assumptions": {
+    "status": "assumed",
+    "inflation": 0.02,
+    "tuition_growth": 0.03,
+    "returns": {
+      "cash": 0.02,
+      "edu_fund": 0.025,
+      "investments": 0.03,
+      "pension": 0.03
+    },
+    "retirement_benefit_tax_rate": 0.05,
+    "pension_withdrawal_tax_rate": 0.055,
+    "pension_access_age": 55,
+    "note": "위험기피 성향: 현금 2%, 투자 3%(예금·채권 위주), 연금계좌 3%, 물가 2%, 임금 2%(임금피크제 없음). 교육자금 적금 2.5%는 기존 유지. 등록금 상승 3%(사립 추세). 돌봄비 상승 3%. 2041 이후 수익률 3%. 부부 모두 생존 가정",
+    "care_cost_growth": 0.03,
+    "facility_days_per_month": 30.4,
+    "facility_days_basis": "calendar",
+    "facility_days_note": "시설급여는 일 단위 수가 — 기본은 달력상 실제 일수(28·29·30·31). 30.4(월평균)는 비교용 (5차 4)",
+    "post_2041_return": 0.03,
+    "retirement_living": {
+      "monthly": 298.1,
+      "price_year": 2024,
+      "covers": [
+        "consumption",
+        "insurance"
+      ],
+      "note": "부부 모두 은퇴 다음 달부터 소비지출(보험료 포함, 가계동향조사 분류)을 '부부 적정 노후생활비 298.1(2024 가격)'로 대체, 물가 2%로 연도 환산. 세금·용돈은 별도. 최소 216.6은 민감도 (팀 확정표 2차 6, 4차 1-1)"
+    }
+  },
+  "scenario_settings": {
+    "status": "assumed",
+    "note": "기본 돌봄기간 36개월 = 재무설계 기본 계획기간(명시적 시나리오 가정), 60·120개월 = 장기화 스트레스. S5: 누나 분담이 2028-02(첫 등록금 납부월)부터 끊김 (팀 확정표 1차 A-12)",
+    "base_duration_months": 36,
+    "s6_duration_months": 120,
+    "s6_care_cost_growth": 0.05,
+    "a1_max_cut_monthly": 170,
+    "a3_student_loan_share": 0.5,
+    "a3_college_living_cut_ratio": 0.5,
+    "a4_retire_age_options": [
+      [
+        61,
+        60
+      ],
+      [
+        60,
+        61
+      ],
+      [
+        62,
+        60
+      ],
+      [
+        60,
+        62
+      ],
+      [
+        61,
+        61
+      ],
+      [
+        62,
+        61
+      ],
+      [
+        61,
+        62
+      ],
+      [
+        62,
+        62
+      ]
+    ],
+    "a5_max_contribution_monthly": 300,
+    "s5_sibling_stop_month": "2028-02",
+    "stress_durations": [
+      60,
+      120
+    ],
+    "caregiver_quit_person": "spouse",
+    "caregiver_quit_month": "2026-12",
+    "s8_weekend_caregiver_days": 0,
+    "extended_weekend_caregiver_days": 8.5,
+    "caregiver_quit_note": "S8 배우자 간병퇴직 (팀 확정표 3차, assumed): 돌봄 시작 다음 달 말(2026-12)까지 근로, 2027-01부터 근로소득 0. DB 퇴직금은 퇴직 다음 달 기존 산식, 국민연금은 퇴직월에 가입 종료(임의가입·재취업 미반영). 재취업하지 않음(보수적). 실업급여·가족돌봄휴직(연 90일)·가족돌봄휴가(연 10일)는 반영하지 않음 (needs_confirmation, TODO)",
+    "a7_leave_months": 3,
+    "a7_note": "A7 가족돌봄휴직: 연 최장 90일 ≈ 돌봄 초기 3개월(2026-11~2027-01) 무급, 그동안 주말 간병인 0일, 이후 복귀해 S1 구조 (assumed). 국민연금: 휴직 3개월 납부예외(가입기간 제외, 추후납부 미반영). 퇴직금: 근속 포함·평균임금 산정 제외 (5차 3)",
+    "a8_weekly_hours": [
+      40,
+      30
+    ],
+    "a8_weekend_caregiver_days": 2,
+    "a8_note": "A8 가족돌봄 근로시간 단축: 원칙 12개월 + 합리적 이유 시 연장 24개월(조건부) = 36개월, 주 40 → 30시간, 근로소득 75%(비례), 단축 기간 주말 간병인 2일 (assumed). A8-N = 12개월만(연장 불승인) 후 전일 복귀·주말 4.5일. 국민연금 B를 단축 비중만큼 낮춤 (5차 3)",
+    "s8_framing": "간병퇴직을 선택할 경우의 고위험 스트레스 시나리오",
+    "s8_evidence": {
+      "consultation": "C10",
+      "quote": "밤에 혼자 계시다가 넘어지신 적이 있어서 안전도 걱정이에요.",
+      "meaning": "상담에서 확인된 돌봄 공백(C10 야간 낙상)을 근거로 관련 위험을 추가 분석 — 상담에 간병퇴직 의사는 나오지 않음"
+    },
+    "s8_condition_examples": [
+      "야간 낙상 이력(C10 원문)으로 야간 돌봄 필요가 커짐",
+      "병원 동행이 잦음",
+      "주야간보호 이용시간 밖의 돌봄 공백"
+    ],
+    "s8_condition_note": "발생 조건 예시는 가정이며 상담 기록에 근거가 없다 (보고서 서술용)",
+    "a8_first_months": 12,
+    "a8_extension_months": 24
+  },
+  "family_context": {
+    "status": "example",
+    "father": "사망 (어머니 단독 거주)",
+    "residence": "부부 경기도 거주, 어머니는 경기도 인접 시 (차로 약 30~40분)",
+    "note": "설정값이며 통계 아님. 근거 인용은 2023 노인실태조사 자녀 동거 비율 10.3%만 사용 (팀 확정표 1차 A-6)",
+    "mother_assets": {
+      "house_value": 30000,
+      "house_status": "example",
+      "nps": "금액 TODO (조사 중)",
+      "copay_reduction": "없음"
+    }
+  },
+  "retirement_benefits": [
+    {
+      "owner": "head",
+      "type": "DB",
+      "service_start": "2015-01",
+      "status": "assumed",
+      "note": "DB형 퇴직금: 퇴직 다음 달 일시금 = 퇴직 직전 3개월 평균 세전 월급 × 근속연수(월 단위). 중간정산 1회 후 재기산 가정 (팀 확정표 1차 A-5, 2차 2)"
+    },
+    {
+      "owner": "spouse",
+      "type": "DB",
+      "service_start": "2016-01",
+      "status": "assumed",
+      "note": "동일"
+    }
+  ]
+}

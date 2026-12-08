@@ -1,0 +1,663 @@
+# pytest 실행 로그 2026-11-16 14:06
+commit: bcd52a665fbfea1148ff2a4484890d8a459bf312
+branch: main
+작업 트리 변경: 없음
+command: -m pytest -v -rA --tb=short -p no:cacheprovider
+exit code: 0
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.17, pytest-9.1.1, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /home/claude/afpk-o-c
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.12.4, anyio-4.15.1
+collecting ... collected 302 items
+
+tests/adversarial/test_extraction_adversarial.py::test_annual_converted_to_monthly_is_caught PASSED [  0%]
+tests/adversarial/test_extraction_adversarial.py::test_fabricated_quote_is_caught PASSED [  0%]
+tests/adversarial/test_extraction_adversarial.py::test_paraphrase_rejected_but_whitespace_tolerated PASSED [  0%]
+tests/adversarial/test_extraction_adversarial.py::test_hedged_promise_marked_confirmed_is_flagged_and_counted PASSED [  1%]
+tests/adversarial/test_extraction_adversarial.py::test_family_total_taken_as_client_share PASSED [  1%]
+tests/adversarial/test_extraction_adversarial.py::test_relative_year_converted_is_caught PASSED [  1%]
+tests/adversarial/test_extraction_adversarial.py::test_computed_client_share_is_caught PASSED [  2%]
+tests/adversarial/test_extraction_adversarial.py::test_text_value_not_in_quote_is_caught PASSED [  2%]
+tests/adversarial/test_extraction_adversarial.py::test_schema_violations_are_caught PASSED [  2%]
+tests/adversarial/test_extraction_adversarial.py::test_missing_evidence_is_caught PASSED [  3%]
+tests/adversarial/test_rule_violations_adversarial.py::test_nps_start_moved_before_legal_age_in_input PASSED [  3%]
+tests/adversarial/test_rule_violations_adversarial.py::test_house_classified_as_liquid PASSED [  3%]
+tests/adversarial/test_rule_violations_adversarial.py::test_end_only_liquidity_check_hides_mid_violation PASSED [  4%]
+tests/adversarial/test_rule_violations_adversarial.py::test_unconfirmed_contribution_leaks_into_cashflow PASSED [  4%]
+tests/adversarial/test_rule_violations_adversarial.py::test_explanation_amount_off_by_one_manwon PASSED [  4%]
+tests/adversarial/test_rule_violations_adversarial.py::test_s8_income_hidden_in_total_after_quit PASSED [  5%]
+tests/adversarial/test_verifier_adversarial.py::test_k01_tampered_balance_sheet PASSED [  5%]
+tests/adversarial/test_verifier_adversarial.py::test_k02_cash_created_from_nothing PASSED [  5%]
+tests/adversarial/test_verifier_adversarial.py::test_k03_salary_after_retirement PASSED [  6%]
+tests/adversarial/test_verifier_adversarial.py::test_k04_missing_mortgage_payment PASSED [  6%]
+tests/adversarial/test_verifier_adversarial.py::test_k05_double_counted_transfer PASSED [  6%]
+tests/adversarial/test_verifier_adversarial.py::test_k06_pension_before_start PASSED [  7%]
+tests/adversarial/test_verifier_adversarial.py::test_k07_tuition_wrong_month PASSED [  7%]
+tests/adversarial/test_verifier_adversarial.py::test_k08_unconfirmed_contribution_used PASSED [  7%]
+tests/adversarial/test_verifier_adversarial.py::test_k09_facility_grade3 PASSED [  8%]
+tests/adversarial/test_verifier_adversarial.py::test_k10_liquidity_flag_flipped PASSED [  8%]
+tests/adversarial/test_verifier_adversarial.py::test_k11_reported_goal_wrong PASSED [  8%]
+tests/adversarial/test_verifier_adversarial.py::test_k13_house_used PASSED [  9%]
+tests/adversarial/test_verifier_adversarial.py::test_k14_threshold_off_by_one PASSED [  9%]
+tests/adversarial/test_verifier_adversarial.py::test_k12_explanation_invented_amount PASSED [  9%]
+tests/adversarial/test_verifier_adversarial.py::test_k07_tuition_during_military_leave PASSED [ 10%]
+tests/adversarial/test_verifier_adversarial.py::test_k15_salary_after_caregiver_quit PASSED [ 10%]
+tests/adversarial/test_verifier_adversarial.py::test_k15_db_paid_twice PASSED [ 10%]
+tests/adversarial/test_verifier_adversarial.py::test_k15_pension_not_recalculated PASSED [ 11%]
+tests/test_alerts_explain.py::test_urgency_by_lead_time PASSED           [ 11%]
+tests/test_alerts_explain.py::test_s5_sibling_stop_alerts PASSED         [ 11%]
+tests/test_alerts_explain.py::test_s1_within_threshold_and_unconfirmed PASSED [ 12%]
+tests/test_alerts_explain.py::test_over_threshold_alert_high PASSED      [ 12%]
+tests/test_alerts_explain.py::test_s0_no_care_alerts PASSED              [ 12%]
+tests/test_alerts_explain.py::test_toy_liquidity_and_tuition_alert PASSED [ 13%]
+tests/test_alerts_explain.py::test_check_amounts_rules PASSED            [ 13%]
+tests/test_alerts_explain.py::test_all_templates_pass_and_mention_human_judgment PASSED [ 13%]
+tests/test_alerts_explain.py::test_llm_explanation_ok_then_cache PASSED  [ 14%]
+tests/test_alerts_explain.py::test_llm_explanation_with_new_number_rejected PASSED [ 14%]
+tests/test_alerts_explain.py::test_r4_borderline_when_full_path_ok PASSED [ 14%]
+tests/test_appendix.py::test_every_log_entry_summarized PASSED           [ 15%]
+tests/test_appendix.py::test_verifier_section_matches_audit PASSED       [ 15%]
+tests/test_appendix.py::test_auto_sections_filled PASSED                 [ 15%]
+tests/test_appendix.py::test_verification_log_kind_and_v08_detail PASSED [ 16%]
+tests/test_appendix.py::test_logged_test_runner_exists PASSED            [ 16%]
+tests/test_balance_ratios.py::test_balance_sheet_identity PASSED         [ 16%]
+tests/test_balance_ratios.py::test_liquid_assets_exclude_house_pension_earmark PASSED [ 17%]
+tests/test_balance_ratios.py::test_ratio_denominators_net_vs_gross PASSED [ 17%]
+tests/test_balance_ratios.py::test_example_ratios_hand_check PASSED      [ 17%]
+tests/test_balance_ratios.py::test_consumption_is_490_9 PASSED           [ 18%]
+tests/test_balance_ratios.py::test_interest_in_fixed_principal_in_savings PASSED [ 18%]
+tests/test_balance_ratios.py::test_emergency_fund_two_standards PASSED   [ 18%]
+tests/test_balance_ratios.py::test_diagnose_outputs PASSED               [ 19%]
+tests/test_balance_ratios.py::test_min_liquidity_detail_and_execution_plan PASSED [ 19%]
+tests/test_balance_ratios.py::test_household_balance_formula_and_ledger PASSED [ 19%]
+tests/test_balance_ratios.py::test_liquidity_single_rule_and_2026_11_check PASSED [ 20%]
+tests/test_balance_ratios.py::test_verdict_after_refill_vs_without PASSED [ 20%]
+tests/test_care.py::test_home_breakdown_hand_calc PASSED                 [ 20%]
+tests/test_care.py::test_facility_breakdown_hand_calc PASSED             [ 21%]
+tests/test_care.py::test_facility_calendar_days_28_30_31_and_year PASSED [ 21%]
+tests/test_care.py::test_growth_steps_each_january PASSED                [ 21%]
+tests/test_care.py::test_copay_reduction PASSED                          [ 22%]
+tests/test_care.py::test_facility_eligibility_blocks_grade3 PASSED       [ 22%]
+tests/test_care.py::test_unconfirmed_contribution_not_used PASSED        [ 22%]
+tests/test_care.py::test_confirmed_and_approved_contributions_used PASSED [ 23%]
+tests/test_care.py::test_confirmed_needs_input_approval PASSED           [ 23%]
+tests/test_care.py::test_net_floored_at_zero PASSED                      [ 23%]
+tests/test_care.py::test_contribution_stops PASSED                       [ 24%]
+tests/test_care.py::test_duration_window PASSED                          [ 24%]
+tests/test_care.py::test_facility_house_rent_conditional PASSED          [ 24%]
+tests/test_care.py::test_house_rent_gate_requires_all_three PASSED       [ 25%]
+tests/test_care.py::test_allowance_absorbed_during_care PASSED           [ 25%]
+tests/test_caregiver.py::test_s8_net_burden_hand_calc PASSED             [ 25%]
+tests/test_caregiver.py::test_extended_weekend_caregiver_hand_calc PASSED [ 26%]
+tests/test_caregiver.py::test_spouse_income_db_nps_after_quit PASSED     [ 26%]
+tests/test_caregiver.py::test_quit_does_not_touch_original PASSED        [ 26%]
+tests/test_caregiver.py::test_s8_fails_with_income_loss PASSED           [ 27%]
+tests/test_caregiver.py::test_s8_explanation_mentions_purchase_threshold PASSED [ 27%]
+tests/test_caregiver.py::test_comparison_table PASSED                    [ 27%]
+tests/test_caregiver.py::test_earliest_quit_month_boundary_and_monotone PASSED [ 28%]
+tests/test_caregiver.py::test_quit_threshold_vs_care_end PASSED          [ 28%]
+tests/test_caregiver.py::test_a6_buy_care_instead_of_quit PASSED         [ 28%]
+tests/test_caregiver.py::test_a4_on_s8_does_not_move_quitter PASSED      [ 29%]
+tests/test_caregiver.py::test_r7_on_caregiver_quit PASSED                [ 29%]
+tests/test_caregiver.py::test_r7_from_household_intent_and_extraction PASSED [ 29%]
+tests/test_caregiver.py::test_customer_quit_intent_default_null PASSED   [ 30%]
+tests/test_caregiver.py::test_k15_passes_on_s8_and_skips_otherwise PASSED [ 30%]
+tests/test_caregiver.py::test_a7_family_care_leave_hand_calc PASSED      [ 30%]
+tests/test_caregiver.py::test_a8_reduced_hours_hand_calc PASSED          [ 31%]
+tests/test_caregiver.py::test_s8_framing_evidence_vs_assumption PASSED   [ 31%]
+tests/test_caregiver.py::test_duration_wording_and_key_question PASSED   [ 31%]
+tests/test_caregiver.py::test_a7_nps_excludes_unpaid_months PASSED       [ 32%]
+tests/test_caregiver.py::test_a8_and_a8n_nps_b_scaled PASSED             [ 32%]
+tests/test_caregiver.py::test_db_avg_wage_excludes_reduction_overlapping_last_3_months PASSED [ 32%]
+tests/test_cashflow.py::test_nps_not_paid_before_start PASSED            [ 33%]
+tests/test_cashflow.py::test_salary_ends_at_60 PASSED                    [ 33%]
+tests/test_cashflow.py::test_salary_steps_each_january PASSED            [ 33%]
+tests/test_cashflow.py::test_tuition_eight_semesters PASSED              [ 34%]
+tests/test_cashflow.py::test_cash_identity_every_month PASSED            [ 34%]
+tests/test_cashflow.py::test_db_lump_sum_hand_calc PASSED                [ 34%]
+tests/test_cashflow.py::test_mortgage_payment_hand_calc PASSED           [ 35%]
+tests/test_cashflow.py::test_mortgage_ends_2034_04 PASSED                [ 35%]
+tests/test_cashflow.py::test_baseline_meets_goals PASSED                 [ 35%]
+tests/test_cashflow.py::test_violation_detected_mid_period_even_if_end_ok PASSED [ 36%]
+tests/test_cashflow.py::test_pension_not_drawn_before_access_age PASSED  [ 36%]
+tests/test_cashflow.py::test_more_outflow_never_better PASSED            [ 36%]
+tests/test_cashflow.py::test_annual_taxes_and_car_replacement PASSED     [ 37%]
+tests/test_cashflow.py::test_db_both_spouses_same_month PASSED           [ 37%]
+tests/test_education.py::test_semester_lists_hand_calc[base] PASSED      [ 37%]
+tests/test_education.py::test_semester_lists_hand_calc[retake] PASSED    [ 38%]
+tests/test_education.py::test_semester_lists_hand_calc[military] PASSED  [ 38%]
+tests/test_education.py::test_semester_lists_hand_calc[retake_military] PASSED [ 38%]
+tests/test_education.py::test_military_leave_window PASSED               [ 39%]
+tests/test_education.py::test_build_semesters_generic PASSED             [ 39%]
+tests/test_education.py::test_tuition_amount_follows_academic_year PASSED [ 39%]
+tests/test_education.py::test_retake_cost_hand_calc PASSED               [ 40%]
+tests/test_education.py::test_college_living_only_while_enrolled PASSED  [ 40%]
+tests/test_education.py::test_edu_savings_and_release_follow_last_tuition PASSED [ 40%]
+tests/test_education.py::test_military_requires_male PASSED              [ 41%]
+tests/test_education.py::test_independent_verifier_per_path[base] PASSED [ 41%]
+tests/test_education.py::test_independent_verifier_per_path[retake] PASSED [ 41%]
+tests/test_education.py::test_independent_verifier_per_path[military] PASSED [ 42%]
+tests/test_education.py::test_independent_verifier_per_path[retake_military] PASSED [ 42%]
+tests/test_education.py::test_sensitivity_table PASSED                   [ 42%]
+tests/test_education.py::test_default_scenarios_use_base_path PASSED     [ 43%]
+tests/test_error_impact.py::test_five_errors_and_threshold_unchanged PASSED [ 43%]
+tests/test_error_impact.py::test_contribution_errors_blocked_by_gate_and_k08 PASSED [ 43%]
+tests/test_error_impact.py::test_cost_errors_structurally_blocked PASSED [ 44%]
+tests/test_error_impact.py::test_hand_calc PASSED                        [ 44%]
+tests/test_error_impact.py::test_answers_not_mutated PASSED              [ 44%]
+tests/test_evaluate_pairing.py::test_lcs_and_overlap PASSED              [ 45%]
+tests/test_evaluate_pairing.py::test_other_three_pairs_one_to_one_by_evidence PASSED [ 45%]
+tests/test_evaluate_pairing.py::test_one_prediction_not_used_twice_and_zero_overlap_is_missing PASSED [ 45%]
+tests/test_evaluate_pairing.py::test_null_dimensions_not_scored PASSED   [ 46%]
+tests/test_evaluate_pairing.py::test_summary_value_excluded_from_value_denominator_only PASSED [ 46%]
+tests/test_evaluate_pairing.py::test_single_field_keeps_previous_behaviour PASSED [ 46%]
+tests/test_extraction.py::test_consultations_are_fictional_and_8_to_10 PASSED [ 47%]
+tests/test_extraction.py::test_answers_human_approved_and_used PASSED    [ 47%]
+tests/test_extraction.py::test_answers_v5_fixes PASSED                   [ 47%]
+tests/test_extraction.py::test_answer_drafts_pass_validator PASSED       [ 48%]
+tests/test_extraction.py::test_failure_cases_and_s1_s3_info_covered PASSED [ 48%]
+tests/test_extraction.py::test_schema_strict PASSED                      [ 48%]
+tests/test_extraction.py::test_unit_normalization_hand_calc PASSED       [ 49%]
+tests/test_extraction.py::test_approval_rules PASSED                     [ 49%]
+tests/test_extraction.py::test_evaluate_hand_calc PASSED                 [ 49%]
+tests/test_extraction.py::test_evaluate_perfect_extraction PASSED        [ 50%]
+tests/test_extraction.py::test_evaluate_skips_missing_extraction PASSED  [ 50%]
+tests/test_extraction.py::test_request_shape PASSED                      [ 50%]
+tests/test_extraction.py::test_no_key_no_cache PASSED                    [ 50%]
+tests/test_extraction.py::test_live_writes_cache_then_replay PASSED      [ 51%]
+tests/test_extraction.py::test_stale_or_handwritten_cache_rejected PASSED [ 51%]
+tests/test_extraction.py::test_refusal_falls_back_to_cache PASSED        [ 51%]
+tests/test_extraction.py::test_answers_v4_attributes_and_normalization PASSED [ 52%]
+tests/test_extraction.py::test_attribute_accuracy_uses_normalized_times PASSED [ 52%]
+tests/test_extraction.py::test_c03_annual_upper_limit_not_monthly PASSED [ 52%]
+tests/test_extraction.py::test_c01_term_matches_customer_mortgage PASSED [ 53%]
+tests/test_extraction.py::test_v4_conflicting_definition_and_attrs PASSED [ 53%]
+tests/test_first_month.py::test_s1_first_month_includes_care PASSED      [ 53%]
+tests/test_first_month.py::test_s0_first_month_unchanged PASSED          [ 54%]
+tests/test_first_month.py::test_ledger_check_holds_with_care PASSED      [ 54%]
+tests/test_first_month.py::test_strong_target_includes_care PASSED       [ 54%]
+tests/test_first_month.py::test_include_care_default_off_s0_identical PASSED [ 55%]
+tests/test_hand_calc.py::test_loan_payment_hand_calc PASSED              [ 55%]
+tests/test_hand_calc.py::test_toy_month_by_month PASSED                  [ 55%]
+tests/test_hand_calc.py::test_toy_house_never_used PASSED                [ 56%]
+tests/test_holdout.py::test_record_then_check_detects_change PASSED      [ 56%]
+tests/test_holdout.py::test_crlf_does_not_change_hash PASSED             [ 56%]
+tests/test_holdout.py::test_freeze_refused_after_holdout_added PASSED    [ 57%]
+tests/test_holdout.py::test_preflight_order_and_run_once PASSED          [ 57%]
+tests/test_holdout.py::test_preflight_rejects_changed_code PASSED        [ 57%]
+tests/test_holdout.py::test_real_frozen_files_exist_and_holdout_only_after_freeze PASSED [ 58%]
+tests/test_holdout.py::test_refreeze_keeps_prompt_and_schema_hashes PASSED [ 58%]
+tests/test_holdout.py::test_record_keeps_history PASSED                  [ 58%]
+tests/test_holdout.py::test_holdout_report_dimensions PASSED             [ 59%]
+tests/test_holdout_review.py::test_mismatch_counts_match_recorded_metrics PASSED [ 59%]
+tests/test_holdout_review.py::test_comparison_does_not_change_scores PASSED [ 59%]
+tests/test_loan.py::test_schedule_clears_balance PASSED                  [ 60%]
+tests/test_loan.py::test_example_mortgage_payment PASSED                 [ 60%]
+tests/test_loan.py::test_zero_rate PASSED                                [ 60%]
+tests/test_loan.py::test_unsupported_method PASSED                       [ 61%]
+tests/test_longterm.py::test_long_term_hand_calc PASSED                  [ 61%]
+tests/test_longterm.py::test_95_adds_the_extra_60_months PASSED          [ 61%]
+tests/test_longterm.py::test_pension_accounts_after_tax PASSED           [ 62%]
+tests/test_longterm.py::test_care_continuing_after_2041_raises_need PASSED [ 62%]
+tests/test_longterm.py::test_retirement_living_replaces_consumption PASSED [ 62%]
+tests/test_longterm.py::test_retirement_target_is_long_term_pv_90 PASSED [ 63%]
+tests/test_longterm.py::test_baseline_nps_covers_retirement_living PASSED [ 63%]
+tests/test_longterm.py::test_fixed_target_override PASSED                [ 63%]
+tests/test_ltc2027_official.py::test_default_is_growth3_unchanged PASSED [ 64%]
+tests/test_ltc2027_official.py::test_official2027_jan_hand_calc PASSED   [ 64%]
+tests/test_ltc2027_official.py::test_official2027_2026_months_identical_and_2028_growth PASSED [ 64%]
+tests/test_ltc2027_official.py::test_official2027_facility_daily PASSED  [ 65%]
+tests/test_ltc2027_official.py::test_official2027_s1_goals_same PASSED   [ 65%]
+tests/test_ltc2027_official.py::test_unknown_table_rejected PASSED       [ 65%]
+tests/test_mismatch.py::test_text_contains_rule PASSED                   [ 66%]
+tests/test_mismatch.py::test_bound_rule PASSED                           [ 66%]
+tests/test_mismatch.py::test_review_on_real_report PASSED                [ 66%]
+tests/test_mismatch.py::test_human_final_classification_and_stages PASSED [ 67%]
+tests/test_model.py::test_months_roundtrip PASSED                        [ 67%]
+tests/test_model.py::test_policy_has_source_and_status PASSED            [ 67%]
+tests/test_model.py::test_nps_start_month_by_birth_year PASSED           [ 68%]
+tests/test_model.py::test_example_key_dates PASSED                       [ 68%]
+tests/test_model.py::test_customer_numbers_are_example PASSED            [ 68%]
+tests/test_model.py::test_unconfirmed_care_inputs_tracked PASSED         [ 69%]
+tests/test_model.py::test_invalid_status_rejected PASSED                 [ 69%]
+tests/test_model.py::test_unknown_savings_target_rejected PASSED         [ 69%]
+tests/test_nps.py::test_alpha_schedule PASSED                            [ 70%]
+tests/test_nps.py::test_head_hand_calc PASSED                            [ 70%]
+tests/test_nps.py::test_spouse_hand_calc PASSED                          [ 70%]
+tests/test_nps.py::test_household_uses_formula_and_indexes_to_start PASSED [ 71%]
+tests/test_nps.py::test_pension_refreshed_when_retire_age_changes PASSED [ 71%]
+tests/test_nps_ltc2027.py::test_nps_ledger_hand_calc PASSED              [ 71%]
+tests/test_nps_ltc2027.py::test_ltc_2027_jan_hand_calc PASSED            [ 72%]
+tests/test_nps_ltc2027.py::test_ltc_2027_keeps_baseline_and_goals PASSED [ 72%]
+tests/test_report.py::test_cross_check_all_ok PASSED                     [ 72%]
+tests/test_report.py::test_fig_csv_matches_fresh_engine_run[fig1_liquidity-fig1_data] PASSED [ 73%]
+tests/test_report.py::test_fig_csv_matches_fresh_engine_run[fig3_quit_timing-fig3_data] PASSED [ 73%]
+tests/test_report.py::test_png_a4_width_300dpi[fig1_liquidity] PASSED    [ 73%]
+tests/test_report.py::test_png_a4_width_300dpi[fig2_threshold] PASSED    [ 74%]
+tests/test_report.py::test_png_a4_width_300dpi[fig3_quit_timing] PASSED  [ 74%]
+tests/test_report.py::test_png_a4_width_300dpi[fig4_s1_vs_s8] PASSED     [ 74%]
+tests/test_report.py::test_png_a4_width_300dpi[fig5_sensitivity] PASSED  [ 75%]
+tests/test_report.py::test_png_a4_width_300dpi[fig6_extraction] PASSED   [ 75%]
+tests/test_report.py::test_captions_use_engine_values PASSED             [ 75%]
+tests/test_report.py::test_tables_textbook_classification PASSED         [ 76%]
+tests/test_report.py::test_monitoring_plan_dates_from_engine PASSED      [ 76%]
+tests/test_report.py::test_fig1_cma_same_basis_as_liquidity_judgement PASSED [ 76%]
+tests/test_scenarios_alternatives.py::test_toy_care_cost_is_280 PASSED   [ 77%]
+tests/test_scenarios_alternatives.py::test_a1_min_cut_hand_calc PASSED   [ 77%]
+tests/test_scenarios_alternatives.py::test_a5_additional_contribution_hand_calc PASSED [ 77%]
+tests/test_scenarios_alternatives.py::test_s0_to_s8_same_customer PASSED [ 78%]
+tests/test_scenarios_alternatives.py::test_unconfirmed_vs_assumed_contributions PASSED [ 78%]
+tests/test_scenarios_alternatives.py::test_care_formula_shows_intermediate_values PASSED [ 78%]
+tests/test_scenarios_alternatives.py::test_scenario_assumptions_approved_but_base_still_unconfirmed PASSED [ 79%]
+tests/test_scenarios_alternatives.py::test_threshold_same_regardless_of_sharing PASSED [ 79%]
+tests/test_scenarios_alternatives.py::test_s5_sibling_stop PASSED        [ 79%]
+tests/test_scenarios_alternatives.py::test_s6_longer_and_costlier PASSED [ 80%]
+tests/test_scenarios_alternatives.py::test_care_suitability_note_everywhere PASSED [ 80%]
+tests/test_scenarios_alternatives.py::test_alternatives_same_format PASSED [ 80%]
+tests/test_scenarios_alternatives.py::test_a1_zero_when_base_already_meets PASSED [ 81%]
+tests/test_scenarios_alternatives.py::test_a1_boundary_example PASSED    [ 81%]
+tests/test_scenarios_alternatives.py::test_a3_conditional PASSED         [ 81%]
+tests/test_scenarios_alternatives.py::test_a4_first_option_that_works PASSED [ 82%]
+tests/test_scenarios_alternatives.py::test_a5_threshold_unchanged PASSED [ 82%]
+tests/test_scenarios_alternatives.py::test_s7_redesign PASSED            [ 82%]
+tests/test_scenarios_alternatives.py::test_net_care_vs_additional_outflow PASSED [ 83%]
+tests/test_scenarios_alternatives.py::test_s5_before_after_amounts PASSED [ 83%]
+tests/test_sensitivity.py::test_all_variants_present PASSED              [ 83%]
+tests/test_sensitivity.py::test_directions PASSED                        [ 84%]
+tests/test_sensitivity.py::test_no_conclusion_flip_reported_as_list PASSED [ 84%]
+tests/test_sensitivity.py::test_scholarship_variant_hand_calc PASSED     [ 84%]
+tests/test_sensitivity.py::test_min_living_variant PASSED                [ 85%]
+tests/test_sensitivity_income.py::test_scale_changes_only_income PASSED  [ 85%]
+tests/test_sensitivity_income.py::test_hand_calc_income_x07 PASSED       [ 85%]
+tests/test_sensitivity_income.py::test_base_row_matches_main_results PASSED [ 86%]
+tests/test_sensitivity_income.py::test_lower_income_breaks_earlier PASSED [ 86%]
+tests/test_sensitivity_income.py::test_min_liquidity_unchanged PASSED    [ 86%]
+tests/test_sensitivity_income.py::test_mode_b_scales_consumption_and_savings_only PASSED [ 87%]
+tests/test_sensitivity_income.py::test_hand_calc_mode_b_x07 PASSED       [ 87%]
+tests/test_sensitivity_income.py::test_mode_b_results PASSED             [ 87%]
+tests/test_stress.py::test_threshold_hand_calc PASSED                    [ 88%]
+tests/test_stress.py::test_duration_hand_calc PASSED                     [ 88%]
+tests/test_stress.py::test_duration_censored_at_horizon PASSED           [ 88%]
+tests/test_stress.py::test_monotone_fallback_detects_non_monotone PASSED [ 89%]
+tests/test_stress.py::test_monotone_binary_matches_linear PASSED         [ 89%]
+tests/test_stress.py::test_example_threshold_integer_boundary PASSED     [ 89%]
+tests/test_stress.py::test_threshold_non_increasing_with_duration PASSED [ 90%]
+tests/test_stress.py::test_threshold_unchanged_by_contribution_but_verdict_changes PASSED [ 90%]
+tests/test_stress.py::test_first_violation_events_sorted PASSED          [ 90%]
+tests/test_stress.py::test_baseline_has_no_violation PASSED              [ 91%]
+tests/test_stress.py::test_transmission PASSED                           [ 91%]
+tests/test_stress.py::test_60_120_threshold_equal_reason PASSED          [ 91%]
+tests/test_stress.py::test_duration_threshold_is_censored PASSED         [ 92%]
+tests/test_submission.py::test_detects_each_violation PASSED             [ 92%]
+tests/test_submission.py::test_key_prefix_mention_is_not_a_key PASSED    [ 92%]
+tests/test_submission.py::test_blocklist_template_is_empty_and_excluded PASSED [ 93%]
+tests/test_submission.py::test_repository_zip_passes PASSED              [ 93%]
+tests/test_ui.py::test_screen1_demo_mode_label PASSED                    [ 93%]
+tests/test_ui.py::test_screen2_runs_and_shows_verdict PASSED             [ 94%]
+tests/test_ui.py::test_screen2_diagnosis_uses_selected_care_scenario PASSED [ 94%]
+tests/test_ui.py::test_diagnosis_view_s1_matches_report_and_s0_unchanged PASSED [ 94%]
+tests/test_ui.py::test_screen2_assumed_sharing_changes_verdict_not_threshold PASSED [ 95%]
+tests/test_ui.py::test_screen3_runs PASSED                               [ 95%]
+tests/test_ui.py::test_ui_contributions_need_reviewer_and_approval PASSED [ 95%]
+tests/test_ui.py::test_ui_input_sharing_flows_to_engine PASSED           [ 96%]
+tests/test_ui.py::test_edit_history PASSED                               [ 96%]
+tests/test_ui.py::test_extraction_view_demo_never_calls_live PASSED      [ 96%]
+tests/test_ui.py::test_screen3_caregiver_quit_section PASSED             [ 97%]
+tests/test_ui.py::test_screen3_verdict_labels PASSED                     [ 97%]
+tests/test_ui.py::test_shock_view_borderline_label PASSED                [ 97%]
+tests/test_ui.py::test_screen1_contribution_timeline PASSED              [ 98%]
+tests/test_verify.py::test_all_checks_pass_on_example PASSED             [ 98%]
+tests/test_verify.py::test_indep_loan_hand_calc PASSED                   [ 98%]
+tests/test_verify.py::test_indep_nps_and_tuition PASSED                  [ 99%]
+tests/test_verify.py::test_indep_retirement_target_matches_engine PASSED [ 99%]
+tests/test_verify.py::test_k14_threshold_hand_calc PASSED                [ 99%]
+tests/test_verify.py::test_k11_detects_goal_mismatch_on_toy PASSED       [100%]
+
+==================================== PASSES ====================================
+_________________________ test_screen1_demo_mode_label _________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:06:51.748 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_____________________ test_screen2_runs_and_shows_verdict ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:06:52.610 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+______________ test_screen2_diagnosis_uses_selected_care_scenario ______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:06:53.784 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+__________ test_screen2_assumed_sharing_changes_verdict_not_threshold __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:06:54.218 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+______________________________ test_screen3_runs _______________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:06:55.345 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_____________________ test_screen3_caregiver_quit_section ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:07:07.772 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+_________________________ test_screen3_verdict_labels __________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:07:08.214 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+______________________ test_screen1_contribution_timeline ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 14:07:09.210 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ============================
+PASSED tests/adversarial/test_extraction_adversarial.py::test_annual_converted_to_monthly_is_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_fabricated_quote_is_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_paraphrase_rejected_but_whitespace_tolerated
+PASSED tests/adversarial/test_extraction_adversarial.py::test_hedged_promise_marked_confirmed_is_flagged_and_counted
+PASSED tests/adversarial/test_extraction_adversarial.py::test_family_total_taken_as_client_share
+PASSED tests/adversarial/test_extraction_adversarial.py::test_relative_year_converted_is_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_computed_client_share_is_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_text_value_not_in_quote_is_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_schema_violations_are_caught
+PASSED tests/adversarial/test_extraction_adversarial.py::test_missing_evidence_is_caught
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_nps_start_moved_before_legal_age_in_input
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_house_classified_as_liquid
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_end_only_liquidity_check_hides_mid_violation
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_unconfirmed_contribution_leaks_into_cashflow
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_explanation_amount_off_by_one_manwon
+PASSED tests/adversarial/test_rule_violations_adversarial.py::test_s8_income_hidden_in_total_after_quit
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k01_tampered_balance_sheet
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k02_cash_created_from_nothing
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k03_salary_after_retirement
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k04_missing_mortgage_payment
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k05_double_counted_transfer
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k06_pension_before_start
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k07_tuition_wrong_month
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k08_unconfirmed_contribution_used
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k09_facility_grade3
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k10_liquidity_flag_flipped
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k11_reported_goal_wrong
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k13_house_used
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k14_threshold_off_by_one
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k12_explanation_invented_amount
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k07_tuition_during_military_leave
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k15_salary_after_caregiver_quit
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k15_db_paid_twice
+PASSED tests/adversarial/test_verifier_adversarial.py::test_k15_pension_not_recalculated
+PASSED tests/test_alerts_explain.py::test_urgency_by_lead_time
+PASSED tests/test_alerts_explain.py::test_s5_sibling_stop_alerts
+PASSED tests/test_alerts_explain.py::test_s1_within_threshold_and_unconfirmed
+PASSED tests/test_alerts_explain.py::test_over_threshold_alert_high
+PASSED tests/test_alerts_explain.py::test_s0_no_care_alerts
+PASSED tests/test_alerts_explain.py::test_toy_liquidity_and_tuition_alert
+PASSED tests/test_alerts_explain.py::test_check_amounts_rules
+PASSED tests/test_alerts_explain.py::test_all_templates_pass_and_mention_human_judgment
+PASSED tests/test_alerts_explain.py::test_llm_explanation_ok_then_cache
+PASSED tests/test_alerts_explain.py::test_llm_explanation_with_new_number_rejected
+PASSED tests/test_alerts_explain.py::test_r4_borderline_when_full_path_ok
+PASSED tests/test_appendix.py::test_every_log_entry_summarized
+PASSED tests/test_appendix.py::test_verifier_section_matches_audit
+PASSED tests/test_appendix.py::test_auto_sections_filled
+PASSED tests/test_appendix.py::test_verification_log_kind_and_v08_detail
+PASSED tests/test_appendix.py::test_logged_test_runner_exists
+PASSED tests/test_balance_ratios.py::test_balance_sheet_identity
+PASSED tests/test_balance_ratios.py::test_liquid_assets_exclude_house_pension_earmark
+PASSED tests/test_balance_ratios.py::test_ratio_denominators_net_vs_gross
+PASSED tests/test_balance_ratios.py::test_example_ratios_hand_check
+PASSED tests/test_balance_ratios.py::test_consumption_is_490_9
+PASSED tests/test_balance_ratios.py::test_interest_in_fixed_principal_in_savings
+PASSED tests/test_balance_ratios.py::test_emergency_fund_two_standards
+PASSED tests/test_balance_ratios.py::test_diagnose_outputs
+PASSED tests/test_balance_ratios.py::test_min_liquidity_detail_and_execution_plan
+PASSED tests/test_balance_ratios.py::test_household_balance_formula_and_ledger
+PASSED tests/test_balance_ratios.py::test_liquidity_single_rule_and_2026_11_check
+PASSED tests/test_balance_ratios.py::test_verdict_after_refill_vs_without
+PASSED tests/test_care.py::test_home_breakdown_hand_calc
+PASSED tests/test_care.py::test_facility_breakdown_hand_calc
+PASSED tests/test_care.py::test_facility_calendar_days_28_30_31_and_year
+PASSED tests/test_care.py::test_growth_steps_each_january
+PASSED tests/test_care.py::test_copay_reduction
+PASSED tests/test_care.py::test_facility_eligibility_blocks_grade3
+PASSED tests/test_care.py::test_unconfirmed_contribution_not_used
+PASSED tests/test_care.py::test_confirmed_and_approved_contributions_used
+PASSED tests/test_care.py::test_confirmed_needs_input_approval
+PASSED tests/test_care.py::test_net_floored_at_zero
+PASSED tests/test_care.py::test_contribution_stops
+PASSED tests/test_care.py::test_duration_window
+PASSED tests/test_care.py::test_facility_house_rent_conditional
+PASSED tests/test_care.py::test_house_rent_gate_requires_all_three
+PASSED tests/test_care.py::test_allowance_absorbed_during_care
+PASSED tests/test_caregiver.py::test_s8_net_burden_hand_calc
+PASSED tests/test_caregiver.py::test_extended_weekend_caregiver_hand_calc
+PASSED tests/test_caregiver.py::test_spouse_income_db_nps_after_quit
+PASSED tests/test_caregiver.py::test_quit_does_not_touch_original
+PASSED tests/test_caregiver.py::test_s8_fails_with_income_loss
+PASSED tests/test_caregiver.py::test_s8_explanation_mentions_purchase_threshold
+PASSED tests/test_caregiver.py::test_comparison_table
+PASSED tests/test_caregiver.py::test_earliest_quit_month_boundary_and_monotone
+PASSED tests/test_caregiver.py::test_quit_threshold_vs_care_end
+PASSED tests/test_caregiver.py::test_a6_buy_care_instead_of_quit
+PASSED tests/test_caregiver.py::test_a4_on_s8_does_not_move_quitter
+PASSED tests/test_caregiver.py::test_r7_on_caregiver_quit
+PASSED tests/test_caregiver.py::test_r7_from_household_intent_and_extraction
+PASSED tests/test_caregiver.py::test_customer_quit_intent_default_null
+PASSED tests/test_caregiver.py::test_k15_passes_on_s8_and_skips_otherwise
+PASSED tests/test_caregiver.py::test_a7_family_care_leave_hand_calc
+PASSED tests/test_caregiver.py::test_a8_reduced_hours_hand_calc
+PASSED tests/test_caregiver.py::test_s8_framing_evidence_vs_assumption
+PASSED tests/test_caregiver.py::test_duration_wording_and_key_question
+PASSED tests/test_caregiver.py::test_a7_nps_excludes_unpaid_months
+PASSED tests/test_caregiver.py::test_a8_and_a8n_nps_b_scaled
+PASSED tests/test_caregiver.py::test_db_avg_wage_excludes_reduction_overlapping_last_3_months
+PASSED tests/test_cashflow.py::test_nps_not_paid_before_start
+PASSED tests/test_cashflow.py::test_salary_ends_at_60
+PASSED tests/test_cashflow.py::test_salary_steps_each_january
+PASSED tests/test_cashflow.py::test_tuition_eight_semesters
+PASSED tests/test_cashflow.py::test_cash_identity_every_month
+PASSED tests/test_cashflow.py::test_db_lump_sum_hand_calc
+PASSED tests/test_cashflow.py::test_mortgage_payment_hand_calc
+PASSED tests/test_cashflow.py::test_mortgage_ends_2034_04
+PASSED tests/test_cashflow.py::test_baseline_meets_goals
+PASSED tests/test_cashflow.py::test_violation_detected_mid_period_even_if_end_ok
+PASSED tests/test_cashflow.py::test_pension_not_drawn_before_access_age
+PASSED tests/test_cashflow.py::test_more_outflow_never_better
+PASSED tests/test_cashflow.py::test_annual_taxes_and_car_replacement
+PASSED tests/test_cashflow.py::test_db_both_spouses_same_month
+PASSED tests/test_education.py::test_semester_lists_hand_calc[base]
+PASSED tests/test_education.py::test_semester_lists_hand_calc[retake]
+PASSED tests/test_education.py::test_semester_lists_hand_calc[military]
+PASSED tests/test_education.py::test_semester_lists_hand_calc[retake_military]
+PASSED tests/test_education.py::test_military_leave_window
+PASSED tests/test_education.py::test_build_semesters_generic
+PASSED tests/test_education.py::test_tuition_amount_follows_academic_year
+PASSED tests/test_education.py::test_retake_cost_hand_calc
+PASSED tests/test_education.py::test_college_living_only_while_enrolled
+PASSED tests/test_education.py::test_edu_savings_and_release_follow_last_tuition
+PASSED tests/test_education.py::test_military_requires_male
+PASSED tests/test_education.py::test_independent_verifier_per_path[base]
+PASSED tests/test_education.py::test_independent_verifier_per_path[retake]
+PASSED tests/test_education.py::test_independent_verifier_per_path[military]
+PASSED tests/test_education.py::test_independent_verifier_per_path[retake_military]
+PASSED tests/test_education.py::test_sensitivity_table
+PASSED tests/test_education.py::test_default_scenarios_use_base_path
+PASSED tests/test_error_impact.py::test_five_errors_and_threshold_unchanged
+PASSED tests/test_error_impact.py::test_contribution_errors_blocked_by_gate_and_k08
+PASSED tests/test_error_impact.py::test_cost_errors_structurally_blocked
+PASSED tests/test_error_impact.py::test_hand_calc
+PASSED tests/test_error_impact.py::test_answers_not_mutated
+PASSED tests/test_evaluate_pairing.py::test_lcs_and_overlap
+PASSED tests/test_evaluate_pairing.py::test_other_three_pairs_one_to_one_by_evidence
+PASSED tests/test_evaluate_pairing.py::test_one_prediction_not_used_twice_and_zero_overlap_is_missing
+PASSED tests/test_evaluate_pairing.py::test_null_dimensions_not_scored
+PASSED tests/test_evaluate_pairing.py::test_summary_value_excluded_from_value_denominator_only
+PASSED tests/test_evaluate_pairing.py::test_single_field_keeps_previous_behaviour
+PASSED tests/test_extraction.py::test_consultations_are_fictional_and_8_to_10
+PASSED tests/test_extraction.py::test_answers_human_approved_and_used
+PASSED tests/test_extraction.py::test_answers_v5_fixes
+PASSED tests/test_extraction.py::test_answer_drafts_pass_validator
+PASSED tests/test_extraction.py::test_failure_cases_and_s1_s3_info_covered
+PASSED tests/test_extraction.py::test_schema_strict
+PASSED tests/test_extraction.py::test_unit_normalization_hand_calc
+PASSED tests/test_extraction.py::test_approval_rules
+PASSED tests/test_extraction.py::test_evaluate_hand_calc
+PASSED tests/test_extraction.py::test_evaluate_perfect_extraction
+PASSED tests/test_extraction.py::test_evaluate_skips_missing_extraction
+PASSED tests/test_extraction.py::test_request_shape
+PASSED tests/test_extraction.py::test_no_key_no_cache
+PASSED tests/test_extraction.py::test_live_writes_cache_then_replay
+PASSED tests/test_extraction.py::test_stale_or_handwritten_cache_rejected
+PASSED tests/test_extraction.py::test_refusal_falls_back_to_cache
+PASSED tests/test_extraction.py::test_answers_v4_attributes_and_normalization
+PASSED tests/test_extraction.py::test_attribute_accuracy_uses_normalized_times
+PASSED tests/test_extraction.py::test_c03_annual_upper_limit_not_monthly
+PASSED tests/test_extraction.py::test_c01_term_matches_customer_mortgage
+PASSED tests/test_extraction.py::test_v4_conflicting_definition_and_attrs
+PASSED tests/test_first_month.py::test_s1_first_month_includes_care
+PASSED tests/test_first_month.py::test_s0_first_month_unchanged
+PASSED tests/test_first_month.py::test_ledger_check_holds_with_care
+PASSED tests/test_first_month.py::test_strong_target_includes_care
+PASSED tests/test_first_month.py::test_include_care_default_off_s0_identical
+PASSED tests/test_hand_calc.py::test_loan_payment_hand_calc
+PASSED tests/test_hand_calc.py::test_toy_month_by_month
+PASSED tests/test_hand_calc.py::test_toy_house_never_used
+PASSED tests/test_holdout.py::test_record_then_check_detects_change
+PASSED tests/test_holdout.py::test_crlf_does_not_change_hash
+PASSED tests/test_holdout.py::test_freeze_refused_after_holdout_added
+PASSED tests/test_holdout.py::test_preflight_order_and_run_once
+PASSED tests/test_holdout.py::test_preflight_rejects_changed_code
+PASSED tests/test_holdout.py::test_real_frozen_files_exist_and_holdout_only_after_freeze
+PASSED tests/test_holdout.py::test_refreeze_keeps_prompt_and_schema_hashes
+PASSED tests/test_holdout.py::test_record_keeps_history
+PASSED tests/test_holdout.py::test_holdout_report_dimensions
+PASSED tests/test_holdout_review.py::test_mismatch_counts_match_recorded_metrics
+PASSED tests/test_holdout_review.py::test_comparison_does_not_change_scores
+PASSED tests/test_loan.py::test_schedule_clears_balance
+PASSED tests/test_loan.py::test_example_mortgage_payment
+PASSED tests/test_loan.py::test_zero_rate
+PASSED tests/test_loan.py::test_unsupported_method
+PASSED tests/test_longterm.py::test_long_term_hand_calc
+PASSED tests/test_longterm.py::test_95_adds_the_extra_60_months
+PASSED tests/test_longterm.py::test_pension_accounts_after_tax
+PASSED tests/test_longterm.py::test_care_continuing_after_2041_raises_need
+PASSED tests/test_longterm.py::test_retirement_living_replaces_consumption
+PASSED tests/test_longterm.py::test_retirement_target_is_long_term_pv_90
+PASSED tests/test_longterm.py::test_baseline_nps_covers_retirement_living
+PASSED tests/test_longterm.py::test_fixed_target_override
+PASSED tests/test_ltc2027_official.py::test_default_is_growth3_unchanged
+PASSED tests/test_ltc2027_official.py::test_official2027_jan_hand_calc
+PASSED tests/test_ltc2027_official.py::test_official2027_2026_months_identical_and_2028_growth
+PASSED tests/test_ltc2027_official.py::test_official2027_facility_daily
+PASSED tests/test_ltc2027_official.py::test_official2027_s1_goals_same
+PASSED tests/test_ltc2027_official.py::test_unknown_table_rejected
+PASSED tests/test_mismatch.py::test_text_contains_rule
+PASSED tests/test_mismatch.py::test_bound_rule
+PASSED tests/test_mismatch.py::test_review_on_real_report
+PASSED tests/test_mismatch.py::test_human_final_classification_and_stages
+PASSED tests/test_model.py::test_months_roundtrip
+PASSED tests/test_model.py::test_policy_has_source_and_status
+PASSED tests/test_model.py::test_nps_start_month_by_birth_year
+PASSED tests/test_model.py::test_example_key_dates
+PASSED tests/test_model.py::test_customer_numbers_are_example
+PASSED tests/test_model.py::test_unconfirmed_care_inputs_tracked
+PASSED tests/test_model.py::test_invalid_status_rejected
+PASSED tests/test_model.py::test_unknown_savings_target_rejected
+PASSED tests/test_nps.py::test_alpha_schedule
+PASSED tests/test_nps.py::test_head_hand_calc
+PASSED tests/test_nps.py::test_spouse_hand_calc
+PASSED tests/test_nps.py::test_household_uses_formula_and_indexes_to_start
+PASSED tests/test_nps.py::test_pension_refreshed_when_retire_age_changes
+PASSED tests/test_nps_ltc2027.py::test_nps_ledger_hand_calc
+PASSED tests/test_nps_ltc2027.py::test_ltc_2027_jan_hand_calc
+PASSED tests/test_nps_ltc2027.py::test_ltc_2027_keeps_baseline_and_goals
+PASSED tests/test_report.py::test_cross_check_all_ok
+PASSED tests/test_report.py::test_fig_csv_matches_fresh_engine_run[fig1_liquidity-fig1_data]
+PASSED tests/test_report.py::test_fig_csv_matches_fresh_engine_run[fig3_quit_timing-fig3_data]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig1_liquidity]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig2_threshold]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig3_quit_timing]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig4_s1_vs_s8]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig5_sensitivity]
+PASSED tests/test_report.py::test_png_a4_width_300dpi[fig6_extraction]
+PASSED tests/test_report.py::test_captions_use_engine_values
+PASSED tests/test_report.py::test_tables_textbook_classification
+PASSED tests/test_report.py::test_monitoring_plan_dates_from_engine
+PASSED tests/test_report.py::test_fig1_cma_same_basis_as_liquidity_judgement
+PASSED tests/test_scenarios_alternatives.py::test_toy_care_cost_is_280
+PASSED tests/test_scenarios_alternatives.py::test_a1_min_cut_hand_calc
+PASSED tests/test_scenarios_alternatives.py::test_a5_additional_contribution_hand_calc
+PASSED tests/test_scenarios_alternatives.py::test_s0_to_s8_same_customer
+PASSED tests/test_scenarios_alternatives.py::test_unconfirmed_vs_assumed_contributions
+PASSED tests/test_scenarios_alternatives.py::test_care_formula_shows_intermediate_values
+PASSED tests/test_scenarios_alternatives.py::test_scenario_assumptions_approved_but_base_still_unconfirmed
+PASSED tests/test_scenarios_alternatives.py::test_threshold_same_regardless_of_sharing
+PASSED tests/test_scenarios_alternatives.py::test_s5_sibling_stop
+PASSED tests/test_scenarios_alternatives.py::test_s6_longer_and_costlier
+PASSED tests/test_scenarios_alternatives.py::test_care_suitability_note_everywhere
+PASSED tests/test_scenarios_alternatives.py::test_alternatives_same_format
+PASSED tests/test_scenarios_alternatives.py::test_a1_zero_when_base_already_meets
+PASSED tests/test_scenarios_alternatives.py::test_a1_boundary_example
+PASSED tests/test_scenarios_alternatives.py::test_a3_conditional
+PASSED tests/test_scenarios_alternatives.py::test_a4_first_option_that_works
+PASSED tests/test_scenarios_alternatives.py::test_a5_threshold_unchanged
+PASSED tests/test_scenarios_alternatives.py::test_s7_redesign
+PASSED tests/test_scenarios_alternatives.py::test_net_care_vs_additional_outflow
+PASSED tests/test_scenarios_alternatives.py::test_s5_before_after_amounts
+PASSED tests/test_sensitivity.py::test_all_variants_present
+PASSED tests/test_sensitivity.py::test_directions
+PASSED tests/test_sensitivity.py::test_no_conclusion_flip_reported_as_list
+PASSED tests/test_sensitivity.py::test_scholarship_variant_hand_calc
+PASSED tests/test_sensitivity.py::test_min_living_variant
+PASSED tests/test_sensitivity_income.py::test_scale_changes_only_income
+PASSED tests/test_sensitivity_income.py::test_hand_calc_income_x07
+PASSED tests/test_sensitivity_income.py::test_base_row_matches_main_results
+PASSED tests/test_sensitivity_income.py::test_lower_income_breaks_earlier
+PASSED tests/test_sensitivity_income.py::test_min_liquidity_unchanged
+PASSED tests/test_sensitivity_income.py::test_mode_b_scales_consumption_and_savings_only
+PASSED tests/test_sensitivity_income.py::test_hand_calc_mode_b_x07
+PASSED tests/test_sensitivity_income.py::test_mode_b_results
+PASSED tests/test_stress.py::test_threshold_hand_calc
+PASSED tests/test_stress.py::test_duration_hand_calc
+PASSED tests/test_stress.py::test_duration_censored_at_horizon
+PASSED tests/test_stress.py::test_monotone_fallback_detects_non_monotone
+PASSED tests/test_stress.py::test_monotone_binary_matches_linear
+PASSED tests/test_stress.py::test_example_threshold_integer_boundary
+PASSED tests/test_stress.py::test_threshold_non_increasing_with_duration
+PASSED tests/test_stress.py::test_threshold_unchanged_by_contribution_but_verdict_changes
+PASSED tests/test_stress.py::test_first_violation_events_sorted
+PASSED tests/test_stress.py::test_baseline_has_no_violation
+PASSED tests/test_stress.py::test_transmission
+PASSED tests/test_stress.py::test_60_120_threshold_equal_reason
+PASSED tests/test_stress.py::test_duration_threshold_is_censored
+PASSED tests/test_submission.py::test_detects_each_violation
+PASSED tests/test_submission.py::test_key_prefix_mention_is_not_a_key
+PASSED tests/test_submission.py::test_blocklist_template_is_empty_and_excluded
+PASSED tests/test_submission.py::test_repository_zip_passes
+PASSED tests/test_ui.py::test_screen1_demo_mode_label
+PASSED tests/test_ui.py::test_screen2_runs_and_shows_verdict
+PASSED tests/test_ui.py::test_screen2_diagnosis_uses_selected_care_scenario
+PASSED tests/test_ui.py::test_diagnosis_view_s1_matches_report_and_s0_unchanged
+PASSED tests/test_ui.py::test_screen2_assumed_sharing_changes_verdict_not_threshold
+PASSED tests/test_ui.py::test_screen3_runs
+PASSED tests/test_ui.py::test_ui_contributions_need_reviewer_and_approval
+PASSED tests/test_ui.py::test_ui_input_sharing_flows_to_engine
+PASSED tests/test_ui.py::test_edit_history
+PASSED tests/test_ui.py::test_extraction_view_demo_never_calls_live
+PASSED tests/test_ui.py::test_screen3_caregiver_quit_section
+PASSED tests/test_ui.py::test_screen3_verdict_labels
+PASSED tests/test_ui.py::test_shock_view_borderline_label
+PASSED tests/test_ui.py::test_screen1_contribution_timeline
+PASSED tests/test_verify.py::test_all_checks_pass_on_example
+PASSED tests/test_verify.py::test_indep_loan_hand_calc
+PASSED tests/test_verify.py::test_indep_nps_and_tuition
+PASSED tests/test_verify.py::test_indep_retirement_target_matches_engine
+PASSED tests/test_verify.py::test_k14_threshold_hand_calc
+PASSED tests/test_verify.py::test_k11_detects_goal_mismatch_on_toy
+============================= 302 passed in 45.78s =============================

@@ -1,0 +1,105 @@
+{
+  "consultation_id": "C05",
+  "review": {
+    "status": "approved",
+    "label": "사람 승인",
+    "drafted_by": "Claude Code (AI 초안)",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-01T04:12:33",
+    "approved_sha256": "8a89db65c64ec4c0422c9084fae94da6d063c16e702c69bf2195018720093932",
+    "note": "AI가 쓴 정답 초안. 사람이 상담 원문과 대조해 고친 뒤 scripts/approve_answer.py로 승인해야 평가에 쓰인다."
+  },
+  "covers": [
+    "상담 내용의 변경·모순",
+    "가족 분담액 미확정",
+    "월 금액과 연 금액 혼동"
+  ],
+  "items": [
+    {
+      "field": "retirement_age_head",
+      "value": "60",
+      "unit": "세",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "지난번에 60세에 은퇴한다고 했는데"
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "60세 은퇴 계획은 유지 진술 (conflicting → confirmed, 4차 3-2)",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "reemployment_until_62",
+      "value": "62",
+      "unit": "세",
+      "period": "na",
+      "tax_basis": "na",
+      "scope": "household",
+      "evidence": [
+        "회사에서 62세까지 재고용이 될 수도 있다고 하네요.",
+        "아직 확정은 아니고 내년에 공지가 나온대요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "내년 회사 공지가 나오면 재고용 조건(기간·급여)을 알려주실 수 있나요?",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "agreement": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "note": "조건부 대안 — 은퇴 연기(A4) 근거. 회사 공지는 내년 예정 (4차 3-2)",
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    },
+    {
+      "field": "sibling_contribution",
+      "value": "40",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": "na",
+      "scope": "sibling",
+      "evidence": [
+        "매달 40만 원씩 보내겠다고 하더라고요",
+        "누나는 그렇게 말했는데 매형 동의는 아직 못 받았대요"
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "매형 동의를 받아 매달 40만 원으로 확정되면 알려주실 수 있나요?",
+      "agreement": "not_agreed",
+      "note": "매형 동의 없음. C03의 연 480(상한)과 월 40은 금액이 서로 충돌하지 않는다(연 480 = 월 40 × 12) (4차 3-2)",
+      "bound": null,
+      "effective_start": null,
+      "effective_end": null,
+      "potential_change_from": null,
+      "change_type": null,
+      "change_evidence": null,
+      "cost_basis": null,
+      "evidence_verified": false,
+      "input_approved": false,
+      "certainty": null,
+      "stakeholder_disagreement": null,
+      "bound_inclusive": null
+    }
+  ],
+  "missing_info": [
+    "재고용 시 급여 수준"
+  ]
+}

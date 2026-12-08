@@ -1,0 +1,94 @@
+{
+  "consultation_id": "C03",
+  "extraction": {
+    "items": [
+      {
+        "field": "sibling_contribution",
+        "value": "480",
+        "unit": "만원",
+        "period": "annual",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "가구주: 누나랑 통화했는데, 일 년에 480만 원까지는 보탤 수 있대요.",
+          "가구주: 그건 아직 안 정했어요. 명절이나 연말에 한꺼번에 줄 수도 있고요. 매형이랑도 상의해 봐야 한대요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누님이 매형과 상의하신 뒤 연 480만 원 지원이 확정되었나요? 매달 나눠 보내시는지, 명절·연말에 한꺼번에 보내시는지, 그리고 언제부터 몇 년 동안 지원하실 수 있는지 알려주시겠어요?",
+        "bound": "upper",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "not_agreed",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      },
+      {
+        "field": "mother_pension",
+        "value": "52",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "unknown",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 어머니 연금은 통장 보니까 월 52만 원 들어오더라고요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "mother_contribution",
+        "value": "",
+        "unit": "만원",
+        "period": "unknown",
+        "tax_basis": "na",
+        "scope": "mother",
+        "evidence": [
+          "가구주: 어머니는 용돈이랑 병원비도 써야 하니까 다는 못 쓰신대요. 얼마를 쓰실지는 아직이에요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "어머님 연금(월 52만 원) 중 용돈과 병원비를 제외하고 돌봄비로 매달 얼마를 쓰실 수 있는지 어머님과 정하셨나요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "",
+        "change_type": "none",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "none"
+      }
+    ],
+    "missing_info": [
+      "누나 지원금의 지급 방식(월 분할/명절·연말 일시) 및 지원 시작·종료 시점",
+      "매형 동의 여부 및 누나 지원 확정 여부",
+      "어머니 연금 중 돌봄비로 사용할 금액",
+      "어머니 용돈·병원비 지출 규모",
+      "어머니 장기요양등급",
+      "돌봄 방식(재가/시설) 및 어머니 의사",
+      "돌봄 비용(재가/시설) 및 공단 부담 전후 여부",
+      "고객 가구 부담 몫",
+      "돌봄 시작 시점 및 예상 기간",
+      "가구주·배우자 소득, 현금성 자산, 주택담보대출 등 가구 재무 현황"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatG7ZTzqAzbZ2fCXrs2",
+    "prompt_version": "m4-v3",
+    "text_sha256": "542d7ce993ef0e0981fcb88c7a784ccc0e452197442a183edc222d5dce17b68f",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:41:59+00:00"
+  }
+}

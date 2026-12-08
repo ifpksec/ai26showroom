@@ -1,0 +1,70 @@
+{
+  "consultation_id": "C08",
+  "extraction": {
+    "items": [
+      {
+        "field": "sibling_contribution",
+        "value": "40",
+        "unit": "만원",
+        "period": "monthly",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "그럼 그 전까지는 매달 40만 원은 그대로인가요?",
+          "네, 그건 그대로예요.",
+          "누나네 둘째가 내후년에 대학에 들어가요. 그때부터는 매달 40만 원 보내기 어려울 수도 있다고 하네요.",
+          "아직 확실한 건 아니고요, 줄일지 끊을지도 그때 가봐야 안대요."
+        ],
+        "status": "confirmed",
+        "follow_up_question": "",
+        "bound": "exact",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "내후년",
+        "change_type": "감액 또는 중단 미정",
+        "agreement": "none",
+        "cost_basis": "none",
+        "certainty": "firm"
+      },
+      {
+        "field": "sibling_contribution_end",
+        "value": "",
+        "unit": "none",
+        "period": "na",
+        "tax_basis": "na",
+        "scope": "sibling",
+        "evidence": [
+          "누나네 둘째가 내후년에 대학에 들어가요. 그때부터는 매달 40만 원 보내기 어려울 수도 있다고 하네요.",
+          "아직 확실한 건 아니고요, 줄일지 끊을지도 그때 가봐야 안대요."
+        ],
+        "status": "needs_confirmation",
+        "follow_up_question": "누나분이 내후년 조카 대학 입학 이후 지원을 줄이실지 끊으실지 언제쯤 결정하실 수 있을까요? 줄이신다면 대략 얼마로 줄어들 것 같은지 여쭤봐 주실 수 있을까요?",
+        "bound": "none",
+        "effective_start": "",
+        "effective_end": "",
+        "potential_change_from": "내후년",
+        "change_type": "감액 또는 중단 미정",
+        "agreement": "unknown",
+        "cost_basis": "none",
+        "certainty": "tentative"
+      }
+    ],
+    "missing_info": [
+      "내후년 이후 누나의 월 지원 금액(감액 시 금액) 또는 중단 여부",
+      "누나네 둘째의 대학 입학 시점(월) — 변경 적용 시작 월",
+      "누나 지원금 감소·중단 시 고객 가구가 부담을 늘릴지 등 대응 방안",
+      "누나 지원금 40만 원의 용도(어머니 돌봄비 등) 재확인"
+    ]
+  },
+  "meta": {
+    "live_api_call": true,
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "request_id": "req_011CgatNZ2acwBevdvLNNf5t",
+    "prompt_version": "m4-v3",
+    "text_sha256": "d217dd5982222bd81605449e1fc068911b93c387964d5978653dbdbfc6233048",
+    "schema_sha256": "35de4988e4253df596fb57872aa533190160f3c27fe6bd3f2dafd76b8a6dc35e",
+    "created_at": "2026-10-31T19:43:26+00:00"
+  }
+}

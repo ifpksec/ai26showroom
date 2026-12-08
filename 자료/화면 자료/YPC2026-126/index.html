@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이름표 재무설계 점검기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 이름표: 상담 책상 위의 서류철. 남색 잉크 + 종이색 + 이름표(태그) 칩. 좌측 단계 내비, 우측 작업 화면 */
+  --ink:#1b2a4a; --ink-2:#4a5878; --paper:#f6f7fa; --card:#ffffff; --line:#d9dee9;
+  --accent:#23468f; --accent-soft:#e6ecf8; --tag:#f3c74a;
+  --good:#1f8a5b; --good-soft:#e3f4ec; --warn:#b7791f; --warn-soft:#fbf1dc; --bad:#c23b3b; --bad-soft:#fbe6e6;
+  --display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e6eaf3; --ink-2:#a9b3c8; --paper:#121722; --card:#1a2130; --line:#2c3547;
+  --accent:#8fb0f0; --accent-soft:#22304d; --tag:#d8ae3a;
+  --good:#5fc79a; --good-soft:#173528; --warn:#e3b45a; --warn-soft:#3a2f17; --bad:#ef7d7d; --bad-soft:#3d1d1d; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --ink:#e6eaf3; --ink-2:#a9b3c8; --paper:#121722; --card:#1a2130; --line:#2c3547;
+  --accent:#8fb0f0; --accent-soft:#22304d; --tag:#d8ae3a;
+  --good:#5fc79a; --good-soft:#173528; --warn:#e3b45a; --warn-soft:#3a2f17; --bad:#ef7d7d; --bad-soft:#3d1d1d; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.num,td.n,input[type=number]{font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center}
+.brand .tagmark{width:30px;height:30px;border-radius:6px 14px 14px 6px;background:var(--tag);position:relative;flex:none}
+.brand .tagmark::after{content:"";position:absolute;left:7px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--card)}
+.brand h1{font-size:19px}
+.brand p{margin:0;color:var(--ink-2);font-size:12.5px}
+.clientbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px;font-size:13.5px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0f1420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1420}}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+.badges{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:var(--accent-soft);border-bottom:1px solid var(--line);align-items:center}
+.badges .lbl{font-size:12.5px;font-weight:700;color:var(--accent);margin-right:4px}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip.ok{border-color:var(--good);color:var(--good)}
+.chip.off{border-color:var(--warn);color:var(--warn)}
+.chip b{font-family:var(--mono);font-weight:600}
+
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100% - 120px)}
+nav.steps{border-right:1px solid var(--line);background:var(--card);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+nav.steps button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;width:100%}
+nav.steps button:hover{background:var(--accent-soft)}
+nav.steps button.cur{background:var(--accent);color:#fff}
+:root[data-theme="dark"] nav.steps button.cur{color:#0f1420}
+nav.steps .st{font-family:var(--mono);font-size:11px;min-width:34px;padding:2px 5px;border-radius:5px;background:var(--accent-soft);color:var(--accent);text-align:center}
+nav.steps button.cur .st{background:rgba(255,255,255,.25);color:inherit}
+nav.steps .sep{font-size:11px;color:var(--ink-2);padding:10px 10px 2px}
+main{padding:22px 24px 60px;max-width:1080px;width:100%}
+.screen{display:none}
+.screen.cur{display:block}
+.screen>h2{font-size:22px;margin-bottom:4px}
+.lead{color:var(--ink-2);margin:0 0 16px;max-width:68ch}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:15.5px;margin-bottom:10px}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi .v{font-size:26px;font-weight:700;font-family:var(--mono)}
+.kpi .k{font-size:12.5px;color:var(--ink-2)}
+.say{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.say::before{content:"설계사 멘트 · ";font-weight:700;color:var(--accent)}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font-size:12.5px;color:var(--ink-2);font-weight:600;background:var(--paper)}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+input[type=number],input[type=text],input[type=month],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:5px 7px;width:100%;min-width:0}
+input[type=number]{text-align:right}
+td input{min-width:64px}
+td input[type=text]{min-width:130px}
+td input[type=month]{min-width:130px}
+.btn{white-space:nowrap}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-2)}
+label.f input,label.f select{color:var(--ink);font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.toggle input{width:16px;height:16px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+tr.badrow td{background:var(--bad-soft)}
+.cell-bad{background:var(--bad-soft)!important;color:var(--bad);font-weight:700}
+.alert{border:1px solid var(--bad);background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:9px 12px;font-size:13.5px;margin:6px 0}
+.alert.warn{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.alert.ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+
+/* 이름표 보드 */
+.acc-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:5px 14px 14px 5px;background:var(--tag);color:#2a2306;font-weight:700;font-size:12.5px;white-space:nowrap}
+.acc-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.35)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.bar>i.full{background:var(--good)}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.versus .kpi{padding:12px;border-radius:10px;background:var(--paper)}
+
+details.f{margin-top:10px;font-size:13px}
+details.f summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.f pre{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;margin:8px 0 0}
+
+svg text{fill:var(--ink-2);font-size:11px;font-family:var(--body)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+input[type=range]{width:100%}
+
+.tour{position:sticky;top:0;z-index:5;display:none;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--card);padding:10px 20px;flex-wrap:wrap}
+.tour.on{display:flex}
+.tour p{margin:0;max-width:80ch;font-size:14px}
+.tour .btn{background:transparent;color:inherit;border-color:rgba(255,255,255,.4)}
+.modal{position:fixed;inset:0;background:rgba(10,15,25,.5);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border-radius:12px;padding:18px;max-width:640px;width:100%;display:flex;flex-direction:column;gap:10px}
+.modal textarea{min-height:200px;font-family:var(--mono);font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 14px;border-radius:8px;font-size:13.5px;display:none;z-index:10}
+.toast.on{display:block}
+.disclaimer{font-size:12px;color:var(--ink-2);margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
+
+/* 실행 카드(고객용 한 장) */
+.sheet{background:#fff;color:#1b2a4a;border:1px solid var(--line);border-radius:12px;padding:22px;max-width:820px}
+.sheet h3{color:#23468f}
+.sheet table th{background:#f2f4f8;color:#4a5878}
+.sheet td,.sheet th{border-color:#d9dee9}
+.sheet .say{background:#e6ecf8}
+@media print{
+  body *{visibility:hidden}
+  .sheet,.sheet *{visibility:visible}
+  .sheet{position:absolute;left:0;top:0;border:0;max-width:none}
+}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  nav.steps{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  nav.steps button{width:auto;white-space:nowrap}
+  nav.steps .sep{display:none}
+  .g2,.g3,.versus{grid-template-columns:1fr}
+  main{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .25s}}
+</style>
+</head>
+<body>
+<div class="tour" id="tour" role="status"><p id="tour-text"></p><div class="toggles"><button class="btn" data-act="tour-prev">이전</button><button class="btn" data-act="tour-next">다음</button><button class="btn" data-act="tour-end">투어 끝내기</button></div></div>
+<header class="top">
+  <div class="brand"><span class="tagmark" aria-hidden="true"></span><div><h1>이름표</h1><p>목적별 재원 매칭·스트레스 점검 · 재무설계 6단계 상담 도구</p></div></div>
+  <div class="clientbar"><span style="font-size:13px;color:var(--ink-2)">고객</span><b id="clientname"></b>
+    <button class="btn" data-act="load" data-who="doa">김도아 사례 불러오기</button><button class="btn" data-act="load" data-who="empty">빈 고객으로 시작</button>
+    <button class="btn primary" data-act="tour">3분 데모 투어</button><button class="btn" data-act="export">저장</button><button class="btn" data-act="import">불러오기</button></div>
+</header>
+<div class="badges" id="badges"></div>
+<div class="layout"><nav class="steps" id="steps" aria-label="재무설계 단계"></nav><main id="main"></main></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="io-title"><div class="box"><h3 id="io-title">데이터</h3><textarea id="io" aria-label="데이터"></textarea>
+<div class="toggles"><button class="btn" data-act="io-copy">복사</button><button class="btn primary" data-act="io-load">이 내용으로 불러오기</button><button class="btn" data-act="io-close">닫기</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// ===== 이름표 계산 엔진 (보고서 산식과 동일) =====
+const Calc = (() => {
+  const ym = (s) => { const [y, m] = s.split("-").map(Number); return { y, m }; };
+  const dec = (s) => { const { y, m } = ym(s); return y + m / 12; };
+  const pmt = (P, r, years) => { const i = r / 100 / 12, N = years * 12; return i === 0 ? P / N : P * i / (1 - Math.pow(1 + i, -N)); };
+  const sum = (a) => a.reduce((s, x) => s + (Number(x) || 0), 0);
+
+  function ratios(c) {
+    const inc = (+c.incomeFixed || 0) + (+c.incomeBonus || 0);
+    const exp = sum(c.expenses.map(e => e.a));
+    const ess = sum(c.expenses.filter(e => e.e).map(e => e.a));
+    const prem = sum(c.expenses.filter(e => e.ins).map(e => e.a));
+    const liquid = sum(c.accounts.filter(a => a.emg).map(a => a.b));
+    const fin = sum(c.accounts.map(a => a.b));
+    const inv = sum(c.accounts.filter(a => a.kind === "투자").map(a => a.b));
+    const invStock = sum(c.accounts.filter(a => a.kind === "투자").map(a => a.b * (a.stock || 0) / 100));
+    const save = inc - exp;
+    const r = {
+      inc, exp, ess, prem, liquid, fin, inv, save,
+      spendRatio: inc ? exp / inc * 100 : 0,
+      emgMonths: exp ? liquid / exp : 0,
+      emgEssMonths: ess ? liquid / ess : 0,
+      saveRatio: inc ? save / inc * 100 : 0,
+      protRatio: inc ? prem / inc * 100 : 0,
+      debtRatio: inc ? (+c.debtPay || 0) / inc * 100 : 0,
+      invShare: fin ? inv / fin * 100 : 0,
+      stockShare: inv ? invStock / inv * 100 : 0,
+    };
+    return r;
+  }
+
+  // 목표별 배정 준비율
+  function board(c, alloc, baseMonth) {
+    const goals = c.goals.filter(g => !(g.planOnly && alloc.mode !== "plan"));
+    const accById = Object.fromEntries(c.accounts.map(a => [a.id, a]));
+    const accUsed = {}, goalGot = {}, warnings = [];
+    c.accounts.forEach(a => accUsed[a.id] = 0);
+    goals.forEach(g => goalGot[g.id] = 0);
+    alloc.rows.forEach(r => {
+      if (!(r.g in goalGot) || !(r.a in accUsed)) return;
+      const v = +r.v || 0; accUsed[r.a] += v; goalGot[r.g] += v;
+      const acc = accById[r.a], goal = goals.find(g => g.id === r.g);
+      if (v > 0 && acc.avail && goal.m && dec(acc.avail) > dec(goal.m))
+        warnings.push({ type: "시차", text: `${goal.n}(${goal.m})에 쓸 돈을 ${acc.n}에서 배정했지만 ${acc.n}은 ${acc.avail}에야 쓸 수 있어요.` });
+    });
+    c.accounts.forEach(a => {
+      if (accUsed[a.id] > a.b + 1e-9) warnings.push({ type: "중복", acc: a.id, over: accUsed[a.id] - a.b, text: `${a.n} 잔액 ${fmt(a.b)}에 ${fmt(accUsed[a.id])}을 배정해 ${fmt(accUsed[a.id] - a.b)}을 두 번 세고 있어요.` });
+    });
+    const shortGoals = goals.filter(g => g.short);
+    const shortNeed = sum(shortGoals.map(g => g.amt));
+    const freeAvail = sum(c.accounts.filter(a => a.kind !== "투자" && !a.tag).map(a => a.b));
+    const nominal = shortNeed ? freeAvail / shortNeed * 100 : 0;
+    const rows = goals.map(g => ({ ...g, got: goalGot[g.id], ratio: g.amt ? goalGot[g.id] / g.amt * 100 : 0 }));
+    const dup = sum(warnings.filter(w => w.type === "중복").map(w => w.over));
+    return { rows, accUsed, warnings, nominal, shortNeed, freeAvail, dup };
+  }
+
+  // 나쁜 달 시뮬레이터
+  function stress(s) {
+    const out = []; let E = +s.E0, Bk = 0, minEff = Infinity, minIdx = 0;
+    for (let i = 0; i < 12; i++) {
+      const onLeave = s.leaveOn && i >= s.leaveStart && i < s.leaveStart + s.leaveMonths;
+      if (onLeave) {
+        E -= +s.essential;
+      } else {
+        Bk += +s.bucket;
+        const refill = (s.bonusOff ? 0 : +s.bonus) + (s.isaPause ? +s.isaAmt : 0);
+        if (E < s.E0) E = Math.min(+s.E0, E + refill);
+      }
+      if (s.repairOn && i === +s.repairMonth) E -= +s.repairAmt;
+      let ev = (+s.calCer[i] || 0) * (+s.mult) + (+s.calFix[i] || 0);
+      if (s.medOn && s.medMonths.includes(i)) ev += +s.medAmt;
+      Bk -= ev;
+      const eff = E + Math.min(0, Bk);
+      out.push({ i, E, Bk, eff });
+      if (eff < minEff) { minEff = eff; minIdx = i; }
+    }
+    let recover = minEff >= s.E0 - 1e-9 ? 0 : null;
+    if (recover === null) for (let k = minIdx + 1; k < 12; k++) if (out[k].eff >= s.E0 - 1e-9) { recover = k - minIdx; break; }
+    return { out, minEff, minIdx, cover: s.essential ? minEff / s.essential : 0, recover };
+  }
+
+  function risk(p) {
+    const st = (+p.us) + (+p.kr), bond = +p.bond, cash = +p.cash;
+    const er = ((+p.us) + (+p.kr)) / 100 * p.rStock + bond / 100 * p.rBond + cash / 100 * p.rCash;
+    const loss = st / 100 * p.crash;
+    return { maxStock: p.crash ? p.tol / p.crash * 100 : 0, stock: st, er, loss, lossAmt: p.amount * loss / 100,
+      currentLoss: p.amount * p.crash / 100, currentTechLoss: p.amount * (0.625 * p.techCrash + 0.375 * p.crash) / 100,
+      currentTechPct: 0.625 * p.techCrash + 0.375 * p.crash };
+  }
+
+  function house(h) {
+    const years = dec(h.purchase) - dec(h.base);
+    const raises = ym(h.purchase).y - ym(h.base).y;
+    const sal = h.salary * Math.pow(1 + h.wage / 100, raises);
+    const one = (priceNow, extraLoss) => {
+      const price = priceNow * Math.pow(1 + h.growth / 100, years);
+      const total = price * (1 + h.closing / 100);
+      const loan = Math.max(0, total - h.own + (extraLoss || 0));
+      const m = pmt(loan, h.rate, h.term);
+      const income = sal + (h.dual ? (+h.spouse || 0) * Math.pow(1 + h.wage / 100, raises) : 0);
+      return { price, total, loan, m, dsr: income ? m * 12 / income * 100 : 0, ltv: price ? loan / price * 100 : 0 };
+    };
+    let wedNominal = 0, wedLost = 0;
+    if (h.wedOn) {
+      wedNominal = h.wedAmt * Math.pow(1 + h.infl / 100, dec(h.wedding) - dec(h.base));
+      wedLost = wedNominal * Math.pow(1 + h.opp / 100, dec(h.purchase) - dec(h.wedding));
+    }
+    const base = one(h.price, 0), withWed = one(h.price, wedLost);
+    const alts = [67000, 80000, 95000].map(p => ({ p, ...one(p, h.wedOn ? wedLost : 0) }));
+    return { years, raises, sal, base, withWed, wedNominal, wedLost, alts };
+  }
+
+  function retire(r) {
+    const i = Math.pow(1 + r.disc / 100, 1 / 12);
+    const gapYears = r.npsAge - r.retAge, totalYears = r.endAge - r.retAge;
+    let a = 0, b = 0;
+    for (let k = 0; k < gapYears * 12; k++) a += r.need / Math.pow(i, k + 1);
+    for (let k = gapYears * 12; k < totalYears * 12; k++) b += Math.max(0, r.need - r.nps) / Math.pow(i, k + 1);
+    const need = a + b, have = (+r.db) + (+r.personal);
+    return { a, b, need, have, ratio: need ? have / need * 100 : 0 };
+  }
+
+  // 검증 로그 자동 분류
+  function classify(l) {
+    const flags = [];
+    if (!l.source) flags.push("출처 확인 필요");
+    if (l.status === "개정안") flags.push("제도 오인(개정안)");
+    if (l.status === "모름") flags.push("현행 여부 확인 필요");
+    if (!l.formula) flags.push("전제 미표기");
+    if (l.scope === "불일치") flags.push("범위 불일치");
+    if (l.aiValue !== "" && l.checkValue !== "" && !isNaN(+l.aiValue) && !isNaN(+l.checkValue)) {
+      const d = Math.abs(+l.aiValue - +l.checkValue) / Math.max(1e-9, Math.abs(+l.checkValue)) * 100;
+      if (d > 1) flags.push(`값 불일치(${d.toFixed(1)}%)`);
+    }
+    return flags.length ? flags : ["문제 발견 못 함"];
+  }
+
+  function fmt(v, d = 0) { if (!isFinite(v)) return "-"; return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: d }); }
+  return { ratios, board, stress, risk, house, retire, classify, pmt, fmt, dec, sum };
+})();
+if (typeof module !== "undefined") module.exports = Calc;
+const PRESET_DOA = () => ({
+  client: {
+    name: "김도아(가상)", age: 27, household: "미혼 1인 가구", job: "백화점 영업관리직 3년차(정규직)", housing: "오피스텔 월세(보증금 2,000·월세 60)",
+    incomeFixed: 410, incomeBonus: 50, salary: 6700, debtPay: 0, deposit: 2000, riskType: "안정추구형(2/5)", tolerance: 10,
+    expenses: [
+      { n: "월세·관리비", a: 70, e: 1 }, { n: "공과금", a: 8, e: 1 }, { n: "통신", a: 7, e: 1 }, { n: "실손보험", a: 2, e: 1, ins: 1 },
+      { n: "구독", a: 3, e: 0 }, { n: "식비", a: 40, e: 1 }, { n: "의류·미용", a: 25, e: 0 }, { n: "문화·여가", a: 15, e: 0 },
+      { n: "경조사", a: 10, e: 0 }, { n: "의료", a: 8, e: 1 }, { n: "교통", a: 6, e: 1 }, { n: "생활용품·기타", a: 10, e: 1 }],
+    accounts: [
+      { id: "emg", n: "비상금 파킹통장", b: 900, kind: "유동", avail: "2026-10", tag: "g1", emg: true },
+      { id: "cma", n: "CMA", b: 2000, kind: "유동", avail: "2026-10" },
+      { id: "dep", n: "정기예금", b: 3000, kind: "예금", avail: "2027-02" },
+      { id: "isa", n: "중개형 ISA", b: 4800, kind: "투자", avail: "2026-10", stock: 100 }],
+    goals: [
+      { id: "g1", n: "비상예비자금", m: "2027-02", amt: 1500, p: "1", short: true },
+      { id: "g2", n: "치아교정", m: "2027-01", amt: 600, p: "2", short: true },
+      { id: "g3", n: "중고 경차", m: "2027-03", amt: 1450, p: "3", short: true },
+      { id: "gp", n: "연금계좌 2026년분", m: "2026-12", amt: 900, p: "절세", planOnly: true },
+      { id: "gh", n: "주택 자기자금", m: "2039-12", amt: 61912, p: "5" }],
+  },
+  allocPresets: {
+    now: [{ a: "emg", g: "g1", v: 900 }],
+    mind: [{ a: "emg", g: "g1", v: 900 }, { a: "cma", g: "g1", v: 600 }, { a: "cma", g: "g3", v: 1450 }, { a: "dep", g: "g2", v: 600 }],
+    plan: [{ a: "emg", g: "g1", v: 900 }, { a: "cma", g: "g2", v: 600 }, { a: "cma", g: "gp", v: 900 }, { a: "cma", g: "g1", v: 500 },
+      { a: "dep", g: "g1", v: 100 }, { a: "dep", g: "g3", v: 1450 }, { a: "dep", g: "gh", v: 1450 }],
+  },
+  stress: { E0: 1514, essential: 178, bucket: 19, bonus: 50, isaPause: true, isaAmt: 90, bonusOff: false,
+    leaveOn: false, leaveStart: 2, leaveMonths: 3, repairOn: false, repairMonth: 4, repairAmt: 200,
+    mult: 1, medOn: false, medMonths: [6, 11], medAmt: 40,
+    calCer: [0, 30, 0, 0, 0, 30, 15, 0, 15, 0, 30, 0], calFix: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 108] },
+  risk: { tol: 10, crash: 26.15, techCrash: 33.1, amount: 4800, us: 20, kr: 15, bond: 40, cash: 25, rf10: 4.16, erp: 4.0, rBond: 3.82, rCash: 3.0 },
+  house: { base: "2026-10", purchase: "2039-12", price: 80000, growth: 2.0, closing: 4, own: 61912, rate: 4.5, term: 20, salary: 6700, wage: 3.5,
+    limit: 40, check: 35, wedOn: false, wedding: "2031-06", wedAmt: 3000, infl: 2.6, opp: 3.5, dual: false, spouse: 0 },
+  retire: { retAge: 60, npsAge: 65, endAge: 95, need: 200, nps: 165, disc: 1.5, db: 26040, personal: 34263 },
+  plan: { transfers: [
+    { n: "생활비 통장(비정기 지출 버킷 19 포함)", v: "231", when: "급여 다음 날" },
+    { n: "연금저축 50 + IRP 25", v: "75", when: "급여 다음 날" },
+    { n: "ISA(주식 35·채권 40·단기금리 25)", v: "90", when: "급여 다음 날" },
+    { n: "연간 목적자금 CMA", v: "14", when: "급여 다음 날" },
+    { n: "주택자금 예금 사다리", v: "성과급 전액", when: "성과급 지급일" }],
+    actions: [
+      { t: "통장 분리와 자동이체 5건 등록", when: "2026-11 1주" },
+      { t: "ISA를 주식 35·채권 40·단기금리 25로 재배분", when: "2026-11 2주" },
+      { t: "원천징수영수증·퇴직연금 규약·보험증권 준비, 국민연금 예상액 조회", when: "2026-11 3주" }] },
+});
+const EMPTY_CLIENT = () => {
+  const p = PRESET_DOA();
+  p.client = { name: "새 고객", age: "", household: "", job: "", housing: "", incomeFixed: 0, incomeBonus: 0, salary: 0, debtPay: 0, deposit: 0, riskType: "", tolerance: 10,
+    expenses: [{ n: "주거비", a: 0, e: 1 }, { n: "식비", a: 0, e: 1 }, { n: "보험료(보장성)", a: 0, e: 1, ins: 1 }, { n: "기타", a: 0, e: 0 }],
+    accounts: [{ id: "a1", n: "입출금·파킹통장", b: 0, kind: "유동", avail: "2026-10", emg: true }, { id: "a2", n: "예금", b: 0, kind: "예금", avail: "2026-10" }, { id: "a3", n: "투자계좌", b: 0, kind: "투자", avail: "2026-10", stock: 50 }],
+    goals: [{ id: "n1", n: "비상예비자금", m: "2027-06", amt: 0, p: "1", short: true }, { id: "n2", n: "단기 목표", m: "2027-12", amt: 0, p: "2", short: true }, { id: "n3", n: "장기 목표", m: "2040-12", amt: 0, p: "3" }] };
+  p.allocPresets = { now: [], mind: [], plan: [] };
+  p.stress = { ...p.stress, E0: 0, essential: 0, bucket: 0, bonus: 0, isaAmt: 0, calCer: Array(12).fill(0), calFix: Array(12).fill(0) };
+  p.risk = { ...p.risk, amount: 0 };
+  p.house = { ...p.house, price: 0, own: 0, salary: 0, wedOn: false };
+  p.retire = { ...p.retire, db: 0, personal: 0, nps: 0 };
+  p.plan = { transfers: [], actions: [] };
+  return p;
+};
+if (typeof module !== "undefined") module.exports = { PRESET_DOA, EMPTY_CLIENT };
+// ===== 이름표 UI =====
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const F = Calc.fmt;
+const REPORT = { nominal: 141, er: 5.13, dsr: 33.4, dsrWed: 36.7, s4: 780, ret: 287 };
+const SCREENS = [
+  ["client", "1·2단계", "고객 카드"], ["ratios", "3단계", "재무비율 진단"], ["board", "3단계", "이름표 보드"], ["stress", "3단계", "나쁜 달 시뮬레이터"],
+  ["risk", "4단계", "손실 허용치 역산"], ["house", "4단계", "주택·결혼·은퇴"], ["card", "5·6단계", "실행·점검 카드"], ["log", "부록", "AI 검증 로그"]];
+const MONTHS = ["27.4", "27.5", "27.6", "27.7", "27.8", "27.9", "27.10", "27.11", "27.12", "28.1", "28.2", "28.3"];
+
+let S = load() || fresh(true);
+function fresh(doa) { const p = doa ? PRESET_DOA() : EMPTY_CLIENT(); return { isDoa: doa, ...p, alloc: { mode: "plan", rows: JSON.parse(JSON.stringify(p.allocPresets.plan)) }, logs: doa ? PRESET_LOGS() : [] }; }
+function save() { try { localStorage.setItem("nametag-v1", JSON.stringify(S)); } catch (e) { } }
+function load() { try { const x = localStorage.getItem("nametag-v1"); return x ? JSON.parse(x) : null; } catch (e) { return null; } }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2200); }
+
+function getPath(path) { return path.split(".").reduce((o, k) => o?.[k], S); }
+function setPath(path, v) { const ks = path.split("."); const last = ks.pop(); const o = ks.reduce((o, k) => o[k], S); o[last] = v; }
+function inp(path, opts = {}) {
+  const v = getPath(path); const t = opts.type || (typeof v === "number" ? "number" : "text");
+  if (t === "checkbox") return `<input type="checkbox" id="k-${path}" data-k="${path}" ${v ? "checked" : ""} aria-label="${esc(opts.label || path)}">`;
+  const step = opts.step ? `step="${opts.step}"` : (t === "number" ? 'step="any"' : "");
+  return `<input type="${t}" id="k-${path}" data-k="${path}" value="${esc(v)}" ${step} aria-label="${esc(opts.label || path)}">`;
+}
+function field(label, path, opts) { return `<label class="f">${esc(label)}${inp(path, opts)}</label>`; }
+function sel(path, options, label) { const v = getPath(path); return `<select id="k-${path}" data-k="${path}" aria-label="${esc(label || path)}">${options.map(o => { const [val, txt] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(val) === String(v) ? "selected" : ""}>${esc(txt)}</option>`; }).join("")}</select>`; }
+function pill(level, text) { return `<span class="pill ${level}">${esc(text)}</span>`; }
+function formula(lines) { return `<details class="f"><summary>산식 보기</summary><pre>${esc(lines.join("\n"))}</pre></details>`; }
+function say(t) { return `<div class="say">${esc(t)}</div>`; }
+
+// ---------- metrics for badges ----------
+function metrics() {
+  const nominal = Calc.board(S.client, { mode: "now", rows: S.allocPresets.now }).nominal;
+  const rk = Calc.risk({ ...S.risk, rStock: S.risk.rf10 + S.risk.erp });
+  const h = Calc.house(S.house), hw = Calc.house({ ...S.house, wedOn: true });
+  const s4 = Calc.stress({ ...S.stress, leaveOn: true, repairOn: true, bonusOff: false, mult: 1, medOn: false });
+  const rt = Calc.retire(S.retire);
+  return { nominal, er: rk.er, dsr: h.base.dsr, dsrWed: hw.withWed.dsr, s4: s4.minEff, ret: rt.ratio };
+}
+function renderBadges() {
+  const m = metrics();
+  const items = [["nominal", "명목 준비율", (v) => F(v) + "%", 1], ["er", "기대수익률", (v) => F(v, 2) + "%", 0.006], ["dsr", "주택 DSR", (v) => F(v, 1) + "%", 0.06],
+    ["dsrWed", "결혼 시 DSR", (v) => F(v, 1) + "%", 0.06], ["s4", "최악 비상금", (v) => F(v), 1], ["ret", "은퇴 준비율", (v) => F(v) + "%", 0.6]];
+  let ok = 0;
+  const chips = items.map(([k, name, f, tol]) => {
+    const v = m[k]; const hit = S.isDoa && Math.abs(v - REPORT[k]) < tol; if (hit) ok++;
+    return `<span class="chip ${S.isDoa ? (hit ? "ok" : "off") : ""}" title="보고서 값 ${REPORT[k]}">${hit ? "✓ " : ""}${name} <b>${f(v)}</b></span>`;
+  }).join("");
+  const lbl = S.isDoa ? (ok === items.length ? `보고서 수치 재현 ${ok}/${items.length}` : `보고서 대비 ${ok}/${items.length} 일치 · 가정을 바꿨어요`) : "현재 고객 핵심 수치";
+  $("#badges").innerHTML = `<span class="lbl">${lbl}</span>${chips}`;
+}
+
+// ---------- 1. 고객 카드 ----------
+function scClient() {
+  const c = S.client, r = Calc.ratios(c);
+  const exRows = c.expenses.map((e, i) => `<tr><td>${inp(`client.expenses.${i}.n`, { label: "항목" })}</td><td class="n">${inp(`client.expenses.${i}.a`, { type: "number", label: "금액" })}</td>
+    <td>${inp(`client.expenses.${i}.e`, { type: "checkbox", label: "필수지출" })}</td><td>${inp(`client.expenses.${i}.ins`, { type: "checkbox", label: "보장성보험" })}</td>
+    <td><button class="btn" data-act="del" data-list="client.expenses" data-i="${i}" aria-label="지출 행 삭제">삭제</button></td></tr>`).join("");
+  const acRows = c.accounts.map((a, i) => `<tr><td>${inp(`client.accounts.${i}.n`, { label: "계좌" })}</td><td class="n">${inp(`client.accounts.${i}.b`, { type: "number", label: "잔액" })}</td>
+    <td>${sel(`client.accounts.${i}.kind`, ["유동", "예금", "투자"], "종류")}</td><td>${inp(`client.accounts.${i}.avail`, { type: "month", label: "쓸 수 있는 달" })}</td>
+    <td>${inp(`client.accounts.${i}.emg`, { type: "checkbox", label: "비상금 계좌" })}</td><td class="n">${a.kind === "투자" ? inp(`client.accounts.${i}.stock`, { type: "number", label: "주식 비중" }) : "-"}</td>
+    <td><button class="btn" data-act="del" data-list="client.accounts" data-i="${i}" aria-label="계좌 삭제">삭제</button></td></tr>`).join("");
+  const goRows = c.goals.map((g, i) => `<tr><td>${inp(`client.goals.${i}.n`, { label: "목표" })}</td><td>${inp(`client.goals.${i}.m`, { type: "month", label: "시기" })}</td>
+    <td class="n">${inp(`client.goals.${i}.amt`, { type: "number", label: "필요자금" })}</td><td>${inp(`client.goals.${i}.p`, { label: "우선순위" })}</td>
+    <td>${inp(`client.goals.${i}.short`, { type: "checkbox", label: "단기" })}</td><td>${inp(`client.goals.${i}.planOnly`, { type: "checkbox", label: "설계안에서 추가" })}</td>
+    <td><button class="btn" data-act="del" data-list="client.goals" data-i="${i}" aria-label="목표 삭제">삭제</button></td></tr>`).join("");
+  return `<h2>고객 카드</h2><p class="lead">상담에서 들은 기초정보와 숫자를 한 장에 모아요. 단위는 만 원이고, 여기 값이 모든 화면의 출발점이 돼요.</p>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><span class="k">월 실수령</span><span class="v">${F(r.inc)}</span><span class="k">고정 ${F(c.incomeFixed)} + 변동 ${F(c.incomeBonus)}</span></div>
+    <div class="card kpi"><span class="k">월 지출 / 잉여</span><span class="v">${F(r.exp)} / ${F(r.save)}</span><span class="k">필수지출 ${F(r.ess)}</span></div>
+    <div class="card kpi"><span class="k">금융자산</span><span class="v">${F(r.fin)}</span><span class="k">보증금 ${F(c.deposit)} 별도 · 부채 상환 월 ${F(c.debtPay)}</span></div>
+  </div>
+  <div class="card"><h3>기초정보</h3><div class="form">
+    ${field("이름(가명)", "client.name")}${field("나이", "client.age")}${field("가구 구성", "client.household")}${field("직업·소득 형태", "client.job")}${field("거주 형태", "client.housing")}
+    ${field("월 고정 실수령", "client.incomeFixed", { type: "number" })}${field("월 변동 실수령(성과급 환산)", "client.incomeBonus", { type: "number" })}${field("세전 연봉", "client.salary", { type: "number" })}
+    ${field("월 부채 상환액", "client.debtPay", { type: "number" })}${field("임차보증금", "client.deposit", { type: "number" })}${field("투자성향", "client.riskType")}${field("손실 허용치(%)", "client.tolerance", { type: "number" })}
+  </div></div>
+  <div class="grid" style="margin-top:14px">
+  <div class="card"><h3>월 지출 항목</h3><div class="scroll"><table><thead><tr><th>항목</th><th class="n">금액</th><th>필수</th><th>보장성</th><th></th></tr></thead><tbody>${exRows}</tbody>
+    <tfoot><tr><th>합계</th><th class="n">${F(r.exp)}</th><th colspan="3">필수 ${F(r.ess)} · 보장성 ${F(r.prem)}</th></tr></tfoot></table></div>
+    <button class="btn" data-act="add" data-list="client.expenses">지출 항목 추가</button></div>
+  <div class="card"><h3>재무목표</h3><div class="scroll"><table><thead><tr><th>목표</th><th>시기</th><th class="n">필요자금</th><th>순위</th><th>단기</th><th>설계안</th><th></th></tr></thead><tbody>${goRows}</tbody></table></div>
+    <button class="btn" data-act="add" data-list="client.goals">목표 추가</button></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>계좌(돈이 들어 있는 곳)</h3><div class="scroll"><table><thead><tr><th>계좌</th><th class="n">잔액</th><th>종류</th><th>쓸 수 있는 달</th><th>비상금용</th><th class="n">주식 %</th><th></th></tr></thead><tbody>${acRows}</tbody></table></div>
+    <button class="btn" data-act="add" data-list="client.accounts">계좌 추가</button></div>
+  ${say("숫자는 가계부·급여명세서·계좌 내역에서 확인한 값부터 채우고, 추정한 값은 다음 상담에서 서류로 바꿔요.")}`;
+}
+
+// ---------- 2. 재무비율 ----------
+function scRatios() {
+  const c = S.client, r = Calc.ratios(c);
+  const emgBal = Calc.sum(c.accounts.filter(a => a.emg).map(a => a.b));
+  const emgM = r.exp ? emgBal / r.exp : 0, emgE = r.ess ? emgBal / r.ess : 0;
+  const invLoss = r.stockShare * S.risk.crash / 100;
+  const lv = (ok, mid) => ok ? "good" : mid ? "warn" : "bad";
+  const rows = [
+    ["가계수지", "총지출 ÷ 실수령", `${F(r.exp)} ÷ ${F(r.inc)}`, r.spendRatio, "%", "70% 이하", lv(r.spendRatio <= 70, r.spendRatio <= 85), r.spendRatio <= 70 ? "양호" : r.spendRatio <= 85 ? "보완" : "위험"],
+    ["비상예비자금", "비상금 계좌 ÷ 월 지출", `${F(emgBal)} ÷ ${F(r.exp)}`, emgM, "개월", "3~6개월(1인 가구는 6개월 이상 권장)", lv(emgM >= 6, emgM >= 3), emgM >= 6 ? "양호" : emgM >= 3 ? "보완" : "위험"],
+    ["저축성향", "(실수령 − 지출) ÷ 실수령", `${F(r.save)} ÷ ${F(r.inc)}`, r.saveRatio, "%", "30% 이상", lv(r.saveRatio >= 30, r.saveRatio >= 15), r.saveRatio >= 30 ? "우수" : r.saveRatio >= 15 ? "보완" : "위험"],
+    ["보장성보험", "보장성보험료 ÷ 실수령", `${F(r.prem)} ÷ ${F(r.inc)}`, r.protRatio, "%", "8~10%(공적 보장·비상금과 함께 판단)", lv(r.protRatio >= 8, r.protRatio >= 3), r.protRatio >= 8 ? "양호" : r.protRatio >= 3 ? "보완" : "부족"],
+    ["부채상환", "부채 상환액 ÷ 실수령", `${F(c.debtPay)} ÷ ${F(r.inc)}`, r.debtRatio, "%", "30% 이하", lv(r.debtRatio <= 30, r.debtRatio <= 40), r.debtRatio <= 30 ? "양호" : r.debtRatio <= 40 ? "보완" : "위험"],
+    ["투자 위험 적합도", "투자자산 주식 비중 × 하락장 하락률", `${F(r.stockShare)}% × ${F(S.risk.crash, 2)}%`, invLoss, "% 손실", `손실 허용치 ${F(c.tolerance)}% 이내`, lv(invLoss <= c.tolerance, invLoss <= c.tolerance * 1.5), invLoss <= c.tolerance ? "적합" : invLoss <= c.tolerance * 1.5 ? "보완" : "성향 불일치"],
+  ];
+  const bad = rows.filter(x => x[6] !== "good");
+  return `<h2>재무비율 진단</h2><p class="lead">한국FP학회 가계 재무비율 가이드라인 기준으로 자동 판정해요. 신호등이 빨간 곳부터 3단계 과제로 옮겨요.</p>
+  <div class="card scroll"><table><thead><tr><th>지표</th><th>산식</th><th class="n">현재</th><th>기준</th><th>판정</th></tr></thead><tbody>
+  ${rows.map(x => `<tr><td><b>${x[0]}</b></td><td>${x[1]}<br><span style="color:var(--ink-2);font-size:12.5px">${x[2]}</span></td><td class="n"><b class="num">${F(x[3], 1)}</b> ${x[4]}</td><td>${x[5]}</td><td>${pill(x[6], x[7])}</td></tr>`).join("")}
+  </tbody></table>
+  ${formula([`비상예비자금(필수지출 기준) = ${F(emgBal)} ÷ ${F(r.ess)} = ${F(emgE, 1)}개월`, `투자자산 비중 = 투자 ${F(r.inv)} ÷ 금융자산 ${F(r.fin)} = ${F(r.invShare, 1)}%`, `하락장 하락률(${F(S.risk.crash, 2)}%)은 손실 허용치 역산 화면의 가정값과 같아요.`])}</div>
+  <div class="card" style="margin-top:14px"><h3>먼저 볼 것</h3>${bad.length ? bad.map(x => `<div class="alert ${x[6] === "warn" ? "warn" : ""}">${esc(x[0])}: ${F(x[3], 1)}${esc(x[4])} → ${esc(x[7])}</div>`).join("") : '<div class="alert ok">모든 지표가 기준 안이에요.</div>'}
+  ${say("숫자가 좋아 보여도 비상금과 투자 위험은 따로 봐야 해요. 돈이 많은 것과 안전한 것은 다른 문제거든요.")}</div>`;
+}
+
+// ---------- 3. 이름표 보드 ----------
+function scBoard() {
+  const c = S.client, b = Calc.board(c, S.alloc);
+  const goals = b.rows;
+  const val = (a, g) => (S.alloc.rows.find(r => r.a === a && r.g === g) || {}).v || 0;
+  const overAcc = new Set(b.warnings.filter(w => w.type === "중복").map(w => w.acc));
+  const shortRows = goals.filter(g => g.short);
+  const realShort = b.shortNeed ? Calc.sum(shortRows.map(g => Math.min(g.got, g.amt))) / b.shortNeed * 100 : 0;
+  const head = goals.map(g => `<th class="n">${esc(g.n)}<br><span style="font-weight:400">${esc(g.m)} · ${F(g.amt)}</span></th>`).join("");
+  const body = c.accounts.map(a => `<tr class="${overAcc.has(a.id) ? "badrow" : ""}"><td><span class="acc-tag">${esc(a.n)}</span><br><span style="font-size:12px;color:var(--ink-2)">${esc(a.kind)} · ${esc(a.avail || "")}부터</span></td><td class="n">${F(a.b)}</td>
+    ${goals.map(g => `<td class="n"><input type="number" step="any" data-alloc="${a.id}|${g.id}" id="al-${a.id}-${g.id}" value="${val(a.id, g.id) || ""}" aria-label="${esc(a.n)}에서 ${esc(g.n)}로 배정"></td>`).join("")}
+    <td class="n ${overAcc.has(a.id) ? "cell-bad" : ""}">${F(b.accUsed[a.id] || 0)}</td><td class="n">${F(a.b - (b.accUsed[a.id] || 0))}</td></tr>`).join("");
+  const foot = `<tr><th colspan="2">배정 준비율</th>${goals.map(g => `<td class="n"><div class="bar"><i class="${g.ratio >= 99.9 ? "full" : ""}" style="width:${Math.min(100, g.ratio)}%"></i></div><b class="num">${F(g.ratio)}%</b></td>`).join("")}<td colspan="2"></td></tr>`;
+  const mode = S.alloc.mode;
+  return `<h2>이름표 보드</h2><p class="lead">계좌(가로줄)의 돈을 목표(세로줄)에 나눠 적으면 이름표가 붙어요. 한 계좌에서 잔액보다 많이 배정하면 같은 돈을 두 번 센 것이라 빨갛게 표시돼요.</p>
+  <div class="toggles" style="margin-bottom:12px">
+    <button class="btn ${mode === "now" ? "on" : ""}" data-act="mode" data-mode="now">현재(이름표 없음)</button>
+    <button class="btn ${mode === "mind" ? "on" : ""}" data-act="mode" data-mode="mind">고객 머릿속 배정</button>
+    <button class="btn ${mode === "plan" ? "on" : ""}" data-act="mode" data-mode="plan">설계안 배정</button></div>
+  <div class="versus" style="margin-bottom:14px">
+    <div class="kpi card"><span class="k">명목 준비율(이름 없는 유동·예금 ÷ 단기 목표 필요액)</span><span class="v">${F(b.nominal)}%</span><span class="k">${F(b.freeAvail)} ÷ ${F(b.shortNeed)}</span></div>
+    <div class="kpi card"><span class="k">실제 배정 준비율(단기 목표에 이름 붙은 돈)</span><span class="v" style="color:${realShort >= 99.9 && !b.dup ? "var(--good)" : "var(--bad)"}">${F(realShort)}%</span><span class="k">${b.dup ? `단, 중복 배정 ${F(b.dup)} 포함` : "중복 배정 0"}</span></div>
+  </div>
+  ${b.warnings.map(w => `<div class="alert ${w.type === "시차" ? "warn" : ""}"><b>${w.type}</b> · ${esc(w.text)}</div>`).join("") || (mode === "plan" ? '<div class="alert ok">중복 배정 0원, 시차 문제 없음. 모든 돈에 이름표가 붙었어요.</div>' : "")}
+  <div class="card scroll" style="margin-top:10px"><table><thead><tr><th>계좌</th><th class="n">잔액</th>${head}<th class="n">배정 합계</th><th class="n">남은 돈</th></tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table>
+  ${formula(["배정 준비율 = 목표에 배정된 돈 ÷ 필요자금", "명목 준비율 = 이름표 없는 유동·예금 계좌 잔액 ÷ 단기 목표 필요액 합계", "실제 배정 준비율 = Σ min(배정액, 필요액) ÷ 단기 목표 필요액 합계", "중복 = 계좌 배정 합계 − 계좌 잔액 (> 0이면 같은 돈을 두 번 셈)", "시차 = 계좌를 쓸 수 있는 달 > 목표 시기"])}</div>
+  ${say(mode === "mind" ? "머릿속으로는 다 준비된 것 같았죠? 칸에 나눠 적어 보니 CMA를 두 번 세고 있었고, 교정비는 예금 만기보다 먼저 필요해요." : mode === "now" ? "통장에 돈은 충분한데 이름이 붙은 돈은 비상금뿐이에요. 그래서 큰 지출을 앞두고 불안했던 거예요." : "이제 모든 돈에 이름이 있어요. 차를 사고 교정을 시작해도 비상금 1,500은 그대로 남아요.")}`;
+}
+
+// ---------- 4. 나쁜 달 ----------
+function stressChart(res, s) {
+  const W = 640, H = 220, L = 46, R = 12, T = 14, B = 26;
+  const vals = res.out.map(o => o.eff).concat([s.E0, 0]);
+  const max = Math.max(...vals) * 1.08 || 1, min = Math.min(0, ...vals);
+  const x = i => L + i * (W - L - R) / 11, y = v => T + (max - v) / (max - min || 1) * (H - T - B);
+  const ticks = 4, grid = Array.from({ length: ticks + 1 }, (_, k) => min + (max - min) * k / ticks);
+  const path = res.out.map((o, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(o.eff).toFixed(1)}`).join("");
+  const area = path + `L${x(11)},${y(min)}L${x(0)},${y(min)}Z`;
+  const ess = s.essential * 3;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="월별 비상금 잔고 그래프">
+    ${grid.map(g => `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${F(g)}</text>`).join("")}
+    ${ess > min && ess < max ? `<line x1="${L}" x2="${W - R}" y1="${y(ess)}" y2="${y(ess)}" stroke="var(--bad)" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(ess) - 4}" text-anchor="end" style="fill:var(--bad)">필수지출 3개월선</text>` : ""}
+    <path d="${area}" fill="var(--accent)" opacity=".10"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    ${res.out.map((o, i) => `<circle cx="${x(i)}" cy="${y(o.eff)}" r="${i === res.minIdx ? 5 : 2.5}" fill="${i === res.minIdx ? "var(--bad)" : "var(--accent)"}"><title>${MONTHS[i]} ${F(o.eff)}</title></circle>`).join("")}
+    <text x="${x(res.minIdx)}" y="${y(res.minEff) + 18}" text-anchor="middle" style="fill:var(--bad);font-weight:700">최저 ${F(res.minEff)}</text>
+    ${MONTHS.map((m, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`).join("")}</svg>`;
+}
+function bucketChart(res) {
+  const W = 640, H = 120, L = 46, R = 12, T = 10, B = 22;
+  const vals = res.out.map(o => o.Bk); const max = Math.max(20, ...vals), min = Math.min(-20, ...vals);
+  const x = i => L + i * (W - L - R) / 11, y = v => T + (max - v) / (max - min) * (H - T - B), bw = (W - L - R) / 12 * 0.55;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="비정기 지출 버킷 잔액">
+    <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-2)"/><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text>
+    <text x="${L - 6}" y="${y(max) + 8}" text-anchor="end">${F(max)}</text><text x="${L - 6}" y="${y(min)}" text-anchor="end">${F(min)}</text>
+    ${res.out.map((o, i) => `<rect x="${x(i) - bw / 2}" y="${Math.min(y(0), y(o.Bk))}" width="${bw}" height="${Math.abs(y(o.Bk) - y(0)) || 1}" rx="2" fill="${o.Bk < 0 ? "var(--bad)" : "var(--tag)"}"><title>${MONTHS[i]} ${F(o.Bk)}</title></rect>`).join("")}
+    ${MONTHS.map((m, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`).join("")}</svg>`;
+}
+const SCN = { base: { bonusOff: false, leaveOn: false, repairOn: false, mult: 1, medOn: false }, S1: { bonusOff: true, leaveOn: false, repairOn: false, mult: 1, medOn: false },
+  S2: { bonusOff: false, leaveOn: true, repairOn: false, mult: 1, medOn: false }, S3: { bonusOff: false, leaveOn: false, repairOn: true, mult: 1, medOn: false },
+  S4: { bonusOff: false, leaveOn: true, repairOn: true, mult: 1, medOn: false }, S5: { bonusOff: false, leaveOn: false, repairOn: false, mult: 1.5, medOn: true } };
+const SCN_NAME = { base: "기준", S1: "S1 성과급 미지급", S2: "S2 3개월 휴직", S3: "S3 차량 수리", S4: "S4 휴직+수리", S5: "S5 지출 집중의 해" };
+function scStress() {
+  const s = S.stress, res = Calc.stress(s);
+  const all = Object.keys(SCN).map(k => [k, Calc.stress({ ...s, ...SCN[k] })]);
+  const monthOpts = MONTHS.map((m, i) => [i, m]);
+  return `<h2>나쁜 달 시뮬레이터</h2><p class="lead">평균적인 달 말고, 소득이 끊기거나 지출이 몰리는 달에도 비상금이 버티는지 12개월(제안 실행 후)로 계산해요. 경조사·보험처럼 예측 가능한 지출은 생활비 통장 안 ‘비정기 지출 버킷’에서 먼저 쓰고, 모자라면 비상금에서 빌려요.</p>
+  <div class="toggles" style="margin-bottom:10px">${Object.keys(SCN).map(k => `<button class="btn" data-act="scn" data-scn="${k}">${SCN_NAME[k]}</button>`).join("")}</div>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><span class="k">최저 잔고(비상금 + 버킷 부족분)</span><span class="v" style="color:${res.cover < 3 ? "var(--bad)" : res.cover < 6 ? "var(--warn)" : "var(--good)"}">${F(res.minEff)}</span><span class="k">${MONTHS[res.minIdx]}</span></div>
+    <div class="card kpi"><span class="k">필수지출 대비</span><span class="v">${F(res.cover, 1)}개월</span><span class="k">필수지출 월 ${F(s.essential)}</span></div>
+    <div class="card kpi"><span class="k">복구 기간</span><span class="v">${res.recover === 0 ? "필요 없음" : res.recover == null ? "다음 해로 넘어감" : res.recover + "개월"}</span><span class="k">최저점에서 시작 잔고로 돌아오기까지</span></div>
+  </div>
+  <div class="card"><h3>월별 비상금 잔고</h3>${stressChart(res, s)}<h3 style="margin-top:8px">비정기 지출 버킷 잔액</h3>${bucketChart(res)}
+  <div class="legend"><span><i style="background:var(--accent)"></i>비상금(버킷 부족분 반영)</span><span><i style="background:var(--tag)"></i>버킷 잔액</span><span><i style="background:var(--bad)"></i>버킷 마이너스 = 비상금에서 빌림</span></div>
+  ${formula(["휴직 달: 비상금 −= 필수지출(소득 0, 버킷 적립 0)", "정상 달: 버킷 += 월 적립액, 비상금이 시작 잔고보다 낮으면 += 성과급(미지급이면 0) + ISA 적립 중단분", "버킷 −= 경조사 × 배수 + 고정 비정기 지출 + 환절기 진료비", "표시 잔고 = 비상금 + min(0, 버킷)"])}</div>
+  <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>상황 스위치</h3><div class="toggles">
+    <label class="toggle">${inp("stress.bonusOff", { type: "checkbox", label: "성과급 미지급" })} 성과급 전액 미지급</label>
+    <label class="toggle">${inp("stress.leaveOn", { type: "checkbox", label: "휴직" })} 무급 휴직</label>
+    <label class="toggle">${inp("stress.repairOn", { type: "checkbox", label: "차량 수리" })} 큰 수리비</label>
+    <label class="toggle">${inp("stress.medOn", { type: "checkbox", label: "진료비" })} 환절기 진료비(10·3월)</label>
+    <label class="toggle">${inp("stress.isaPause", { type: "checkbox", label: "ISA 적립 중단 복구" })} 복구 때 ISA 적립 중단</label></div>
+    <div class="form" style="margin-top:10px">
+      <label class="f">휴직 시작${sel("stress.leaveStart", monthOpts, "휴직 시작")}</label>${field("휴직 개월", "stress.leaveMonths", { type: "number" })}
+      <label class="f">수리 달${sel("stress.repairMonth", monthOpts, "수리 달")}</label>${field("수리비", "stress.repairAmt", { type: "number" })}
+      <label class="f">경조사 배수${sel("stress.mult", [[1, "평년(1배)"], [1.5, "1.5배"], [2, "2배"]], "경조사 배수")}</label>${field("진료비(회당)", "stress.medAmt", { type: "number" })}
+    </div></div>
+  <div class="card"><h3>기본값</h3><div class="form">
+    ${field("시작 비상금", "stress.E0", { type: "number" })}${field("필수지출(월)", "stress.essential", { type: "number" })}${field("버킷 적립(월)", "stress.bucket", { type: "number" })}
+    ${field("성과급 복구(월)", "stress.bonus", { type: "number" })}${field("ISA 중단분(월)", "stress.isaAmt", { type: "number" })}</div></div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><h3>비정기 지출 달력</h3><table><thead><tr><th></th>${MONTHS.map(m => `<th class="n">${m}</th>`).join("")}</tr></thead><tbody>
+    <tr><td>경조사</td>${MONTHS.map((m, i) => `<td>${inp(`stress.calCer.${i}`, { type: "number", label: `${m} 경조사` })}</td>`).join("")}</tr>
+    <tr><td>고정(보험 연납 등)</td>${MONTHS.map((m, i) => `<td>${inp(`stress.calFix.${i}`, { type: "number", label: `${m} 고정` })}</td>`).join("")}</tr></tbody></table></div>
+  <div class="card scroll" style="margin-top:14px"><h3>시나리오 한눈에 보기</h3><table><thead><tr><th>시나리오</th><th class="n">최저 잔고</th><th>시점</th><th class="n">필수지출 대비</th></tr></thead><tbody>
+    ${all.map(([k, r]) => `<tr><td>${SCN_NAME[k]}</td><td class="n">${F(r.minEff)}</td><td>${MONTHS[r.minIdx]}</td><td class="n">${F(r.cover, 1)}개월 ${pill(r.cover >= 6 ? "good" : r.cover >= 3 ? "warn" : "bad", r.cover >= 3 ? "가이드라인 안" : "부족")}</td></tr>`).join("")}</tbody></table></div>
+  ${say(`가장 나쁜 조합에서도 비상금이 필수지출 ${F(Math.min(...all.map(a => a[1].cover)), 1)}개월분 남아요. 통장이 한 번에 비는 장면은 계산상 생기지 않아요.`)}`;
+}
+
+// ---------- 5. 손실 허용치 ----------
+function scRisk() {
+  const p = S.risk, rStock = p.rf10 + p.erp, r = Calc.risk({ ...p, rStock });
+  const tot = (+p.us) + (+p.kr) + (+p.bond) + (+p.cash);
+  const alts = [["현행(미국 기술주 62.5 + 소비재 37.5)", 100, null, r.currentLoss, r.currentTechLoss],
+    ["주식 35%(미국 20·국내 15·국고채 40·단기금리 25)", 35, 0.35 * rStock + 0.40 * p.rBond + 0.25 * p.rCash],
+    ["주식 50%(국고채 30·단기금리 20)", 50, 0.5 * rStock + 0.3 * p.rBond + 0.2 * p.rCash], ["단기금리 100%", 0, p.rCash]];
+  const maxLoss = Math.max(r.currentTechLoss, 1);
+  return `<h2>손실 허용치 역산</h2><p class="lead">“몇 %까지 떨어져도 버틸 수 있나요?”라는 질문의 답에서 주식 비중 상한을 거꾸로 계산해요. 위험을 감당할 능력보다 마음의 허용치를 상한으로 써요.</p>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><span class="k">주식 비중 상한</span><span class="v">${F(r.maxStock, 1)}%</span><span class="k">허용치 ${F(p.tol)}% ÷ 하락률 ${F(p.crash, 2)}%</span></div>
+    <div class="card kpi"><span class="k">선택한 구성의 하락장 손실</span><span class="v" style="color:${r.loss <= p.tol ? "var(--good)" : "var(--bad)"}">−${F(r.loss, 1)}%</span><span class="k">−${F(r.lossAmt)}만 원 (투자금 ${F(p.amount)})</span></div>
+    <div class="card kpi"><span class="k">기대수익률(세전, 계획용)</span><span class="v">${F(r.er, 2)}%</span><span class="k">물가 2.6% 대비 실질 ${F(r.er - 2.6, 1)}%</span></div>
+  </div>
+  ${tot !== 100 ? `<div class="alert">자산 비중 합계가 ${F(tot)}%예요. 100%가 되도록 맞춰 주세요.</div>` : r.stock > r.maxStock ? `<div class="alert">주식 ${F(r.stock)}%는 상한 ${F(r.maxStock, 1)}%를 넘어요.</div>` : `<div class="alert ok">주식 ${F(r.stock)}%는 상한 ${F(r.maxStock, 1)}% 안이에요.</div>`}
+  <div class="grid g2" style="margin-top:10px">
+  <div class="card"><h3>고객 답변과 가정</h3><div class="form">${field("손실 허용치(%)", "risk.tol", { type: "number" })}${field("하락장 하락률(%)", "risk.crash", { type: "number" })}${field("기술주 하락률(%)", "risk.techCrash", { type: "number" })}${field("투자금", "risk.amount", { type: "number" })}
+    ${field("국고채 10년(%)", "risk.rf10", { type: "number" })}${field("주식위험프리미엄(%p)", "risk.erp", { type: "number" })}${field("채권 기대(%)", "risk.rBond", { type: "number" })}${field("단기금리(%)", "risk.rCash", { type: "number" })}</div></div>
+  <div class="card"><h3>자산 구성(%)</h3><div class="form">${field("미국 주식", "risk.us", { type: "number" })}${field("국내 주식", "risk.kr", { type: "number" })}${field("국고채", "risk.bond", { type: "number" })}${field("단기금리", "risk.cash", { type: "number" })}</div>
+  ${formula([`주식 기대수익률 = 국고채 10년 ${p.rf10}% + 위험프리미엄 ${p.erp}%p = ${F(rStock, 2)}%`, `기대수익률 = ${(+p.us) + (+p.kr)}%×${F(rStock, 2)} + ${p.bond}%×${p.rBond} + ${p.cash}%×${p.rCash} = ${F(r.er, 2)}%`, `하락장 손실 = 주식 비중 × ${p.crash}% (채권·단기금리 무손실 가정, 실제로는 더 클 수 있음)`])}</div></div>
+  <div class="card scroll" style="margin-top:14px"><h3>대안 비교</h3><table><thead><tr><th>대안</th><th class="n">주식</th><th class="n">기대수익률</th><th>하락장 손실(만 원)</th><th>판정</th></tr></thead><tbody>
+  ${alts.map(a => { const lossAmt = a[3] ?? p.amount * a[1] / 100 * p.crash / 100; const lossPct = lossAmt / (p.amount || 1) * 100; const okk = lossPct <= p.tol;
+    return `<tr><td>${a[0]}</td><td class="n">${a[1]}%</td><td class="n">${a[2] == null ? "산정 불가" : F(a[2], 2) + "%"}</td>
+    <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${Math.min(100, lossAmt / maxLoss * 100)}%;background:${okk ? "var(--good)" : "var(--bad)"}"></i></div><span class="num">−${F(lossAmt)}${a[4] ? ` ~ −${F(a[4])}` : ""}</span></div></td>
+    <td>${pill(okk ? "good" : "bad", okk ? (a[1] === 0 ? "손실 0, 수익 부족" : "허용치 안") : "허용치 초과")}</td></tr>`; }).join("")}</tbody></table></div>
+  ${say(`수익률을 ${F(alts[2][2] - alts[1][2], 1)}%p 더 얻으려고 허용치를 넘기면, 하락장에서 팔아 버리는 순간 계획이 무너져요. 그래서 상한 안에서 고르는 거예요.`)}`;
+}
+
+// ---------- 6. 주택·결혼·은퇴 ----------
+function scHouse() {
+  const h = S.house, r = Calc.house(h), rt = Calc.retire(S.retire);
+  const cur = h.wedOn ? r.withWed : r.base;
+  const lvl = cur.dsr <= h.check ? "good" : cur.dsr <= h.limit ? "warn" : "bad";
+  return `<h2>주택·결혼·은퇴</h2><p class="lead">목표 주택을 살 때의 대출과 DSR을 계산하고, 결혼 준비자금을 쓰면 무엇이 바뀌는지 같은 화면에서 비교해요.</p>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><span class="k">${esc(h.purchase)} 예상 매매가</span><span class="v">${F(cur.price)}</span><span class="k">현재가 ${F(h.price)} × (1+${h.growth}%)^${F(r.years, 2)}년</span></div>
+    <div class="card kpi"><span class="k">대출 / 월 상환</span><span class="v">${F(cur.loan)} / ${F(cur.m)}</span><span class="k">LTV ${F(cur.ltv, 1)}% · ${h.term}년 원리금균등 ${h.rate}%</span></div>
+    <div class="card kpi"><span class="k">DSR ${h.wedOn ? "(결혼자금 사용 시)" : ""}</span><span class="v">${F(cur.dsr, 1)}% ${pill(lvl, lvl === "good" ? `점검 기준 ${h.check}% 안` : lvl === "warn" ? `기준 ${h.check}% 초과` : `한도 ${h.limit}% 초과`)}</span><span class="k">연봉 ${F(r.sal)}(${r.raises}회 인상)${h.dual ? " + 배우자" : ""}</span></div>
+  </div>
+  <div class="grid g2">
+  <div class="card"><h3>주택 조건</h3><div class="form">${field("기준월", "house.base", { type: "month" })}${field("매수월", "house.purchase", { type: "month" })}${field("목표 단지 현재가", "house.price", { type: "number" })}${field("집값 상승률(%)", "house.growth", { type: "number" })}
+    ${field("부대비용(%)", "house.closing", { type: "number" })}${field("자기자금", "house.own", { type: "number" })}${field("대출금리(%)", "house.rate", { type: "number" })}${field("대출기간(년)", "house.term", { type: "number" })}
+    ${field("현재 세전 연봉", "house.salary", { type: "number" })}${field("임금상승률(%)", "house.wage", { type: "number" })}${field("DSR 규제 한도(%)", "house.limit", { type: "number" })}${field("점검 기준(%)", "house.check", { type: "number" })}</div></div>
+  <div class="card"><h3>결혼 준비자금(조건부)</h3><div class="toggles"><label class="toggle">${inp("house.wedOn", { type: "checkbox", label: "결혼자금 사용" })} 결혼 준비자금을 쓴다</label><label class="toggle">${inp("house.dual", { type: "checkbox", label: "맞벌이" })} 맞벌이로 매수</label></div>
+    <div class="form" style="margin-top:10px">${field("결혼 시점", "house.wedding", { type: "month" })}${field("본인 부담(현재가)", "house.wedAmt", { type: "number" })}${field("물가(%)", "house.infl", { type: "number" })}${field("예금 기회수익(%)", "house.opp", { type: "number" })}${h.dual ? field("배우자 세전 연봉", "house.spouse", { type: "number" }) : ""}</div>
+    ${h.wedOn ? `<p style="margin:10px 0 0">명목 결혼자금 <b class="num">${F(r.wedNominal)}</b> → 매수 시점 기회비용 <b class="num">${F(r.wedLost)}</b>만큼 자기자금 감소 → DSR <b class="num">${F(r.base.dsr, 1)}% → ${F(r.withWed.dsr, 1)}%</b></p>` : '<p style="margin:10px 0 0;color:var(--ink-2)">켜면 결혼자금이 주택 계획에 주는 영향을 계산해요. 새 적금 없이 주택자금 예금에 ‘결혼 준비’ 이름표만 붙이는 방식이에요.</p>'}
+  </div></div>
+  <div class="card scroll" style="margin-top:14px"><h3>목표 단지 대안</h3><table><thead><tr><th>현재가</th><th class="n">매수 시 매매가</th><th class="n">대출</th><th class="n">월 상환</th><th class="n">DSR</th><th>판정</th></tr></thead><tbody>
+  ${r.alts.map(a => `<tr><td>${F(a.p / 10000, 1)}억 수준</td><td class="n">${F(a.price)}</td><td class="n">${F(a.loan)}</td><td class="n">${F(a.m)}</td><td class="n">${F(a.dsr, 1)}%</td><td>${pill(a.dsr <= h.check ? "good" : a.dsr <= h.limit ? "warn" : "bad", a.dsr <= h.check ? "가능" : a.dsr <= h.limit ? "한도 안, 기준 초과" : "한도 초과")}</td></tr>`).join("")}</tbody></table>
+  ${formula([`매매가 = 현재가 × (1 + ${h.growth}%)^((매수월) − (기준월)) = ${F(cur.price)}`, `대출 = 매매가 × (1 + ${h.closing}%) − 자기자금 ${F(h.own)}${h.wedOn ? ` + 결혼 기회비용 ${F(r.wedLost)}` : ""} = ${F(cur.loan)}`, `월 상환 = 대출 × i ÷ (1 − (1+i)^−${h.term * 12}), i = ${h.rate}%/12`, `DSR = 월 상환 × 12 ÷ (연봉 × 1.0${String(h.wage).replace(".", "")}^${r.raises}) = ${F(cur.dsr, 2)}%`, h.wedOn ? `결혼 명목 = ${F(h.wedAmt)} × (1+${h.infl}%)^(결혼 − 기준), 기회비용 = 명목 × (1+${h.opp}%)^(매수 − 결혼)` : ""].filter(Boolean))}</div>
+  <div class="card" style="margin-top:14px"><h3>은퇴 준비율</h3><div class="grid g2"><div class="form">${field("은퇴 나이", "retire.retAge", { type: "number" })}${field("국민연금 개시", "retire.npsAge", { type: "number" })}${field("기대 수명", "retire.endAge", { type: "number" })}${field("월 생활비(현재가치)", "retire.need", { type: "number" })}
+    ${field("국민연금 월액(현재가치)", "retire.nps", { type: "number" })}${field("실질할인율(%)", "retire.disc", { type: "number" })}${field("퇴직연금(60세)", "retire.db", { type: "number" })}${field("개인연금(60세)", "retire.personal", { type: "number" })}</div>
+    <div><div class="kpi"><span class="k">은퇴 시점 필요자금(현재가치)</span><span class="v">${F(rt.need)}</span><span class="k">연금 공백 ${F(rt.a)} + 이후 부족분 ${F(rt.b)}</span></div>
+    <div class="kpi" style="margin-top:10px"><span class="k">준비율</span><span class="v" style="color:${rt.ratio >= 150 ? "var(--good)" : rt.ratio >= 100 ? "var(--warn)" : "var(--bad)"}">${F(rt.ratio, 1)}%</span><span class="k">(퇴직 ${F(S.retire.db)} + 개인 ${F(S.retire.personal)}) ÷ 필요자금</span></div></div></div>
+    ${formula([`필요자금 = Σ 월 부족분 ÷ (1+${S.retire.disc}%)^(k/12), 월말 지급`, `${S.retire.retAge}~${S.retire.npsAge}세: 월 ${S.retire.need} 전액 / ${S.retire.npsAge}~${S.retire.endAge}세: 월 ${S.retire.need} − ${S.retire.nps}`])}</div>
+  ${say(h.wedOn ? "결혼자금을 쓰면 DSR이 오르지만 한도 안이에요. 그래도 우리가 정한 35%를 넘으면 단지를 낮추거나 1년 늦추는 걸 그때 같이 비교해요." : "집값이 연 2%만 오르면 DSR은 한도 안이에요. 은퇴 준비율이 넉넉하니 남는 여력은 선택권 자금으로 남겨 둬요.")}`;
+}
+
+// ---------- 7. 실행·점검 카드 ----------
+function scCard() {
+  const c = S.client, r = Calc.ratios(c), b = Calc.board(c, { mode: "plan", rows: S.allocPresets.plan.length ? S.allocPresets.plan : S.alloc.rows });
+  const all = Object.keys(SCN).map(k => Calc.stress({ ...S.stress, ...SCN[k] })); const worst = all.reduce((a, x) => x.minEff < a.minEff ? x : a, all[0]);
+  const h = Calc.house(S.house); const today = "2026년 11월";
+  const named = b.rows.filter(g => g.got > 0).map(g => `<tr><td>${esc(g.n)}</td><td>${esc(g.m)}</td><td class="n">${F(g.got)} / ${F(g.amt)}</td></tr>`).join("");
+  const tr = S.plan.transfers.map((t, i) => `<tr><td>${inp(`plan.transfers.${i}.n`)}</td><td>${inp(`plan.transfers.${i}.v`)}</td><td>${inp(`plan.transfers.${i}.when`)}</td><td><button class="btn" data-act="del" data-list="plan.transfers" data-i="${i}">삭제</button></td></tr>`).join("");
+  const ac = S.plan.actions.map((t, i) => `<tr><td>${inp(`plan.actions.${i}.when`)}</td><td>${inp(`plan.actions.${i}.t`)}</td><td><button class="btn" data-act="del" data-list="plan.actions" data-i="${i}">삭제</button></td></tr>`).join("");
+  return `<h2>실행·점검 카드</h2><p class="lead">상담이 끝나면 고객에게 건네는 한 장이에요. 위에서 고친 내용이 아래 카드에 바로 반영돼요.</p>
+  <div class="grid g2"><div class="card"><h3>자동이체</h3><div class="scroll"><table><thead><tr><th>통장</th><th>금액</th><th>날짜</th><th></th></tr></thead><tbody>${tr}</tbody></table></div><button class="btn" data-act="add" data-list="plan.transfers">추가</button></div>
+  <div class="card"><h3>이번 달 할 일</h3><div class="scroll"><table><thead><tr><th>언제</th><th>할 일</th><th></th></tr></thead><tbody>${ac}</tbody></table></div><button class="btn" data-act="add" data-list="plan.actions">추가</button></div></div>
+  <div class="toggles" style="margin:14px 0"><button class="btn primary" data-act="print">인쇄·PDF로 저장</button><button class="btn" data-act="copycard">카드 내용 복사</button></div>
+  <div class="sheet" id="sheet">
+    <h3 style="font-size:19px">${esc(c.name)} 님의 돈 이름표 · 실행·점검 카드</h3><p style="margin:2px 0 14px;color:#4a5878">${today} 상담 · 단위 만 원 · 교육·점검용(금융상품 권유 아님)</p>
+    <h3>이번 달 할 일</h3><ol>${S.plan.actions.map(a => `<li><b>${esc(a.when)}</b> ${esc(a.t)}</li>`).join("")}</ol>
+    <h3>매달 자동이체</h3><table><thead><tr><th>통장</th><th>금액</th><th>날짜</th></tr></thead><tbody>${S.plan.transfers.map(t => `<tr><td>${esc(t.n)}</td><td>${esc(t.v)}</td><td>${esc(t.when)}</td></tr>`).join("")}</tbody></table>
+    <h3 style="margin-top:14px">돈에 붙인 이름표</h3><table><thead><tr><th>목표</th><th>시기</th><th class="n">배정 / 필요</th></tr></thead><tbody>${named}</tbody></table>
+    <h3 style="margin-top:14px">이 계획이 버티는 범위</h3><p style="margin:4px 0">가장 나쁜 달에도 비상금 <b>${F(worst.minEff)}</b>(필수지출 ${F(worst.cover, 1)}개월분) 유지 · 주택 매수 시 DSR <b>${F(h.base.dsr, 1)}%</b> · 하락장 손실 목표 −${F(c.tolerance)}% 이내</p>
+    <h3 style="margin-top:14px">이렇게 되면 이렇게 해요</h3><table><thead><tr><th>신호</th><th>할 일</th></tr></thead><tbody>
+      <tr><td>비상금이 ${F(S.stress.E0 > 0 ? Math.min(S.stress.E0, 1500) : 0)} 아래로 내려감</td><td>다음 성과급을 비상금 복구에 먼저 써요</td></tr>
+      <tr><td>비정기 지출 버킷이 2분기 연속 마이너스</td><td>경조사 예산을 다시 정해요</td></tr>
+      <tr><td>성과급 2회 연속 미지급</td><td>주택 목표 시점을 다시 계산해요</td></tr>
+      <tr><td>투자 비중이 목표에서 ±5%p 벗어남</td><td>반기 점검 때 계좌 안에서 비중을 맞춰요</td></tr>
+      <tr><td>예상 DSR이 ${F(S.house.check)}% 초과 또는 결혼 확정</td><td>목표 단지·매수 시점을 다시 비교해요</td></tr>
+      <tr><td>이직·휴직</td><td>퇴직급여를 IRP로 옮기고 중도인출하지 않아요</td></tr></tbody></table>
+    <p style="margin-top:14px;color:#4a5878">다음 정기 점검: 2027년 4월 · 결혼·출산·이직·이사·제도 개정이 생기면 그 전에 다시 만나요.</p>
+  </div>`;
+}
+
+// ---------- 8. 검증 로그 ----------
+function PRESET_LOGS() {
+  const L = (content, source, status, formula, scope, aiValue, checkValue, action) => ({ content, source, status, formula, scope, aiValue, checkValue, action });
+  return [
+    L("단기금리 자산 기대수익 3.6%(정기예금)", "중개형 ISA 편입 가능 자산 확인", "현행", true, "불일치", "", "", "KOFR 금리형 ETF 3.0%로 교체, 기대수익률 5.28% → 5.13%"),
+    L("ISA 연 납입한도 4,000만 원", "재정경제부 2026 세제개편안 보도(MTN 8.3, 더팩트 8.5)", "개정안", true, "일치", "4000", "2000", "현행 2,000만 원 적용, 개정안은 ‘심의 중’ 분리"),
+    L("ISA 하락장 손실 −26.15%", "2022년 나스닥 −33.1%·S&P500 −19.4%로 가중 재계산", "현행", true, "불일치", "26.15", "30.49", "본문은 동일 충격 유지, 집중 위험 병기"),
+    L("DB형 35년 근속 단일 가정", "근속 단절 가능성 검토", "현행", true, "불일치", "", "", "근속 20년 보수 시나리오 추가"),
+    L("은퇴 필요자금 20,968", "할인율 역산(Python)", "현행", false, "일치", "20968", "20984", "실질 1.5% 명시, 앱 재현값 20,984로 수정"),
+    L("개인연금 60세 적립액 34,263", "월별 적립 Python 재계산", "현행", false, "일치", "34263", "33408", "납입 시점 차이, 범위 병기"),
+    L("주택 월 상환 291·DSR 33.4%", "원리금균등 산식 재계산", "현행", true, "일치", "33.4", "33.38", "수용"),
+    L("매매가 지수 1.02^13.2", "기간 재산정(2026.10 → 2039.12)", "현행", false, "일치", "103831", "103831", "산식을 1.02^(13+2/12)로 수정"),
+    L("2039년 연봉 10,479", "1.035^13 vs 1.035^13.17 비교", "현행", false, "일치", "10479", "10481", "1월 연 1회 인상 → 유지, 산식 명시"),
+    L("결혼비용 ‘평균 총 3억 8,113만 원’", "조사 범위 확인 → 한국소비자원 결혼서비스 2,139만 원", "현행", true, "불일치", "38113", "2139", "신혼집 이중 계상 → 결혼서비스 기준으로 산정"),
+    L("결혼자금 사용 시 주택 영향 미제시", "기회비용·대출 재계산", "현행", false, "일치", "", "", "DSR 36.7%, B안·연기 비교 규칙 추가"),
+    L("9.5억 단지 DSR 47.8%", "앱 재현: 같은 연봉 기준(10,479)으로 재계산", "현행", true, "불일치", "47.8", "48.05", "연봉 기준 혼용 발견 → 48.0%로 수정"),
+    L("결혼 기회비용 4,517", "앱 재현: 월 기준 기간 8.5년으로 재계산", "현행", false, "일치", "4517", "4530", "기간 산정 오차 → 4,530으로 수정(DSR 36.7% 불변)"),
+    L("경조사 예산 월 10만 원이면 충분", "가계부 월별 기록으로 달력 시뮬레이션", "현행", true, "불일치", "", "", "비정기 지출 버킷 도입, S5 추가"),
+    L("재무제표·비율 수치", "항등식 검산(460−204=256 등)", "현행", true, "일치", "256", "256", "수용, 검산식 명시"),
+  ];
+}
+function scLog() {
+  const counts = {};
+  S.logs.forEach(l => Calc.classify(l).forEach(f => { const k = f.replace(/\(.*\)/, ""); counts[k] = (counts[k] || 0) + 1; }));
+  const rows = S.logs.map((l, i) => { const fl = Calc.classify(l); const okk = fl[0] === "문제 발견 못 함";
+    return `<tr><td>${inp(`logs.${i}.content`)}</td><td>${inp(`logs.${i}.source`)}</td><td>${sel(`logs.${i}.status`, ["현행", "개정안", "모름"])}</td><td>${inp(`logs.${i}.formula`, { type: "checkbox", label: "산식 제공" })}</td>
+    <td>${sel(`logs.${i}.scope`, ["일치", "불일치", "해당 없음"])}</td><td>${inp(`logs.${i}.aiValue`, { type: "text" })}</td><td>${inp(`logs.${i}.checkValue`, { type: "text" })}</td>
+    <td>${fl.map(f => pill(okk ? "good" : f.startsWith("값") || f.startsWith("제도") ? "bad" : "warn", f)).join(" ")}</td><td>${inp(`logs.${i}.action`)}</td>
+    <td><button class="btn" data-act="del" data-list="logs" data-i="${i}">삭제</button></td></tr>`; }).join("");
+  return `<h2>AI 검증 로그</h2><p class="lead">AI가 준 숫자나 제도 설명을 붙여 넣고, 출처·현행 여부·산식·범위·재계산 값을 채우면 오류 유형을 자동으로 분류해요. 같은 AI에 다시 묻는 것은 검증으로 치지 않아요.</p>
+  <div class="toggles" style="margin-bottom:12px">${Object.entries(counts).map(([k, v]) => `<span class="chip">${esc(k)} <b>${v}</b></span>`).join("")}</div>
+  <div class="card scroll"><table style="min-width:1200px"><thead><tr><th>AI가 제시한 내용</th><th>검증 방법·출처</th><th>현행?</th><th>산식</th><th>범위</th><th>AI 값</th><th>재계산 값</th><th>자동 판정</th><th>최종 조치</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="toggles" style="margin-top:10px"><button class="btn" data-act="add" data-list="logs">검증 항목 추가</button><button class="btn" data-act="copylog">표 복사(TSV)</button></div>
+  ${formula(["출처가 비어 있으면 → 출처 확인 필요", "개정안을 현행처럼 썼으면 → 제도 오인", "산식·전제를 함께 받지 못했으면 → 전제 미표기", "통계의 포함 범위가 목표와 다르면 → 범위 불일치", "AI 값과 재계산 값이 1% 넘게 다르면 → 계산 불일치"])}</div>
+  ${say("앱으로 보고서를 다시 계산하다가 9.5억 대안 DSR과 결혼 기회비용의 작은 오차를 찾았어요. 결론은 같았지만 숫자는 고쳤어요.")}`;
+}
+
+// ---------- render ----------
+const RENDER = { client: scClient, ratios: scRatios, board: scBoard, stress: scStress, risk: scRisk, house: scHouse, card: scCard, log: scLog };
+let cur = "client";
+function renderNav() {
+  let last = ""; $("#steps").innerHTML = SCREENS.map(([id, st, name]) => { const sep = st !== last && st === "부록" ? '<div class="sep">부록 연계</div>' : ""; last = st;
+    return `${sep}<button class="${id === cur ? "cur" : ""}" data-act="go" data-id="${id}"><span class="st">${st}</span>${name}</button>`; }).join("");
+}
+function render() {
+  const keep = document.activeElement?.id; const sy = window.scrollY;
+  renderBadges(); renderNav();
+  $("#main").innerHTML = SCREENS.map(([id]) => `<section class="screen ${id === cur ? "cur" : ""}" id="sc-${id}">${id === cur ? RENDER[id]() : ""}</section>`).join("") +
+    `<p class="disclaimer">이름표는 재무설계 상담을 돕는 교육·점검용 도구예요. 모든 수익률·집값·금리는 보장값이 아닌 계획용 가정이며 화면에서 바꿀 수 있어요. 특정 금융상품을 권유하지 않아요. 입력한 정보는 이 브라우저 안에서만 계산돼요.</p>`;
+  $("#clientname").textContent = S.client.name;
+  if (keep) { const el = document.getElementById(keep); if (el) el.focus(); }
+  window.scrollTo(0, sy); save();
+}
+function go(id) { cur = id; if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); render(); window.scrollTo(0, 0); }
+
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.k) { let v = t.type === "checkbox" ? t.checked : t.type === "number" ? (t.value === "" ? 0 : +t.value) : t.value;
+    if (t.tagName === "SELECT" && !isNaN(+v) && /stress\.(leaveStart|repairMonth|mult)/.test(t.dataset.k)) v = +v; setPath(t.dataset.k, v);
+    if (t.dataset.k.startsWith("client.accounts") || t.dataset.k.startsWith("client.goals")) { /* keep */ }
+    setTimeout(render, 0); }
+  if (t.dataset.alloc) { const [a, g] = t.dataset.alloc.split("|"); const v = t.value === "" ? 0 : +t.value; const row = S.alloc.rows.find(r => r.a === a && r.g === g);
+    if (row) row.v = v; else S.alloc.rows.push({ a, g, v }); setTimeout(render, 0); }
+});
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t) return; const act = t.dataset.act;
+  if (act === "go") go(t.dataset.id);
+  if (act === "mode") { S.alloc = { mode: t.dataset.mode, rows: JSON.parse(JSON.stringify(S.allocPresets[t.dataset.mode] || [])) }; render(); }
+  if (act === "scn") { Object.assign(S.stress, SCN[t.dataset.scn]); render(); toast(SCN_NAME[t.dataset.scn] + " 적용"); }
+  if (act === "del") { getPath(t.dataset.list).splice(+t.dataset.i, 1); render(); }
+  if (act === "add") { const list = getPath(t.dataset.list), k = t.dataset.list, id = "x" + Date.now().toString(36);
+    const blank = { "client.expenses": { n: "새 항목", a: 0, e: 0 }, "client.accounts": { id, n: "새 계좌", b: 0, kind: "유동", avail: "2026-10" }, "client.goals": { id, n: "새 목표", m: "2027-12", amt: 0, p: "", short: true },
+      "plan.transfers": { n: "", v: "", when: "" }, "plan.actions": { t: "", when: "" }, "logs": { content: "", source: "", status: "현행", formula: false, scope: "일치", aiValue: "", checkValue: "", action: "" } }[k];
+    list.push(blank); render(); }
+  if (act === "load") { if (t.dataset.who === "doa") { S = fresh(true); toast("김도아 사례를 불러왔어요"); } else { S = fresh(false); toast("빈 고객으로 시작해요"); } go("client"); }
+  if (act === "print") { try { window.print(); } catch (err) { } setTimeout(() => toast("인쇄 창이 열리지 않으면 브라우저 메뉴의 인쇄(Ctrl+P)를 써 주세요"), 300); }
+  if (act === "copycard") copy($("#sheet").innerText, "카드 내용을 복사했어요");
+  if (act === "copylog") copy(["AI 제시 내용\t검증 방법·출처\t현행\t산식\t범위\tAI 값\t재계산 값\t자동 판정\t최종 조치", ...S.logs.map(l => [l.content, l.source, l.status, l.formula ? "있음" : "없음", l.scope, l.aiValue, l.checkValue, Calc.classify(l).join(", "), l.action].join("\t"))].join("\n"), "검증 로그를 복사했어요");
+  if (act === "export") { $("#io").value = JSON.stringify(S, null, 1); $("#modal").classList.add("on"); $("#io-title").textContent = "저장용 데이터(JSON)"; }
+  if (act === "import") { $("#io").value = ""; $("#modal").classList.add("on"); $("#io-title").textContent = "데이터 붙여넣고 불러오기"; }
+  if (act === "io-close") $("#modal").classList.remove("on");
+  if (act === "io-copy") copy($("#io").value, "복사했어요");
+  if (act === "io-load") { try { const x = JSON.parse($("#io").value); if (!x.client) throw 0; S = x; $("#modal").classList.remove("on"); render(); toast("불러왔어요"); } catch (err) { toast("JSON 형식이 맞지 않아요. 저장할 때 복사한 내용을 그대로 붙여 넣어 주세요"); } }
+  if (act === "tour") startTour();
+  if (act === "tour-next") tourStep(tour + 1);
+  if (act === "tour-prev") tourStep(tour - 1);
+  if (act === "tour-end") endTour();
+});
+function copy(text, msg) { try { navigator.clipboard.writeText(text).then(() => toast(msg), () => fallbackCopy(text, msg)); } catch (e) { fallbackCopy(text, msg); } }
+function fallbackCopy(text, msg) { $("#io").value = text; $("#io-title").textContent = "아래 내용을 선택해 복사해 주세요"; $("#modal").classList.add("on"); }
+
+// ---------- 3분 데모 투어 ----------
+const TOUR = [
+  ["client", () => { }, "1/9 · 김도아(가상) 고객 카드예요. 월 실수령 460, 지출 204, 금융자산 1억 700. 숫자는 보고서와 같아요."],
+  ["ratios", () => { }, "2/9 · 저축은 우수하지만 비상자금은 보완, 투자 위험은 성향 불일치(빨강)로 판정돼요."],
+  ["board", () => { S.alloc = { mode: "now", rows: JSON.parse(JSON.stringify(S.allocPresets.now)) }; }, "3/9 · 명목 준비율은 141%인데, 이름이 붙은 돈은 비상금뿐이에요."],
+  ["board", () => { S.alloc = { mode: "mind", rows: JSON.parse(JSON.stringify(S.allocPresets.mind)) }; }, "4/9 · 고객 머릿속 배정을 칸에 적으면 CMA 중복(빨강)과 교정비 시차 경고가 떠요."],
+  ["board", () => { S.alloc = { mode: "plan", rows: JSON.parse(JSON.stringify(S.allocPresets.plan)) }; }, "5/9 · 설계안: 5,000만 원을 1:1로 배정해 중복 0원이에요."],
+  ["stress", () => { Object.assign(S.stress, SCN.S4); }, "6/9 · 휴직 3개월 + 수리비가 겹쳐도 비상금 780(필수지출 4.4개월)이 남아요."],
+  ["risk", () => { }, "7/9 · 손실 허용치 10% ÷ 하락률 26.15% = 주식 상한 38.2% → 35%로 정했어요. 기대수익률 5.13%."],
+  ["house", () => { S.house.wedOn = true; }, "8/9 · 2031년 결혼자금을 쓰면 DSR이 33.4%에서 36.7%로 올라가요. 한도 안이지만 점검 기준 35%를 넘어요."],
+  ["log", () => { S.house.wedOn = false; Object.assign(S.stress, SCN.base); }, "9/9 · 위쪽 배지가 보고서 수치 재현 여부를 보여 주고, 여기서 AI 답을 어떻게 검증했는지 기록해요."]];
+let tour = -1;
+function startTour() { if (!S.isDoa) S = fresh(true); tourStep(0); }
+function tourStep(i) { if (i < 0) i = 0; if (i >= TOUR.length) return endTour(); tour = i; const [id, fn, text] = TOUR[i]; fn(); $("#tour-text").textContent = text; $("#tour").classList.add("on"); go(id); }
+function endTour() { tour = -1; $("#tour").classList.remove("on"); }
+
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (RENDER[id] && id !== cur) { cur = id; render(); } });
+(function init() { const id = location.hash.slice(1); if (RENDER[id]) cur = id; render(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "consultation_id": "H02",
+  "review": {
+    "status": "approved",
+    "drafted_by": "팀원 B",
+    "label": "사람 승인",
+    "reviewed_by": "팀원 B",
+    "reviewed_at": "2026-11-02T01:58:08",
+    "approved_sha256": "2baafa01c85cbf35134af4290a8f40c352bd21013ee238a9c077060de3e2987c"
+  },
+  "covers": [],
+  "items": [
+    {
+      "field": "care_cost_home",
+      "value": "90",
+      "unit": "만원",
+      "period": "unknown",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "종이에 90만 원 넘게 적혀 있었는데, 그걸 우리가 다 내는 건지 모르겠어요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 요양보호 서비스 안내금액",
+      "bound": "lower",
+      "bound_inclusive": false
+    },
+    {
+      "field": "other",
+      "value": "미확인",
+      "unit": "text",
+      "period": "unknown",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "저도 봤는데 공단에서 내주는 돈이 포함된 건지, 이미 빠진 건지 잘 모르겠더라고요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 안내금액의 공단 부담 포함 여부"
+    },
+    {
+      "field": "mother_contribution",
+      "value": "30",
+      "unit": "만원",
+      "period": "monthly",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "약값도 있고 생활비도 있으니까. 30만 원은 생각하고 있는데 이번 달은 좀 봐야겠어."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 어머니 연금 중 돌봄비 사용 계획"
+    },
+    {
+      "field": "other",
+      "value": "미확인",
+      "unit": "text",
+      "period": "monthly",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "네, 그런데 어머니가 이번 달에 실제로 얼마 쓰실지는 아직 확인을 못 했어요."
+      ],
+      "status": "needs_confirmation",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 이번 달 실제 연금 사용액"
+    },
+    {
+      "field": "other",
+      "value": "전액 사용 불가",
+      "unit": "text",
+      "period": "na",
+      "tax_basis": null,
+      "scope": null,
+      "evidence": [
+        "응. 연금 나오는 거 전부 쓸 수는 없으니까, 그건 그렇게 알아둬요."
+      ],
+      "status": "confirmed",
+      "follow_up_question": "",
+      "note": "팀원 B 항목명: 어머니 연금 전액 사용 가능 여부"
+    }
+  ],
+  "missing_info": []
+}

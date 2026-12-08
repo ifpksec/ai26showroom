@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-16T14:08:04",
+  "parent_commit_at_generation": "bcd52a665fbfea1148ff2a4484890d8a459bf312",
+  "commit_relationship": "이 매니페스트는 parent_commit_at_generation 커밋의 작업 트리에서 테스트를 돌려 만들고, 바로 다음 커밋(매니페스트·테스트 기록만 추가)에 함께 커밋한다. 따라서 코드·입력·결과 파일은 parent 커밋과 같고, 해시로 확인할 수 있다.",
+  "model_versions": {
+    "v1_growth3": "확정 모델 — 2026 장기요양 수가·한도 × 연 3% (Assumptions.ltc_price_table='growth3', 기본). 보고서 본문 기준",
+    "v3_official2027": "2027 공식 수가·한도 반영 검증 버전 (ltc_price_table='official2027'). 결과 outputs/ltc2027/"
+  },
+  "code_sha256": {
+    "kcascade": "b23ab619179c9dade8b827d3df0b9d3d6ba4a6ec961789a80318c9d4614f9108",
+    "kcascade_files": 38,
+    "app": "4a7da3133cd97858f8edee0baa27ea25ff7e64c7b330cc5a2e9b0a94787c4b17",
+    "tests": "8a88acefac783ae0d75362f032a61c4bca35f2220049eb2dabb6360e6e4fa1fb",
+    "test_files": 33
+  },
+  "inputs_sha256": {
+    "data/customer_example.json": "31557d6581fde30597419534a9949014ed6e3c6b304cd4fe1c48894c4787471a",
+    "data/policy_2026.json": "17c5dac888507db7ca71d57a3304dc1278372aa34cf11ebe9d66fa3bda954025"
+  },
+  "extraction_freeze": {
+    "ok": true,
+    "combined_sha256": "37a55352f16f319c62f39f1e8b3abdf9b86d34ffe6b8109dfdee4dbfd29a44d4"
+  },
+  "pytest": "302 passed in 49.26s",
+  "outputs_sha256": {
+    "outputs/m1_baseline_cashflow.csv": "4fdd6e91c018a249df3af40390b00cb0e88823c0dcbc1fe08c283966832b495d",
+    "outputs/m2_stress_results.json": "1e91a73846dfd97dc1fc993419fc0865b2b68fdd4ca3db6e6c93f1ae3e965afe",
+    "outputs/m3_results.json": "c632344f5f0487997120457be0ddc96dda8856f6f421341eb7ede094e65fd4cd",
+    "outputs/m3_scenarios.csv": "8a6cb28321115071958f20c18d39c55073f64f024bc1e9dd58ab7d56e72dca46",
+    "outputs/m3_alternatives.csv": "a5c84c6a3e28fdc64fbebbdab5c5718a1fa0c0f2fb296b6302c2f5c68992fc16",
+    "outputs/m4_extraction_report.json": "a3fcb2966e2a9707402628867e67577f3c7ff7acd3b76df7e3def65238248b76",
+    "outputs/m5_audit.json": "2238ea9fca16da6d158c2d0e080bec40defbaee6b68f761369f61987e45a20b9",
+    "outputs/holdout/run_record.json": "b4c6105c5b3c6fa22e06252d3946e72455eb5eda9a237902f73d759ad08ca919",
+    "outputs/ltc2027/compare.json": "1af386a61bf1f28616a655995b7251a70d27f0f566fef650f397fd8cf0b94ee4",
+    "outputs/ltc2027/monthly_all.csv": "3788965eb2437b33a160735ba22f675fe76b3e02fc4f6456b44818c10edb532a"
+  },
+  "previous_manifests": [
+    "outputs/release_manifests/2026-11-11T1752_5f382ff.json",
+    "outputs/release_manifests/2026-11-16T1402_fb86018.json"
+  ]
+}

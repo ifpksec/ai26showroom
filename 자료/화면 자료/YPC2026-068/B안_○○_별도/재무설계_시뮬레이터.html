@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재무설계 시뮬레이터</title>
+<style>
+:root{--bg:#f7f6f3;--card:#ffffff;--ink:#141414;--ink2:#55534e;--muted:#8a8984;--line:#e3e1db;--blue:#2a78d6;--orange:#eb6834;--yellow:#eda100;--good:#0e7a52;--bad:#c4381f;--chip:#eef3fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+header{padding:22px 24px 10px;max-width:1180px;margin:0 auto}
+header h1{margin:0;font-size:22px;letter-spacing:-.02em}header p{margin:4px 0 0;color:var(--ink2)}
+main{max-width:1180px;margin:0 auto;padding:8px 24px 40px;display:grid;grid-template-columns:300px 1fr;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:8px 16px 32px}header{padding:18px 16px 6px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ctl{margin-bottom:14px}.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700}
+.ctl small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 4px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--chip);border-color:var(--blue);color:var(--ink);font-weight:700}
+select{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:12px}
+.kpi .neg{color:var(--bad)}.kpi .pos{color:var(--good)}
+h2{font-size:15px;margin:0 0 8px}
+svg text{font-family:inherit}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600;background:#faf9f6}
+tr.sel td{background:#f3f7fd;font-weight:700}
+.note{color:var(--muted);font-size:12px;margin-top:10px}
+#tip{position:fixed;pointer-events:none;background:#141414;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s}
+</style>
+</head>
+<body>
+<header>
+  <h1>재무설계 시뮬레이터</h1>
+  <p>정우진·한소윤 부부(가상 고객) — 출산·육아휴직·주택 매수 순서를 바꾸면 통장이 어떻게 달라질까? (단위: 만원, 명목)</p>
+</header>
+<main>
+  <section class="card" aria-label="입력">
+    <div class="ctl"><label>주택 매수 경로</label>
+      <div class="seg" id="path">
+        <button data-v="A">A 즉시매수<br>(은행)</button><button data-v="A2">A′ 즉시매수<br>→출산 후 대환</button><button data-v="B" aria-pressed="true">B 갱신→<br>특례매수</button>
+      </div><small>A·A′: 2028.3 전세 만기 매수 / B: 계약갱신 후 2030.3 매수</small></div>
+    <div class="ctl"><label>연간 집값 상승률 <output id="o_houseG"></output></label><input id="houseG" type="range" min="-2" max="5" step="0.5" value="1.5"><small>부산 2026 상반기: 보합, 동래·해운대 강보합</small></div>
+    <div class="ctl"><label>목표 주택 시세(2026.10) <output id="o_price2026"></output></label><input id="price2026" type="range" min="45000" max="65000" step="1000" value="53000"></div>
+    <div class="ctl"><label>출산 시점</label><select id="birth"></select><small>신생아 특례는 출산 후 2년 안에 신청해야 함</small></div>
+    <div class="ctl"><label>월 생활비 절감액 <output id="o_cut"></output></label><input id="cut" type="range" min="0" max="140" step="5" value="85"><small>권고안 85만원(외식·통신·구독·보험 재설계)</small></div>
+    <div class="ctl"><label>전세대출 금리(2027~) <output id="o_jeonseRate"></output></label><input id="jeonseRate" type="range" min="3.5" max="6.5" step="0.05" value="4.55"></div>
+    <div class="ctl"><label>은행 주담대 금리 <output id="o_bankRate"></output></label><input id="bankRate" type="range" min="3.5" max="6.5" step="0.1" value="4.9"></div>
+    <div class="ctl"><label>신생아 특례 적용금리 <output id="o_specialRate"></output></label><input id="specialRate" type="range" min="1.8" max="4.0" step="0.05" value="2.6"><small>3.20 − 지방 0.20 − 청약 10년 0.40 = 2.60%</small></div>
+  </section>
+  <section>
+    <div class="kpis">
+      <div class="kpi"><span>최저 유동성(2026~30)</span><b id="k_min"></b><span id="k_minym"></span></div>
+      <div class="kpi"><span>2035년 말 순자산</span><b id="k_nw"></b><span>명목</span></div>
+      <div class="kpi"><span>주담대 월 상환액</span><b id="k_pmt"></b><span id="k_rate"></span></div>
+      <div class="kpi"><span>매수 시 필요 자기자금</span><b id="k_need"></b><span id="k_short"></span></div>
+    </div>
+    <div class="card">
+      <h2>월별 유동성(CMA·ISA·예적금) — 세 경로 동시 비교</h2>
+      <svg id="chart" viewBox="0 0 760 300" width="100%" role="img" aria-label="경로별 월별 유동성 추이"></svg>
+      <div class="legend"><span><i style="background:var(--orange)"></i>A 즉시매수(은행)</span><span><i style="background:var(--yellow)"></i>A′ 즉시매수→대환</span><span><i style="background:var(--blue)"></i>B 갱신→특례매수</span></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>경로 비교표(현재 가정)</h2>
+      <table id="tbl"><thead><tr><th>경로</th><th>매수 시점</th><th>대출 금리</th><th>월 상환</th><th>최저 유동성</th><th>2035 순자산</th></tr></thead><tbody></tbody></table>
+      <p class="note">계산 로직은 보고서 부록의 Python 엔진(model.py)을 이식한 것으로, 기본값에서 2035년 순자산 오차 1% 이내로 검증했다. 세금·대출 승인·정책 요건은 단순화되어 있으며 실제 실행 전 금융회사·공식 기관 확인이 필요하다.</p>
+    </div>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+// 부부 재무설계 시뮬레이터 — 계산 코어 (Python model.py 권고안 로직의 JS 이식판, 단위: 만원·명목)
+(function (root) {
+  function pensionRate(y) { return Math.min(0.095 + 0.005 * Math.max(0, y - 2026), 0.13); }
+  function eid(g) { if (g <= 500) return g * 0.7; if (g <= 1500) return 350 + (g - 500) * 0.4; if (g <= 4500) return 750 + (g - 1500) * 0.15; if (g <= 10000) return 1200 + (g - 4500) * 0.05; return 1475 + (g - 10000) * 0.02; }
+  function basicTax(b) { const br = [[1400, .06], [5000, .15], [8800, .24], [15000, .35], [30000, .38], [50000, .40], [100000, .42], [1e12, .45]]; let t = 0, p = 0; for (const [l, r] of br) { if (b > p) t += (Math.min(b, l) - p) * r; p = l; } return t; }
+  function etc(c, g) { let v = c <= 130 ? c * 0.55 : 71.5 + (c - 130) * 0.3; let cap; if (g <= 3300) cap = 74; else if (g <= 7000) cap = Math.max(74 - (g - 3300) * 0.008, 66); else if (g <= 12000) cap = Math.max(66 - (g - 7000) * 0.5, 50); else cap = Math.max(50 - (g - 12000) * 0.5, 20); return Math.min(v, cap); }
+  function netMonth(salary, y) {
+    const gross = salary - 240, m = gross / 12;
+    const np = Math.min(m, 659) * pensionRate(y) / 2 * 12, hi = gross * 0.0719 / 2, ltc = hi * 0.1314, ei = gross * 0.009;
+    const base = Math.max(gross - eid(gross) - 150 - np - (hi + ltc + ei), 0);
+    const calc = basicTax(base), tax = Math.max(calc - etc(calc, gross) - 13, 0) * 1.1;
+    return (salary - np - hi - ltc - ei - tax) / 12;
+  }
+  // 남편(세대주) 연간 결정세액(지방세 포함): 주택자금 소득공제(ded) 반영, 공제 시 표준세액공제 13 제외
+  function yearTax(salary, y, dep, ded, nt) {
+    const gross = salary - nt, m = gross / 12;
+    const np = Math.min(m, 659) * pensionRate(y) / 2 * 12, hi = gross * 0.0719 / 2, ltc = hi * 0.1314, ei = gross * 0.009;
+    const base = Math.max(gross - eid(gross) - 150 * (1 + dep) - np - (hi + ltc + ei) - ded, 0);
+    const calc = basicTax(base); return Math.max(calc - etc(calc, gross) - (ded > 0 ? 0 : 13), 0) * 1.1;
+  }
+  const pmt = (P, r, n) => r === 0 ? P / n : P * (r / 12) / (1 - Math.pow(1 + r / 12, -n));
+  const idx = (y, m) => (y - 2026) * 12 + (m - 10);
+  const add = (ym, k) => { const t = ym[0] * 12 + ym[1] - 1 + k; return [Math.floor(t / 12), t % 12 + 1]; };
+  const SIX = [250, 250, 300, 350, 400, 450];
+  function childCost(a) { a /= 12; if (a < 1) return 80; if (a < 2) return 70; if (a < 7) return 60; if (a < 13) return 80; if (a < 19) return 120; if (a < 23) return 135; return 0; }
+
+  function defaults() {
+    return { path: "B", houseG: 1.5, price2026: 53000, jeonseRate: 4.55, bankRate: 4.9, specialRate: 2.6, afterSpecial: 4.5,
+      birth: [2028, 5], cut: 85, infl: 2.5, wageG: 3.5, portRet: 5.6, until: [2035, 12] };
+  }
+
+  function run(p0) {
+    const p = Object.assign(defaults(), p0 || {});
+    const infl = p.infl / 100, wg = p.wageG / 100, hg = p.houseG / 100;
+    const S = { cash: 1500, saving: 1100, deposit: 3000, isa: 0, port: 0, child: 0, psave: 0, cheong: 880, youth: [0, 0], youthPaid: [0, 0],
+      dc: 2100, jdep: 24000, jloan: 16000, house: 0, mort: 0, mrate: 0, mleft: 0, mpmt: 0, mstart: null, specialUntil: null,
+      car: 0, carLeft: 30, student: 420, refund: 0, buy: null };
+    { const r = 0.059 / 12, c = pmt(2400, 0.059, 48); S.carPmt = c; S.car = 2400 * Math.pow(1 + r, 18) - c * (Math.pow(1 + r, 18) - 1) / r; }
+    const birth = p.birth, bI = idx(birth[0], birth[1]);
+    const buyA = [2028, 3], buyB = [2030, 3];
+    const livingBase = 433.5 - p.cut; // 현행 생활비+보험료 433.5에서 절감액 차감(권고 기본 85)
+    const rows = []; let minLiq = [1e9, null];
+    const salary = (who, y) => (who === 0 ? 4800 : 4600) * Math.pow(1 + wg, Math.max(0, y - 2026));
+    const ordW = (who, y) => (who === 0 ? 380 : 330) * Math.pow(1 + wg, Math.max(0, y - 2026));
+    function leave(who, ym) {
+      const y = ym[0], k0 = idx(ym[0], ym[1]);
+      if (who === 1) {
+        if (k0 === bI - 1 || k0 === bI) return null;
+        if (k0 === bI + 1) return Math.min(ordW(1, y), 220);
+        const s = bI + 2, k = k0 - s; if (k >= 0 && k < 11) return Math.max(k < 6 ? Math.min(ordW(1, y), SIX[k]) : Math.min(ordW(1, y) * 0.8, 160), 70);
+        return null;
+      } else {
+        const s = bI + 13, k = k0 - s; if (k >= 0 && k < 6) return Math.max(Math.min(ordW(0, y), SIX[k]), 70);
+        return null;
+      }
+    }
+    function pay(a) { for (const k of ["isa", "saving", "deposit", "cash"]) { const t = Math.min(S[k], a); S[k] -= t; a -= t; if (a <= 0) return 0; } S.cash -= a; return a; }
+    function price(ym) { return p.price2026 * Math.pow(1 + hg, idx(ym[0], ym[1]) / 12); }
+    function buy(ym, special) {
+      const P = price(ym), loan = Math.min(40000, P * 0.8);
+      S.mrate = special ? p.specialRate / 100 : p.bankRate / 100; S.specialUntil = special ? idx(...add(ym, 60)) : null;
+      const need = P - loan + (Math.max(P * 0.01 - 500, 0) + P * 0.001) + P * 0.004 + 900;   // 취득세: 출산·양육 주택 감면 500
+      S.yJ = (S.yJ || 0) + S.jloan; S.cash += S.jdep - S.jloan; const back = S.jdep - S.jloan; S.jdep = 0; S.jloan = 0;
+      const short = pay(need);
+      S.house = P; S.mort = loan; S.mleft = 360; S.mpmt = pmt(loan, S.mrate, 360); S.mstart = idx(ym[0], ym[1]);
+      S.buy = { ym: ym[0] + "." + String(ym[1]).padStart(2, "0"), price: P, loan, rate: S.mrate, need, back, short, pmt: S.mpmt };
+    }
+    let ym = [2026, 11];
+    while (idx(ym[0], ym[1]) <= idx(p.until[0], p.until[1])) {
+      const [y, m] = ym, i = idx(y, m), f = Math.pow(1 + infl, i / 12);
+      if (S.house > 0) S.house *= Math.pow(1 + hg, 1 / 12);
+      const lh = leave(0, ym), lw = leave(1, ym);
+      let inc = (lh !== null ? lh : netMonth(salary(0, y), y)) + (lw !== null ? lw : netMonth(salary(1, y), y));
+      const age = i - bI; let gov = 0;
+      if (age >= 0) { if (age < 12) gov += 100; else if (age < 24) gov += (i <= idx(2029, 11)) ? 50 : 0; if (age < 156) gov += 10.5; }
+      inc += gov;
+      if (m === 2 && S.refund) { inc += S.refund; S.refund = 0; }
+      const living = (livingBase + (y === 2026 ? 14.9 : 0)) * f, child = age >= 0 ? childCost(age) * f : 0;
+      let oneoff = (i === bI) ? 500 * f - 200 : 0; if (y === 2035 && m === 6) oneoff += 3000 * f;
+      let debt = 0;
+      if (S.jloan > 0) { const ji = S.jloan * (y === 2026 ? 0.043 : p.jeonseRate / 100) / 12; debt += ji; S.yJ = (S.yJ || 0) + ji; }
+      if (S.carLeft > 0) { const it = S.car * 0.059 / 12; S.car -= S.carPmt - it; S.carLeft--; debt += S.carPmt; if (!S.carLeft) S.car = 0; }
+      if (S.student > 0) { const it = S.student * 0.017 / 12, pay_ = Math.min(15, S.student + it); S.student -= pay_ - it; debt += pay_; if (S.student < 0.01) S.student = 0; }
+      if (y === 2026 && m === 11) S.cash -= 180;
+      if (S.mort > 0) {
+        if (S.specialUntil !== null && i === S.specialUntil) { S.mrate = p.afterSpecial / 100; S.mpmt = pmt(S.mort, S.mrate, S.mleft); }
+        const it = S.mort * S.mrate / 12; S.yM = (S.yM || 0) + it; S.mort -= S.mpmt - it; S.mleft--; debt += S.mpmt; if (S.mleft <= 0 || S.mort < 0.01) S.mort = 0;
+      }
+      if (S.house > 0) debt += S.house * 0.001 / 12;
+      let sur = inc - living - child - oneoff - debt;
+      // 납입
+      let ps = 0; if (lh === null) ps += 25; if (lw === null) ps += 25; S.psave += ps; sur -= ps; S.yPs = (S.yPs || 0) + ps;
+      const ch = (lh === null ? 10 : 2) + (lw === null ? 10 : 2); S.cheong += ch; sur -= ch; S.yCh = (S.yCh || 0) + ch;
+      if (i >= idx(2027, 6) && i <= idx(2030, 5)) { S.youth[0] += 30; S.youth[1] += 30; S.youthPaid[0] += 30; S.youthPaid[1] += 30; sur -= 60; }
+      if (age >= 0 && age < 156) { S.child += 10.5; sur -= 10.5; }
+      const ess = (living + child + debt) * 6;
+      if (S.house === 0) {
+        if (sur > 0) { const need = Math.max(0, ess - S.cash); const tc = Math.min(sur, i >= idx(2027, 6) ? need : need * 0.5); S.cash += tc; sur -= tc; const ti = Math.max(0, sur); S.isa += ti; sur -= ti; }
+      } else if (sur > 0) { const need = Math.max(0, ess - S.cash); const tc = Math.min(sur, need); S.cash += tc; sur -= tc; S.port += sur; sur = 0; }
+      S.cash += sur;
+      // 수익
+      const pr = p.portRet / 100;
+      S.cash *= 1 + 0.025 / 12; S.saving *= 1 + 0.03 / 12 * 0.846; S.deposit *= 1 + 0.033 / 12 * 0.846; S.isa *= 1 + 0.033 / 12;
+      S.cheong *= 1 + 0.043 / 12; S.psave *= 1 + pr / 12; S.youth[0] *= 1 + 0.05 / 12; S.youth[1] *= 1 + 0.05 / 12;
+      S.port *= 1 + pr / 12; S.child *= 1 + pr / 12;
+      if (lh === null) { S.dc += salary(0, y) / 144; S.wH = (S.wH || 0) + 1; } S.dc *= 1 + pr / 12;
+      // 이벤트
+      if (y === 2026 && m === 11) { S.cash -= 39; S.isa += 2070; }
+      if (y === 2027 && m === 1) { S.yJ = (S.yJ || 0) + S.deposit; S.jloan -= S.deposit; S.cash -= S.deposit * 0.003; S.deposit = 0; }
+      if (y === 2027 && m === 3) { S.isa += S.saving; S.saving = 0; }
+      if (p.path === "B" && y === 2028 && m === 3) { const inc5 = S.jdep * 0.05; pay(inc5); S.jdep += inc5; }
+      if (y === 2030 && m === 6) { for (const w of [0, 1]) { S.port += S.youth[w] + S.youthPaid[w] * 0.06; S.youth[w] = 0; } }
+      if (p.path === "B" && y === buyB[0] && m === buyB[1]) buy(ym, i - bI >= 0 && i - bI <= 24);
+      if ((p.path === "A" || p.path === "A2") && y === buyA[0] && m === buyA[1]) buy(ym, false);
+      if (p.path === "A2" && S.mort > 0 && S.specialUntil === null && i === Math.max(bI + 1, idx(2028, 4)) && i - S.mstart >= 0) {
+        const el = i - S.mstart, fee = S.mort * 0.006 * Math.max(0, 1 - el / 36), nw = Math.min(S.mort, 40000, S.buy.price * 0.8);
+        pay(fee + S.mort - nw); S.mort = nw; S.mrate = p.specialRate / 100; S.mleft = 360 - el; S.mpmt = pmt(nw, S.mrate, S.mleft); S.specialUntil = idx(...add(ym, 60));
+        S.buy.refi = { ym: y + "." + String(m).padStart(2, "0"), fee, pmt: S.mpmt };
+      }
+      if (m === 12) { S.refund += Math.min(S.yPs || 0, 1200) * 0.165 + (S.house === 0 ? Math.min(S.yCh || 0, 600) * 0.4 * 0.165 : 0) + (y === 2026 ? 100 : 0) + (y === birth[0] ? 64.25 : 0) + (y <= 2030 ? 37.4 : 15);
+        // 주택자금 소득공제(남편): 전세대출 원리금 40%(청약 공제와 합산 400), 주택담보대출 이자(한도 2,000)
+        const yj = S.yJ || 0, yjm = S.yM || 0;
+        if ((yj > 0 || yjm > 0) && (S.wH || 0) > 0) {
+          const sal = salary(0, y) * (S.wH / 12), chH = Math.min((S.yCh || 0) / 2, 300);
+          const ded = Math.min((yj > 0 ? Math.min(0.4 * yj, Math.max(0, 400 - 0.4 * chH)) : 0) + Math.min(yjm, 2000), 2000);
+          const dep = y >= birth[0] ? 1 : 0; const nt = 240 * S.wH / 12; S.refund += Math.max(yearTax(sal, y, dep, 0, nt) - yearTax(sal, y, dep, ded, nt), 0);
+        }
+        S.yJ = 0; S.yM = 0; S.wH = 0; S.yPs = 0; S.yCh = 0; }
+      const liq = S.cash + S.isa + S.saving + S.deposit;
+      if (liq < minLiq[0] && i < idx(2031, 1)) minLiq = [liq, y + "." + String(m).padStart(2, "0")];
+      const db = (4600 / 12) * (7.6 + (i) / 12);
+      const nw = S.cash + S.saving + S.deposit + S.isa + S.port + S.child + S.psave + S.cheong + S.youth[0] + S.youth[1] + S.dc + S.jdep + S.house + db
+        - S.jloan - S.car - S.student - S.mort;
+      rows.push({ ym: y + "-" + String(m).padStart(2, "0"), liq, nw, inc, out: living + child + oneoff + debt });
+      ym = add(ym, 1);
+    }
+    const r35 = rows.find((r) => r.ym === "2035-12");
+    return { rows, minLiq, nw35: r35 ? r35.nw : null, buy: S.buy };
+  }
+  const api = { run, defaults, netMonth, pmt };
+  if (typeof module !== "undefined") module.exports = api; else root.SimCore = api;
+})(this);
+
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => Math.round(v).toLocaleString("ko-KR");
+const eok = (v) => (v / 10000).toFixed(2) + "억";
+let path = "B";
+const bsel = $("birth");
+for (let t = 2027 * 12 + 10; t <= 2029 * 12 + 11; t++) { const y = Math.floor(t / 12), m = t % 12 + 1; const o = document.createElement("option"); o.value = y + "-" + m; o.textContent = `${y}년 ${m}월` + (y === 2028 && m === 5 ? " (목표)" : ""); if (y === 2028 && m === 5) o.selected = true; bsel.appendChild(o); }
+document.querySelectorAll("#path button").forEach((b) => b.onclick = () => { path = b.dataset.v; document.querySelectorAll("#path button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); });
+["houseG", "price2026", "cut", "jeonseRate", "bankRate", "specialRate"].forEach((id) => $(id).oninput = draw); bsel.onchange = draw;
+function params(p) {
+  const [by, bm] = bsel.value.split("-").map(Number);
+  return { path: p, houseG: +$("houseG").value, price2026: +$("price2026").value, cut: +$("cut").value, jeonseRate: +$("jeonseRate").value,
+    bankRate: +$("bankRate").value, specialRate: +$("specialRate").value, birth: [by, bm], until: [2035, 12] };
+}
+const COL = { A: "#eb6834", A2: "#eda100", B: "#2a78d6" }, NAME = { A: "A 즉시매수(은행)", A2: "A′ 즉시매수→대환", B: "B 갱신→특례매수" };
+function draw() {
+  $("o_houseG").textContent = (+$("houseG").value).toFixed(1) + "%"; $("o_price2026").textContent = eok(+$("price2026").value);
+  $("o_cut").textContent = $("cut").value + "만원"; $("o_jeonseRate").textContent = (+$("jeonseRate").value).toFixed(2) + "%";
+  $("o_bankRate").textContent = (+$("bankRate").value).toFixed(1) + "%"; $("o_specialRate").textContent = (+$("specialRate").value).toFixed(2) + "%";
+  const res = {}; for (const p of ["A", "A2", "B"]) res[p] = SimCore.run(params(p));
+  const r = res[path];
+  const kmin = $("k_min"); kmin.textContent = fmt(r.minLiq[0]); kmin.className = r.minLiq[0] < 0 ? "neg" : "pos"; $("k_minym").textContent = r.minLiq[1] + " 시점";
+  $("k_nw").textContent = eok(r.nw35);
+  if (r.buy) {
+    const rate = r.buy.refi ? `${(params(path).bankRate).toFixed(1)}% → ${r.buy.refi.ym} 대환 ${(+$("specialRate").value).toFixed(2)}%` : (r.buy.rate * 100).toFixed(2) + "%";
+    $("k_pmt").textContent = r.buy.refi ? `${fmt(r.buy.pmt)}→${fmt(r.buy.refi.pmt)}` : fmt(r.buy.pmt); $("k_rate").textContent = rate;
+    $("k_need").textContent = fmt(r.buy.need); $("k_short").textContent = r.buy.short > 0 ? `부족 ${fmt(r.buy.short)}만원` : `${r.buy.ym} 매수, 부족 없음`;
+    $("k_short").style.color = r.buy.short > 0 ? "var(--bad)" : "var(--muted)";
+  }
+  // chart
+  const svg = $("chart"), W = 760, H = 300, L = 54, R = 14, T = 14, B = 34;
+  const rowsAll = Object.values(res).map((x) => x.rows.filter((q) => q.ym <= "2031-12"));
+  const n = rowsAll[0].length; let lo = 0, hi = 0;
+  rowsAll.forEach((rs) => rs.forEach((q) => { lo = Math.min(lo, q.liq); hi = Math.max(hi, q.liq); }));
+  hi = Math.ceil(hi / 1000) * 1000; lo = Math.floor(lo / 1000) * 1000;
+  const X = (i) => L + (i / (n - 1)) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  let s = "";
+  for (let v = lo; v <= hi; v += 1000) { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? "#55534e" : "#ecebe7"}" stroke-width="${v === 0 ? 1 : 0.8}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#55534e">${fmt(v)}</text>`; }
+  rowsAll[0].forEach((q, i) => { if (q.ym.endsWith("-01")) s += `<text x="${X(i)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#55534e">${q.ym.slice(0, 4)}</text>`; });
+  const order = ["A", "A2", "B"].sort((a, b) => (a === path) - (b === path));
+  for (const p of order) {
+    const rs = res[p].rows.filter((q) => q.ym <= "2031-12");
+    const d = rs.map((q, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(q.liq).toFixed(1)).join(" ");
+    s += `<path d="${d}" fill="none" stroke="${COL[p]}" stroke-width="${p === path ? 2.6 : 1.4}" opacity="${p === path ? 1 : 0.55}" stroke-linejoin="round"/>`;
+  }
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = s;
+  const tip = $("tip");
+  $("hit").onmousemove = (e) => {
+    const bb = svg.getBoundingClientRect(), x = (e.clientX - bb.left) * (W / bb.width); const i = Math.max(0, Math.min(n - 1, Math.round((x - L) / (W - L - R) * (n - 1))));
+    tip.innerHTML = `<b>${rowsAll[0][i].ym}</b><br>` + ["A", "A2", "B"].map((p) => `${NAME[p]}: ${fmt(res[p].rows[i].liq)}`).join("<br>");
+    tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; tip.style.opacity = 1;
+  };
+  $("hit").onmouseleave = () => tip.style.opacity = 0;
+  // table
+  $("tbl").querySelector("tbody").innerHTML = ["A", "A2", "B"].map((p) => { const x = res[p], b = x.buy || {};
+    const rate = b.refi ? `${(+$("bankRate").value).toFixed(1)}→${(+$("specialRate").value).toFixed(2)}%` : b.rate ? (b.rate * 100).toFixed(2) + "%" : "-";
+    return `<tr class="${p === path ? "sel" : ""}"><td>${NAME[p]}</td><td>${b.ym || "-"}</td><td>${rate}</td><td>${b.refi ? fmt(b.pmt) + "→" + fmt(b.refi.pmt) : b.pmt ? fmt(b.pmt) : "-"}</td><td style="color:${x.minLiq[0] < 0 ? "var(--bad)" : "inherit"}">${fmt(x.minLiq[0])}</td><td>${eok(x.nw35)}</td></tr>`; }).join("");
+}
+draw();
+</script>
+</body>
+</html>
