@@ -332,11 +332,11 @@
     100% { transform: translate3d(0, -6px, 0); }
   }
 
-  /* 작품 팀 사진 오버레이 (줌인 후 2초 뒤 작품명 앞 아이콘 크기로 축소 이동) */
+  /* 작품 팀 사진 오버레이 (액자 크기로 시작 후 2초 뒤 왼쪽 하단부 작품명 앞 아이콘 크기로 이동) */
   .team-overlay {
     position: absolute;
     left: 16px;
-    bottom: 13px;
+    bottom: 12px;
     z-index: 6;
     width: 20px;
     height: 20px;
@@ -346,20 +346,25 @@
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
     background: #1e293b;
     pointer-events: none;
-    transform: translate3d(0, 0, 0) scale(1);
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
-    will-change: transform;
+    transition:
+      width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      bottom 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.85s ease;
   }
   .vr-slot.team-zoomed .team-overlay {
-    transform: translate3d(246px, -162px, 0) scale(3.6);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(251, 191, 36, 0.55);
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    border-width: 0;
+    box-shadow: none;
   }
   @media (max-width: 720px) {
     .team-overlay { width: 18px; height: 18px; bottom: 11px; left: 12px; }
-    .vr-slot.team-zoomed .team-overlay {
-      transform: translate3d(130px, -94px, 0) scale(3.0);
-    }
-    .cap-text { padding-left: 25px; }
+    .cap-one { padding-left: 24px; }
   }
   .vr-slot.active .frame-card {
     border-color: #9ca3af;
@@ -407,11 +412,11 @@
     background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 60%, rgba(15, 23, 42, 0) 100%);
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   }
-  .cap-text { min-width: 0; flex: 1; padding-left: 28px; }
+  .cap-text { min-width: 0; flex: 1; }
   .cap-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; font-size: 12px; color: #cbd5e1; }
   .cap-no { font-weight: 800; color: #fff; font-size: 13.5px; }
   .cap-who { color: #93c5fd; font-weight: 600; }
-  .cap-one { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap-one { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 26px; }
   .cta-chip {
     flex: none; padding: 7px 12px; border-radius: 8px;
     background: #fff; color: #111827; font-size: 12px; font-weight: 800;
