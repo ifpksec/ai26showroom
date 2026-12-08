@@ -1062,7 +1062,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   if (activeSlot) {
     teamTimer = setTimeout(() => {
       activeSlot.classList.remove('team-zoomed');
-    }, arriveMs + 3000);
+    }, arriveMs + 2000);
   }
   document.querySelectorAll('.thumb').forEach(t => {
     const active = +t.dataset.i === idx;
