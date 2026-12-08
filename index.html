@@ -751,18 +751,20 @@ function buildWorld() {
     </div>`;
   }).join('');
 
-  focusIndex(0, false);
+  focusIndex(0, 'intro');
 }
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
-function quadBezier(p0, p1, p2, t) {
-  const u = 1 - t;
-  return u * u * p0 + 2 * u * t * p1 + t * t * p2;
+function lerp(a, b, t) {
+  return a + (b - a) * t;
 }
 
-function focusIndex(nextIdx, cinematic = true) {
+const REST_ZOOM = 1.08;
+const CORRIDOR_ZOOM = 0.65;
+
+function focusIndex(nextIdx, mode = 'walk') {
   if (!slots.length) return;
   idx = (nextIdx + slots.length) % slots.length;
   const s = slots[idx];
@@ -771,7 +773,6 @@ function focusIndex(nextIdx, cinematic = true) {
   const endX = s.x + VIEW_DIST * Math.sin(rad);
   const endZ = s.z + VIEW_DIST * Math.cos(rad);
   const endYaw = -s.wallRot;
-  const endZoom = 1.0;
 
   tgtCam.x = endX;
   tgtCam.z = endZ;
@@ -779,19 +780,34 @@ function focusIndex(nextIdx, cinematic = true) {
   tgtCam.pitch = 0;
   tgtCam.panX = 0;
   tgtCam.panY = 0;
-  tgtCam.zoom = endZoom;
+  tgtCam.zoom = REST_ZOOM;
 
-  if (cinematic) {
-    const distZ = Math.abs(endZ - curCam.z);
-    const dur = Math.min(1350, Math.max(780, 680 + distZ * 0.14));
-    const midZ = (curCam.z + endZ) * 0.5;
-    const midYaw = (curCam.yaw + endYaw) * 0.25; // look down the corridor while walking
+  if (mode === 'intro') {
+    // 줌인으로 시작: 복도 입구에서 첫 작품 앞으로 줌인
+    curCam.x = 0;
+    curCam.z = endZ + 420;
+    curCam.yaw = -22;
+    curCam.pitch = 0;
+    curCam.panX = 0;
+    curCam.panY = 0;
+    curCam.zoom = CORRIDOR_ZOOM;
     camAnim = {
+      type: 'intro',
+      startTime: performance.now(),
+      dur: 950,
+      from: { ...curCam },
+      to: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
+    };
+  } else if (mode === 'walk') {
+    // 3단계: 1) 줌아웃으로 나오고 -> 2) 다음 작품까지 복도 이동 -> 3) 줌인
+    const distZ = Math.abs(endZ - curCam.z);
+    const dur = Math.min(1650, Math.max(1150, 950 + distZ * 0.14));
+    camAnim = {
+      type: 'walk',
       startTime: performance.now(),
       dur,
-      p0: { ...curCam },
-      p1: { x: 0, z: midZ, yaw: midYaw, pitch: 0, panX: 0, panY: 0, zoom: 0.72 },
-      p2: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: endZoom }
+      from: { ...curCam },
+      to: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else {
     camAnim = null;
@@ -801,7 +817,7 @@ function focusIndex(nextIdx, cinematic = true) {
     curCam.pitch = 0;
     curCam.panX = 0;
     curCam.panY = 0;
-    curCam.zoom = endZoom;
+    curCam.zoom = REST_ZOOM;
   }
 
   document.querySelectorAll('.vr-slot').forEach((el, i) => el.classList.toggle('active', i === idx));
@@ -832,15 +848,49 @@ const PERSPECTIVE = 950;
 function tick(now) {
   if (camAnim) {
     const raw = Math.min(1, (now - camAnim.startTime) / camAnim.dur);
-    const t = easeInOutCubic(raw);
-    const { p0, p1, p2 } = camAnim;
-    curCam.x = quadBezier(p0.x, p1.x, p2.x, t);
-    curCam.z = quadBezier(p0.z, p1.z, p2.z, t);
-    curCam.yaw = quadBezier(p0.yaw, p1.yaw, p2.yaw, t);
-    curCam.pitch = quadBezier(p0.pitch, p1.pitch, p2.pitch, t);
-    curCam.panX = quadBezier(p0.panX, p1.panX, p2.panX, t);
-    curCam.panY = quadBezier(p0.panY, p1.panY, p2.panY, t);
-    curCam.zoom = quadBezier(p0.zoom, p1.zoom, p2.zoom, t);
+    const { from, to, type } = camAnim;
+
+    if (type === 'intro') {
+      const t = easeInOutCubic(raw);
+      curCam.x = lerp(from.x, to.x, t);
+      curCam.z = lerp(from.z, to.z, t);
+      curCam.yaw = lerp(from.yaw, to.yaw, t);
+      curCam.pitch = lerp(from.pitch, to.pitch, t);
+      curCam.panX = lerp(from.panX, to.panX, t);
+      curCam.panY = lerp(from.panY, to.panY, t);
+      curCam.zoom = lerp(from.zoom, to.zoom, t);
+    } else {
+      // 3-Phase Walk: [0..0.28] Zoom out, [0.28..0.72] Move down corridor, [0.72..1.0] Zoom in
+      const midYaw = lerp(from.yaw, to.yaw, 0.5) * 0.35;
+      if (raw < 0.28) {
+        const t = easeInOutCubic(raw / 0.28);
+        curCam.x = lerp(from.x, 0, t);
+        curCam.z = lerp(from.z, lerp(from.z, to.z, 0.1), t);
+        curCam.yaw = lerp(from.yaw, from.yaw * 0.35, t);
+        curCam.pitch = lerp(from.pitch, 0, t);
+        curCam.panX = lerp(from.panX, 0, t);
+        curCam.panY = lerp(from.panY, 0, t);
+        curCam.zoom = lerp(from.zoom, CORRIDOR_ZOOM, t);
+      } else if (raw < 0.72) {
+        const t = easeInOutCubic((raw - 0.28) / 0.44);
+        curCam.x = 0;
+        curCam.z = lerp(lerp(from.z, to.z, 0.1), lerp(from.z, to.z, 0.9), t);
+        curCam.yaw = lerp(from.yaw * 0.35, to.yaw * 0.35, t);
+        curCam.pitch = 0;
+        curCam.panX = 0;
+        curCam.panY = 0;
+        curCam.zoom = CORRIDOR_ZOOM;
+      } else {
+        const t = easeInOutCubic((raw - 0.72) / 0.28);
+        curCam.x = lerp(0, to.x, t);
+        curCam.z = lerp(lerp(from.z, to.z, 0.9), to.z, t);
+        curCam.yaw = lerp(to.yaw * 0.35, to.yaw, t);
+        curCam.pitch = 0;
+        curCam.panX = 0;
+        curCam.panY = 0;
+        curCam.zoom = lerp(CORRIDOR_ZOOM, to.zoom, t);
+      }
+    }
     if (raw >= 1) camAnim = null;
   } else {
     const ease = 0.12;
@@ -909,7 +959,7 @@ worldEl.addEventListener('click', e => {
   if (e.target.closest('.cta-chip') || i === idx) {
     openSelected(card.dataset.n);
   } else {
-    focusIndex(i, true);
+    focusIndex(i, 'walk');
   }
 });
 
@@ -929,15 +979,15 @@ $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
   stopTour();
-  focusIndex(+t.dataset.i, true);
+  focusIndex(+t.dataset.i, 'walk');
 });
 
-$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, true); });
-$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, true); });
+$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, 'walk'); });
+$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, 'walk'); });
 
-$('#zoomInBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
-$('#zoomOutBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
-$('#resetBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = 1.0; focusIndex(idx, false); });
+$('#zoomInBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
+$('#zoomOutBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
+$('#resetBtn').addEventListener('click', () => { stopTour(); focusIndex(idx, 'instant'); });
 
 function stopTour() {
   if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
@@ -946,13 +996,13 @@ function stopTour() {
 $('#tourBtn').addEventListener('click', () => {
   if (tourTimer) { stopTour(); return; }
   $('#tourBtn').classList.add('on');
-  tourTimer = setInterval(() => focusIndex(idx + 1, true), 3200);
+  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 3400);
 });
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, true); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, true); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, 'walk'); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, 'walk'); e.preventDefault(); }
   else if (e.key === '+' || e.key === '=') { tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.15); }
   else if (e.key === '-') { tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.15); }
   else if (e.key === 'Enter' && slots[idx]) { openSelected(slots[idx].w.n); }
