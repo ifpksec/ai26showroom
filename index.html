@@ -1050,8 +1050,21 @@ function openSelected(n) {
   tgtCam.panX = 0;
   tgtCam.panY = 0;
   tgtCam.pitch = 0;
-  setTimeout(() => { window.location.href = webUrl(n); }, 1050);
+  setTimeout(() => {
+    navigating = false;
+    window.location.href = webUrl(n);
+  }, 1050);
 }
+
+window.addEventListener('pageshow', e => {
+  navigating = false;
+  if (e.persisted && slots[idx]) {
+    focusIndex(idx, 'instant');
+  }
+});
+window.addEventListener('pagehide', () => {
+  navigating = false;
+});
 
 // 60fps VR Corridor Camera Loop
 const worldEl = $('#world');
