@@ -754,15 +754,25 @@ function buildWorld() {
   focusIndex(0, 'intro');
 }
 
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function easeInOutSine(t) {
+  return -(Math.cos(Math.PI * t) - 1) / 2;
+}
+function smootherstep(t) {
+  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
+function pickRandomIdx() {
+  if (slots.length <= 1) return 0;
+  let r = idx;
+  while (r === idx) r = Math.floor(Math.random() * slots.length);
+  return r;
+}
 
 const REST_ZOOM = 1.08;
 const CORRIDOR_ZOOM = 0.65;
+const visitStack = [];
 
 function focusIndex(nextIdx, mode = 'walk') {
   if (!slots.length) return;
@@ -799,9 +809,9 @@ function focusIndex(nextIdx, mode = 'walk') {
       to: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
-    // 3단계: 1) 줌아웃으로 나오고 -> 2) 다음 작품까지 복도 이동 -> 3) 줌인
+    // 연속 곡선 무빙: 정지 없이 부드럽게 줌아웃 -> 복도 이동 -> 줌인
     const distZ = Math.abs(endZ - curCam.z);
-    const dur = Math.min(1650, Math.max(1150, 950 + distZ * 0.14));
+    const dur = Math.min(1850, Math.max(1250, 1050 + distZ * 0.14));
     camAnim = {
       type: 'walk',
       startTime: performance.now(),
@@ -851,7 +861,7 @@ function tick(now) {
     const { from, to, type } = camAnim;
 
     if (type === 'intro') {
-      const t = easeInOutCubic(raw);
+      const t = smootherstep(raw);
       curCam.x = lerp(from.x, to.x, t);
       curCam.z = lerp(from.z, to.z, t);
       curCam.yaw = lerp(from.yaw, to.yaw, t);
@@ -860,36 +870,19 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // 3-Phase Walk: [0..0.28] Zoom out, [0.28..0.72] Move down corridor, [0.72..1.0] Zoom in
-      const midYaw = lerp(from.yaw, to.yaw, 0.5) * 0.35;
-      if (raw < 0.28) {
-        const t = easeInOutCubic(raw / 0.28);
-        curCam.x = lerp(from.x, 0, t);
-        curCam.z = lerp(from.z, lerp(from.z, to.z, 0.1), t);
-        curCam.yaw = lerp(from.yaw, from.yaw * 0.35, t);
-        curCam.pitch = lerp(from.pitch, 0, t);
-        curCam.panX = lerp(from.panX, 0, t);
-        curCam.panY = lerp(from.panY, 0, t);
-        curCam.zoom = lerp(from.zoom, CORRIDOR_ZOOM, t);
-      } else if (raw < 0.72) {
-        const t = easeInOutCubic((raw - 0.28) / 0.44);
-        curCam.x = 0;
-        curCam.z = lerp(lerp(from.z, to.z, 0.1), lerp(from.z, to.z, 0.9), t);
-        curCam.yaw = lerp(from.yaw * 0.35, to.yaw * 0.35, t);
-        curCam.pitch = 0;
-        curCam.panX = 0;
-        curCam.panY = 0;
-        curCam.zoom = CORRIDOR_ZOOM;
-      } else {
-        const t = easeInOutCubic((raw - 0.72) / 0.28);
-        curCam.x = lerp(0, to.x, t);
-        curCam.z = lerp(lerp(from.z, to.z, 0.9), to.z, t);
-        curCam.yaw = lerp(to.yaw * 0.35, to.yaw, t);
-        curCam.pitch = 0;
-        curCam.panX = 0;
-        curCam.panY = 0;
-        curCam.zoom = lerp(CORRIDOR_ZOOM, to.zoom, t);
-      }
+      // C2 연속 부드러운 무빙 (중간 멈춤 없이 줌아웃 -> 복도 중앙 이동 -> 줌인)
+      const u = easeInOutSine(raw);
+      const zTravel = smootherstep(raw);
+      const bell = Math.sin(Math.PI * u);
+      const centerPull = Math.pow(bell, 1.35);
+
+      curCam.x = lerp(from.x, to.x, u) * (1 - centerPull);
+      curCam.z = lerp(from.z, to.z, zTravel);
+      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.65 * centerPull);
+      curCam.pitch = lerp(from.pitch, 0, u);
+      curCam.panX = lerp(from.panX, 0, u);
+      curCam.panY = lerp(from.panY, 0, u);
+      curCam.zoom = lerp(from.zoom, to.zoom, u) - bell * (REST_ZOOM - CORRIDOR_ZOOM);
     }
     if (raw >= 1) camAnim = null;
   } else {
@@ -975,15 +968,25 @@ $('#filters').addEventListener('click', e => {
   buildWorld();
 });
 
+function goNextRandom() {
+  visitStack.push(idx);
+  focusIndex(pickRandomIdx(), 'walk');
+}
+function goPrev() {
+  const prev = visitStack.length ? visitStack.pop() : idx - 1;
+  focusIndex(prev, 'walk');
+}
+
 $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
   stopTour();
+  visitStack.push(idx);
   focusIndex(+t.dataset.i, 'walk');
 });
 
-$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, 'walk'); });
-$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, 'walk'); });
+$('#prevBtn').addEventListener('click', () => { stopTour(); goPrev(); });
+$('#nextBtn').addEventListener('click', () => { stopTour(); goNextRandom(); });
 
 $('#zoomInBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
 $('#zoomOutBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
@@ -996,13 +999,13 @@ function stopTour() {
 $('#tourBtn').addEventListener('click', () => {
   if (tourTimer) { stopTour(); return; }
   $('#tourBtn').classList.add('on');
-  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 3400);
+  tourTimer = setInterval(goNextRandom, 3400);
 });
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, 'walk'); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, 'walk'); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { stopTour(); goPrev(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { stopTour(); goNextRandom(); e.preventDefault(); }
   else if (e.key === '+' || e.key === '=') { tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.15); }
   else if (e.key === '-') { tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.15); }
   else if (e.key === 'Enter' && slots[idx]) { openSelected(slots[idx].w.n); }
