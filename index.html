@@ -174,30 +174,23 @@
     z-index: 2;
   }
 
-  /* 3D Corridor Floor & Ceiling */
-  .corridor-floor {
+  /* Overlapping Rectangular Room Floor & Ceiling Slabs */
+  .room-floor {
     position: absolute;
-    left: -620px;
-    top: -4800px;
-    width: 1240px;
-    height: 9600px;
     background:
       repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 240px),
-      linear-gradient(90deg, rgba(50,54,62,0.55) 0%, rgba(135,142,152,0.45) 50%, rgba(50,54,62,0.55) 100%);
-    transform: translate3d(0, 290px, -4200px) rotateX(90deg);
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 240px),
+      linear-gradient(180deg, rgba(95,101,112,0.52) 0%, rgba(65,70,78,0.62) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.14);
     pointer-events: none;
   }
-  .corridor-ceiling {
+  .room-ceiling {
     position: absolute;
-    left: -620px;
-    top: -4800px;
-    width: 1240px;
-    height: 9600px;
     background:
-      repeating-linear-gradient(0deg, #181a1f 0px, #181a1f 18px, #d6dae2 18px, #d6dae2 480px);
-    transform: translate3d(0, -290px, -4200px) rotateX(-90deg);
+      repeating-linear-gradient(0deg, #181a1f 0px, #181a1f 16px, #d6dae2 16px, #d6dae2 420px);
+    border: 2px solid rgba(24, 26, 31, 0.18);
     pointer-events: none;
-    opacity: 0.92;
+    opacity: 0.9;
   }
 
   /* Left / Right Wall Slot */
@@ -642,12 +635,40 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
 const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
 
-// 3D Corridor Geometry: 9 frames on Left wall, 9 frames on Right wall
-const HALF_W = 540;
-const WALL_ANGLE = 72; // degrees facing inward
-const PAIR_STEP_Z = 980;
-const STAGGER_Z = 440;
-const VIEW_DIST = 640; // distance from frame along its normal
+// 5 Overlapping Orthogonal Rectangular Rooms (90-degree right-angle walls)
+const VIEW_DIST = 640;
+const ROOMS = [
+  { name: '1실', cx: 0,    cz: -700,  w: 1320, d: 1500 },
+  { name: '2실', cx: 480,  cz: -1800, w: 1320, d: 1500 },
+  { name: '3실', cx: -480, cz: -2900, w: 1320, d: 1500 },
+  { name: '4실', cx: 0,    cz: -4100, w: 1560, d: 1600 },
+  { name: '5실', cx: 0,    cz: -5400, w: 1440, d: 1600 }
+];
+const SLOT_LAYOUT = [
+  // Room 1 (Entrance Hall)
+  { x: -240, z: -1380, wallRot: 0,   room: '1실', side: '정면' },
+  { x: 640,  z: -700,  wallRot: -90, room: '1실', side: '우벽' },
+  { x: -640, z: -700,  wallRot: 90,  room: '1실', side: '좌벽' },
+  // Room 2 (Overlapping East Room)
+  { x: 480,  z: -2480, wallRot: 0,   room: '2실', side: '정면' },
+  { x: 1120, z: -1800, wallRot: -90, room: '2실', side: '우벽' },
+  { x: -160, z: -1800, wallRot: 90,  room: '2실', side: '좌벽' },
+  // Room 3 (Overlapping West Room)
+  { x: -480, z: -3580, wallRot: 0,   room: '3실', side: '정면' },
+  { x: -1120,z: -2900, wallRot: 90,  room: '3실', side: '좌벽' },
+  { x: 160,  z: -2900, wallRot: -90, room: '3실', side: '우벽' },
+  // Room 4 (Overlapping Grand Central Room)
+  { x: -760, z: -4050, wallRot: 90,  room: '4실', side: '좌벽' },
+  { x: 760,  z: -4050, wallRot: -90, room: '4실', side: '우벽' },
+  { x: -380, z: -4840, wallRot: 0,   room: '4실', side: '정면' },
+  { x: 380,  z: -4840, wallRot: 0,   room: '4실', side: '정면' },
+  // Room 5 (Overlapping Final Pavilion)
+  { x: -700, z: -5350, wallRot: 90,  room: '5실', side: '좌벽' },
+  { x: 700,  z: -5350, wallRot: -90, room: '5실', side: '우벽' },
+  { x: -380, z: -6140, wallRot: 0,   room: '5실', side: '정면' },
+  { x: 380,  z: -6140, wallRot: 0,   room: '5실', side: '정면' },
+  { x: 0,    z: -5750, wallRot: 0,   room: '5실', side: '중앙' }
+];
 
 let filter = '전체';
 let list = ITEMS.slice();
@@ -682,15 +703,19 @@ function renderFilters() {
 
 function buildWorld() {
   slots = list.map((w, i) => {
-    const isRight = i % 2 === 1;
-    const pair = Math.floor(i / 2);
-    const x = isRight ? HALF_W : -HALF_W;
-    const z = -(pair * PAIR_STEP_Z + (isRight ? STAGGER_Z : 0));
-    const wallRot = isRight ? -WALL_ANGLE : WALL_ANGLE;
-    return { w, i, isRight, x, z, wallRot };
+    const pos = SLOT_LAYOUT[i % SLOT_LAYOUT.length];
+    return { w, i, ...pos };
   });
 
   const world = $('#world');
+  const roomsHtml = ROOMS.map(r => {
+    const hw = r.w / 2, hd = r.d / 2;
+    return `
+      <div class="room-floor" style="left:${-hw}px;top:${-hd}px;width:${r.w}px;height:${r.d}px;transform:translate3d(${r.cx}px,290px,${r.cz}px) rotateX(90deg)"></div>
+      <div class="room-ceiling" style="left:${-hw}px;top:${-hd}px;width:${r.w}px;height:${r.d}px;transform:translate3d(${r.cx}px,-290px,${r.cz}px) rotateX(-90deg)"></div>
+    `;
+  }).join('');
+
   const slotsHtml = slots.map(s => {
     const { w, i, x, z, wallRot } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
@@ -737,17 +762,17 @@ function buildWorld() {
     </div>`;
   }).join('');
 
-  world.innerHTML = `<div class="corridor-ceiling"></div><div class="corridor-floor"></div>${slotsHtml}`;
+  world.innerHTML = `${roomsHtml}${slotsHtml}`;
 
   $('#thumbs').innerHTML = slots.map(s => {
-    const { w, i, isRight } = s;
+    const { w, i, room, side } = s;
     const dot = DOT_CLS[w.award] || 'd-a4';
     const thumbMedia = w.img
       ? `<img class="thumb-img" src="${encP(BASE_S + w.img)}" alt="" loading="lazy">`
       : `<div class="thumb-fb">${w.has ? '📄' : '📑'}</div>`;
-    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)} (${isRight ? '우측' : '좌측'})">
+    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)} (${room} ${side})">
       ${thumbMedia}
-      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="side-tag">${isRight ? '우' : '좌'}</span><span class="dot ${dot}"></span></div>
+      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="side-tag">${room}</span><span class="dot ${dot}"></span></div>
     </div>`;
   }).join('');
 
@@ -837,7 +862,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   });
 
   $('#counter').innerHTML =
-    `<b>${idx + 1}</b> / ${slots.length} · ${s.isRight ? '우측 벽' : '좌측 벽'} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
+    `<b>${idx + 1}</b> / ${slots.length} · ${s.room} ${s.side} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
 }
 
 function openSelected(n) {
@@ -876,9 +901,9 @@ function tick(now) {
       const bell = Math.sin(Math.PI * u);
       const centerPull = Math.pow(bell, 1.35);
 
-      curCam.x = lerp(from.x, to.x, u) * (1 - centerPull);
+      curCam.x = lerp(from.x, to.x, u);
       curCam.z = lerp(from.z, to.z, zTravel);
-      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.65 * centerPull);
+      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.55 * centerPull);
       curCam.pitch = lerp(from.pitch, 0, u);
       curCam.panX = lerp(from.panX, 0, u);
       curCam.panY = lerp(from.panY, 0, u);
