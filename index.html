@@ -400,7 +400,7 @@
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
     <h1>AFPK 영 플래너 챌린지 2026 · 암흑 VR 전시 공간</h1>
-    <div class="sub">커다란 암흑 공간 위 끈에 매달린 수상작 18편 · 가상 복도 동선을 따라 카메라 이동 · 액자 클릭 시 웹페이지 이동</div>
+    <div class="sub">커다란 암흑 공간의 랜덤 위치에 직각(0°·±90°)으로 매달린 수상작 18편 · 가상 동선 카메라 이동</div>
   </div>
 </header>
 
@@ -671,21 +671,38 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
 const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
 
-// Sky-Suspended Artworks along a Virtual Corridor (x = 0 centerline)
+// Random non-overlapping 3D positions with strict 90-degree orthogonal orientations (0, +90, -90)
 const VIEW_DIST = 640;
-const HALF_W = 500;
-const WALL_ANGLE = 74;
-const PAIR_STEP_Z = 920;
-const STAGGER_Z = 420;
+const ORTHO_ANGLES = [0, 90, -90];
+const ORTHO_LABELS = { 0: '정면', 90: '좌직각', '-90': '우직각' };
+
+function generateRandomOrthoLayout(count) {
+  const placed = [];
+  const minDist = 820;
+  for (let i = 0; i < count; i++) {
+    let best = null;
+    for (let attempt = 0; attempt < 80; attempt++) {
+      const x = Math.round((Math.random() * 2 - 1) * 1350);
+      const y = Math.round((Math.random() * 2 - 1) * 90);
+      const z = -Math.round(300 + Math.random() * 5200);
+      const ok = placed.every(p => Math.hypot(p.x - x, p.z - z) >= minDist);
+      best = { x, y, z };
+      if (ok) break;
+    }
+    const wallRot = ORTHO_ANGLES[Math.floor(Math.random() * ORTHO_ANGLES.length)];
+    placed.push({ ...best, wallRot, side: ORTHO_LABELS[wallRot] });
+  }
+  return placed;
+}
 
 let filter = '전체';
 let list = ITEMS.slice();
 let slots = [];
 let idx = 0;
 
-// Camera in world coordinates + look yaw/pitch + zoom + Bezier walk animation
-const curCam = { x: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
-const tgtCam = { x: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
+// Camera in world coordinates + look yaw/pitch + zoom
+const curCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
+const tgtCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 let camAnim = null;
 let tourTimer = null;
 let navigating = false;
@@ -710,18 +727,12 @@ function renderFilters() {
 }
 
 function buildWorld() {
-  slots = list.map((w, i) => {
-    const isRight = i % 2 === 1;
-    const pair = Math.floor(i / 2);
-    const x = isRight ? HALF_W : -HALF_W;
-    const z = -(pair * PAIR_STEP_Z + (isRight ? STAGGER_Z : 0));
-    const wallRot = isRight ? -WALL_ANGLE : WALL_ANGLE;
-    return { w, i, isRight, x, z, wallRot, side: isRight ? '우' : '좌' };
-  });
+  const coords = generateRandomOrthoLayout(list.length);
+  slots = list.map((w, i) => ({ w, i, ...coords[i] }));
 
   const world = $('#world');
   const slotsHtml = slots.map(s => {
-    const { w, i, x, z, wallRot } = s;
+    const { w, i, x, y, z, wallRot } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
     const badgeText = w.has ? (w.type || '별도 제출물') : '보고서만 제출';
@@ -735,7 +746,7 @@ function buildWorld() {
            <div class="fb-sub">YPC2026-${esc(w.n)} · ${esc(w.people)}</div>
          </div>`;
 
-    return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: translate3d(${x}px, 0px, ${z}px) rotateY(${wallRot}deg)">
+    return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: translate3d(${x}px, ${y}px, ${z}px) rotateY(${wallRot}deg)">
       <div class="hang-wire w1"></div>
       <div class="hang-wire w2"></div>
       <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
@@ -807,10 +818,12 @@ function focusIndex(nextIdx, mode = 'walk') {
   const rad = s.wallRot * Math.PI / 180;
 
   const endX = s.x + VIEW_DIST * Math.sin(rad);
+  const endY = s.y;
   const endZ = s.z + VIEW_DIST * Math.cos(rad);
   const endYaw = -s.wallRot;
 
   tgtCam.x = endX;
+  tgtCam.y = endY;
   tgtCam.z = endZ;
   tgtCam.yaw = endYaw;
   tgtCam.pitch = 0;
@@ -821,6 +834,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   if (mode === 'intro') {
     // 줌인으로 시작: 복도 입구에서 첫 작품 앞으로 줌인
     curCam.x = 0;
+    curCam.y = 0;
     curCam.z = endZ + 420;
     curCam.yaw = -22;
     curCam.pitch = 0;
@@ -832,22 +846,23 @@ function focusIndex(nextIdx, mode = 'walk') {
       startTime: performance.now(),
       dur: 950,
       from: { ...curCam },
-      to: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
+      to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
     // 연속 곡선 무빙: 정지 없이 부드럽게 줌아웃 -> 복도 이동 -> 줌인
-    const distZ = Math.abs(endZ - curCam.z);
+    const distZ = Math.abs(endZ - curCam.z) + Math.abs(endX - curCam.x) * 0.5;
     const dur = Math.min(1850, Math.max(1250, 1050 + distZ * 0.14));
     camAnim = {
       type: 'walk',
       startTime: performance.now(),
       dur,
       from: { ...curCam },
-      to: { x: endX, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
+      to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else {
     camAnim = null;
     curCam.x = endX;
+    curCam.y = endY;
     curCam.z = endZ;
     curCam.yaw = endYaw;
     curCam.pitch = 0;
@@ -863,7 +878,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   });
 
   $('#counter').innerHTML =
-    `<b>${idx + 1}</b> / ${slots.length} · ${s.isRight ? '우측' : '좌측'} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
+    `<b>${idx + 1}</b> / ${slots.length} · ${s.side} (${s.wallRot}°) · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
 }
 
 function openSelected(n) {
@@ -889,6 +904,7 @@ function tick(now) {
     if (type === 'intro') {
       const t = smootherstep(raw);
       curCam.x = lerp(from.x, to.x, t);
+      curCam.y = lerp(from.y, to.y, t);
       curCam.z = lerp(from.z, to.z, t);
       curCam.yaw = lerp(from.yaw, to.yaw, t);
       curCam.pitch = lerp(from.pitch, to.pitch, t);
@@ -903,6 +919,7 @@ function tick(now) {
       const centerPull = Math.pow(bell, 1.35);
 
       curCam.x = lerp(from.x, to.x, u) * (1 - centerPull);
+      curCam.y = lerp(from.y, to.y, u);
       curCam.z = lerp(from.z, to.z, zTravel);
       curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.68 * centerPull);
       curCam.pitch = lerp(from.pitch, 0, u);
@@ -914,6 +931,7 @@ function tick(now) {
   } else {
     const ease = 0.12;
     curCam.x += (tgtCam.x - curCam.x) * ease;
+    curCam.y += (tgtCam.y - curCam.y) * ease;
     curCam.z += (tgtCam.z - curCam.z) * ease;
     curCam.yaw += (tgtCam.yaw - curCam.yaw) * ease;
     curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
@@ -926,7 +944,7 @@ function tick(now) {
   worldEl.style.transform =
     `translate3d(${curCam.panX.toFixed(1)}px, ${curCam.panY.toFixed(1)}px, ${camScreenZ.toFixed(1)}px) ` +
     `rotateX(${curCam.pitch.toFixed(2)}deg) rotateY(${curCam.yaw.toFixed(2)}deg) ` +
-    `translate3d(${-curCam.x.toFixed(1)}px, 0px, ${-curCam.z.toFixed(1)}px)`;
+    `translate3d(${-curCam.x.toFixed(1)}px, ${-curCam.y.toFixed(1)}px, ${-curCam.z.toFixed(1)}px)`;
 
   zoomLbl.textContent = Math.round(curCam.zoom * 100) + '%';
   requestAnimationFrame(tick);
