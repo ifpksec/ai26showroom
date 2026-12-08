@@ -464,6 +464,24 @@
   .nav-btn.prev { left: 16px; }
   .nav-btn.next { right: 16px; }
 
+  .admin-corner {
+    position: fixed;
+    right: 12px;
+    bottom: 8px;
+    z-index: 45;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.55);
+    text-decoration: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(8, 10, 15, 0.45);
+    transition: color .15s, opacity .15s, background .15s;
+  }
+  .admin-corner:hover {
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.85);
+  }
+
   @media (max-width: 720px) {
     .left-nav { width: 92px; padding: 6px 5px; }
     .thumb-img, .thumb-fb { height: 42px; }
@@ -501,6 +519,7 @@
     <button class="nav-btn next" id="nextBtn" type="button" aria-label="다음 작품">›</button>
   </div>
 </div>
+<a class="admin-corner" href="admin.html" title="팀 사진 등록">팀사진 등록</a>
 
 <script>
 const ITEMS = [
@@ -746,7 +765,10 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
 
+let TEAM_PHOTOS = {};
+
 function teamAvatarUrl(w) {
+  if (TEAM_PHOTOS[w.n]) return TEAM_PHOTOS[w.n];
   const count = String(w.people || '').split(',').filter(Boolean).length || 1;
   const seed = parseInt(w.n, 10) || 100;
   const bgs = [
@@ -941,7 +963,7 @@ function buildWorld() {
       <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
         <div class="frame-inner">
           <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
-          <img class="team-overlay" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
+          <img class="team-overlay" data-team-n="${esc(w.n)}" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
           ${media}
           <div class="caption">
             <div class="cap-text">
@@ -949,7 +971,7 @@ function buildWorld() {
                 <span class="cap-no">YPC2026-${esc(w.n)}</span>
                 <span class="cap-who">${esc(who)}</span>
               </div>
-              <div class="cap-one"><img class="team-title-icon" src="${teamAvatarUrl(w)}" alt=""><span class="cap-one-text">${esc(w.one || '보고서 요약 및 원문 확인')}</span></div>
+              <div class="cap-one"><img class="team-title-icon" data-team-n="${esc(w.n)}" src="${teamAvatarUrl(w)}" alt=""><span class="cap-one-text">${esc(w.one || '보고서 요약 및 원문 확인')}</span></div>
             </div>
             <span class="cta-chip">웹페이지 열기 →</span>
           </div>
@@ -1122,8 +1144,26 @@ function openSelected(n) {
   }, 1050);
 }
 
+async function loadTeamPhotos() {
+  const merged = {};
+  try {
+    const res = await fetch('team_photos.json?_=' + Date.now());
+    if (res.ok) Object.assign(merged, await res.json());
+  } catch {}
+  try {
+    const local = JSON.parse(localStorage.getItem('ai26_team_photos') || '{}');
+    Object.assign(merged, local);
+  } catch {}
+  TEAM_PHOTOS = merged;
+  document.querySelectorAll('img[data-team-n]').forEach(img => {
+    const w = ITEMS.find(x => x.n === img.dataset.teamN);
+    if (w) img.src = teamAvatarUrl(w);
+  });
+}
+
 window.addEventListener('pageshow', e => {
   navigating = false;
+  loadTeamPhotos();
   if (e.persisted && slots[idx]) {
     focusIndex(idx, 'instant');
   }
@@ -1292,6 +1332,7 @@ document.addEventListener('keydown', e => {
 });
 
 buildWorld();
+loadTeamPhotos();
 </script>
 </body>
 </html>
