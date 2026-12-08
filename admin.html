@@ -148,7 +148,8 @@
 <body>
 <header>
   <a class="btn" href="index.html">← Show Room</a>
-  <h1>팀 사진 등록 · team_photos.json 관리</h1>
+  <h1>팀 사진 등록</h1>
+  <span class="status" id="statusMsg"></span>
 </header>
 
 <div class="gate-wrap" id="gateWrap">
@@ -164,21 +165,6 @@
 </div>
 
 <main class="wrap" id="mainWrap">
-  <div class="panel">
-    <div class="info">
-      각 작품에 팀 사진 파일을 업로드하면 <b>자료/팀사진/YPC2026-번호.jpg</b> 파일과 <b>team_photos.json</b> 매핑이 함께 준비됩니다.<br>
-      브라우저에 즉시 미리보기 저장되며, <b>GitHub 레포에 사진 파일 + JSON 커밋</b>으로 공개 레포에 한 번에 올릴 수 있습니다.
-    </div>
-    <div class="actions">
-      <button type="button" class="btn primary" id="dlBtn">⬇ team_photos.json 내려받기</button>
-      <button type="button" class="btn danger" id="clearLocalBtn">로컬 캐시 초기화</button>
-    </div>
-    <div class="gh-box">
-      <input type="password" id="ghToken" placeholder="GitHub Token (repo 권한 · 세션에만 임시 보관)">
-      <button type="button" class="btn primary" id="pushGhBtn">☁ 사진 파일 + team_photos.json 레포 커밋</button>
-      <span class="status" id="statusMsg"></span>
-    </div>
-  </div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -508,91 +494,51 @@ function unlock() {
 $('#pinBtn').addEventListener('click', unlock);
 $('#pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 
-$('#grid').addEventListener('change', async e => {
-  const inp = e.target.closest('input[type="file"]');
-  if (!inp || !inp.files[0]) return;
-  const n = inp.dataset.n;
-  $('#statusMsg').textContent = `YPC2026-${n} 처리 중...`;
-  const dataUrl = await resizeImageToDataUrl(inp.files[0]);
-  photos[n] = dataUrl;
-  pendingBlobs[n] = {
-    path: `자료/팀사진/YPC2026-${n}.jpg`,
-    base64: dataUrl.split(',')[1]
-  };
-  saveLocal();
-  renderGrid();
-  $('#statusMsg').textContent = `YPC2026-${n} 준비됨 (레포 커밋 시 자료/팀사진/YPC2026-${n}.jpg 로 저장)`;
-});
+const TOKEN_KEY = 'ai26_gh_token';
 
-$('#grid').addEventListener('click', e => {
-  const del = e.target.closest('[data-del]');
-  if (!del) return;
-  const n = del.dataset.del;
-  photos[n] = '';
-  delete pendingBlobs[n];
-  saveLocal();
-  renderGrid();
-  $('#statusMsg').textContent = `YPC2026-${n} 사진 삭제됨`;
-});
+async function commitToRepo(n, photoItem) {
+  let token = localStorage.getItem(TOKEN_KEY) || '';
+  if (!token) {
+    token = (window.prompt('레포 자동 커밋용 GitHub Token을 입력하세요 (최초 1회 브라우저 저장):') || '').trim();
+    if (!token) {
+      $('#statusMsg').textContent = `YPC2026-${n} 브라우저 미리보기 저장됨`;
+      return;
+    }
+    localStorage.setItem(TOKEN_KEY, token);
+  }
 
-$('#dlBtn').addEventListener('click', () => {
-  const out = {};
-  ITEMS.forEach(w => {
-    out[w.n] = pendingBlobs[w.n] ? pendingBlobs[w.n].path : (photos[w.n] || '');
-  });
-  const blob = new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'team_photos.json';
-  a.click();
-});
-
-$('#clearLocalBtn').addEventListener('click', () => {
-  localStorage.removeItem(STORAGE_KEY);
-  pendingBlobs = {};
-  initData();
-  $('#statusMsg').textContent = '로컬 캐시를 초기화했습니다.';
-});
-
-const SESSION_TOKEN_KEY = 'ai26_gh_session_token';
-const savedTok = sessionStorage.getItem(SESSION_TOKEN_KEY);
-if (savedTok) $('#ghToken').value = savedTok;
-
-$('#pushGhBtn').addEventListener('click', async () => {
-  const token = $('#ghToken').value.trim();
-  if (!token) { $('#statusMsg').textContent = 'GitHub Token을 입력하세요.'; return; }
-  sessionStorage.setItem(SESSION_TOKEN_KEY, token);
-  $('#statusMsg').textContent = '사진 파일과 team_photos.json을 레포에 커밋 중...';
-
+  $('#statusMsg').textContent = `YPC2026-${n} 레포 커밋 중...`;
   const base = 'https://api.github.com/repos/ifpksec/ai26showroom';
   const hdr = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
 
   try {
-    // 1. Get current main HEAD commit & tree
     const refRes = await fetch(`${base}/git/ref/heads/main`, { headers: hdr });
+    if (refRes.status === 401 || refRes.status === 403) {
+      localStorage.removeItem(TOKEN_KEY);
+      throw new Error('토큰 권한 오류 (다시 시도하세요)');
+    }
     if (!refRes.ok) throw new Error('HEAD 조회 실패: ' + refRes.status);
-    const refData = await refRes.json();
-    const headSha = refData.object.sha;
+    const headSha = (await refRes.json()).object.sha;
 
     const commitRes = await fetch(`${base}/git/commits/${headSha}`, { headers: hdr });
-    const commitData = await commitRes.json();
-    const baseTreeSha = commitData.tree.sha;
+    const baseTreeSha = (await commitRes.json()).tree.sha;
 
-    // 2. Create blobs for each uploaded photo file + updated team_photos.json
     const treeItems = [];
     const outJson = {};
     ITEMS.forEach(w => { outJson[w.n] = photos[w.n] || ''; });
 
-    for (const [n, item] of Object.entries(pendingBlobs)) {
+    if (photoItem) {
       const bRes = await fetch(`${base}/git/blobs`, {
         method: 'POST',
         headers: hdr,
-        body: JSON.stringify({ content: item.base64, encoding: 'base64' })
+        body: JSON.stringify({ content: photoItem.base64, encoding: 'base64' })
       });
-      if (!bRes.ok) throw new Error(`사진 업로드 실패 (YPC2026-${n})`);
+      if (!bRes.ok) throw new Error('사진 업로드 실패');
       const bData = await bRes.json();
-      treeItems.push({ path: item.path, mode: '100644', type: 'blob', sha: bData.sha });
-      outJson[n] = item.path;
+      treeItems.push({ path: photoItem.path, mode: '100644', type: 'blob', sha: bData.sha });
+      outJson[n] = photoItem.path;
+    } else {
+      outJson[n] = '';
     }
 
     const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(outJson, null, 2) + '\n')));
@@ -601,29 +547,26 @@ $('#pushGhBtn').addEventListener('click', async () => {
       headers: hdr,
       body: JSON.stringify({ content: jsonB64, encoding: 'base64' })
     });
-    if (!jBlobRes.ok) throw new Error('team_photos.json 블롭 생성 실패');
+    if (!jBlobRes.ok) throw new Error('team_photos.json 생성 실패');
     const jBlob = await jBlobRes.json();
     treeItems.push({ path: 'team_photos.json', mode: '100644', type: 'blob', sha: jBlob.sha });
 
-    // 3. Create tree, commit, and update main ref atomically
     const treeRes = await fetch(`${base}/git/trees`, {
       method: 'POST',
       headers: hdr,
       body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
     });
-    if (!treeRes.ok) throw new Error('트리 생성 실패');
     const treeData = await treeRes.json();
 
     const newCommitRes = await fetch(`${base}/git/commits`, {
       method: 'POST',
       headers: hdr,
       body: JSON.stringify({
-        message: 'Upload team photo files and update team_photos.json',
+        message: photoItem ? `Update team photo for YPC2026-${n}` : `Remove team photo for YPC2026-${n}`,
         tree: treeData.sha,
         parents: [headSha]
       })
     });
-    if (!newCommitRes.ok) throw new Error('커밋 생성 실패');
     const newCommit = await newCommitRes.json();
 
     const updRes = await fetch(`${base}/git/refs/heads/main`, {
@@ -633,14 +576,38 @@ $('#pushGhBtn').addEventListener('click', async () => {
     });
     if (!updRes.ok) throw new Error('브랜치 반영 실패');
 
-    photos = outJson;
-    pendingBlobs = {};
+    photos[n] = outJson[n];
     saveLocal();
     renderGrid();
-    $('#statusMsg').textContent = '✅ 사진 파일(자료/팀사진/) + team_photos.json 커밋 완료 (약 30초 후 Pages 반영)';
+    $('#statusMsg').textContent = `✅ YPC2026-${n} 커밋·푸시 완료`;
   } catch (err) {
     $('#statusMsg').textContent = '오류: ' + err.message;
   }
+}
+
+$('#grid').addEventListener('change', async e => {
+  const inp = e.target.closest('input[type="file"]');
+  if (!inp || !inp.files[0]) return;
+  const n = inp.dataset.n;
+  $('#statusMsg').textContent = `YPC2026-${n} 처리 중...`;
+  const dataUrl = await resizeImageToDataUrl(inp.files[0]);
+  photos[n] = dataUrl;
+  saveLocal();
+  renderGrid();
+  await commitToRepo(n, {
+    path: `자료/팀사진/YPC2026-${n}.jpg`,
+    base64: dataUrl.split(',')[1]
+  });
+});
+
+$('#grid').addEventListener('click', async e => {
+  const del = e.target.closest('[data-del]');
+  if (!del) return;
+  const n = del.dataset.del;
+  photos[n] = '';
+  saveLocal();
+  renderGrid();
+  await commitToRepo(n, null);
 });
 </script>
 </body>
