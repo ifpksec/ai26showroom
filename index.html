@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M20 14h24v14a12 12 0 0 1-24 0V14Z' fill='%23fbbf24'/%3E%3Cpath d='M20 18h-6a4 4 0 0 0-4 4v2a8 8 0 0 0 8 8h2M44 18h6a4 4 0 0 1 4 4v2a8 8 0 0 1-8 8h-2M32 40v8M22 52h20' stroke='%23fde68a' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<title>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</title>
+<title>AFPK 영 플래너 챌린지 2026 · ShowRoom</title>
 <style>
   :root {
     --ink: #f1f5f9;
@@ -81,37 +81,7 @@
     color: #f8fafc;
   }
   .title-wrap .sub { font-size: 12px; color: var(--sub); margin-top: 1px; }
-
-  /* Filter & Counter Strip */
-  .toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 22px;
-    background: rgba(8, 10, 15, 0.72);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    z-index: 35;
-    flex: none;
-    flex-wrap: wrap;
-  }
-  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
-  .pill {
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--sub);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .pill:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-  .pill.on { background: #f8fafc; border-color: #f8fafc; color: #090b10; }
-  .counter { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .counter { font-size: 12.5px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .counter b { color: #f8fafc; }
 
   /* Main Split: Left Navigation + 3D VR Viewport */
@@ -152,19 +122,16 @@
   .thumb-fb { width: 100%; height: 54px; display: grid; place-items: center; font-size: 16px; background: #161b26; }
   .thumb-lbl {
     padding: 4px 6px; font-size: 11px; font-weight: 700; color: #e2e8f0;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
   }
-  .side-tag {
+  .nav-aw {
     font-size: 9.5px;
-    padding: 1px 4px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #cbd5e1;
-    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    white-space: nowrap;
   }
-  .dot { width: 6px; height: 6px; border-radius: 50%; }
-  .d-a1 { background: #f59e0b; } .d-a2 { background: #3b82f6; }
-  .d-a3 { background: #10b981; } .d-a4 { background: #6366f1; }
 
   /* 3D VR Vast Dark Exhibition Viewport */
   .vr-viewport {
@@ -192,7 +159,7 @@
     z-index: 2;
   }
 
-  /* 3D Exhibition Entrance Double Doors */
+  /* Modern Glass & Satin-Metal ShowRoom Entrance */
   .entrance-gate {
     position: absolute;
     left: 0;
@@ -200,30 +167,48 @@
     transform-style: preserve-3d;
     pointer-events: none;
     z-index: 15;
-    transition: opacity 0.8s ease;
+    transition: opacity 0.9s ease;
   }
   .gate-frame {
     position: absolute;
-    left: -360px;
-    top: -320px;
-    width: 720px;
-    height: 640px;
-    border: 14px solid #1e2430;
+    left: -380px;
+    top: -330px;
+    width: 760px;
+    height: 660px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
     border-bottom: 0;
-    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(255, 255, 255, 0.06);
+    border-radius: 8px 8px 0 0;
+    background: rgba(15, 23, 42, 0.22);
+    box-shadow:
+      0 0 80px rgba(0, 0, 0, 0.92),
+      0 0 28px rgba(255, 255, 255, 0.08),
+      inset 0 0 24px rgba(255, 255, 255, 0.06);
     transform-style: preserve-3d;
   }
   .gate-header {
     position: absolute;
     left: 0;
     right: 0;
-    top: -46px;
+    top: -64px;
     text-align: center;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.28em;
-    color: rgba(248, 250, 252, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.36em;
+    color: rgba(148, 163, 184, 0.9);
     text-transform: uppercase;
+  }
+  .gate-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #f8fafc;
+    text-shadow: 0 4px 24px rgba(255, 255, 255, 0.25);
   }
   .door-leaf {
     position: absolute;
@@ -231,33 +216,44 @@
     width: 50%;
     height: 100%;
     background:
-      linear-gradient(135deg, rgba(30, 38, 52, 0.97) 0%, rgba(12, 16, 24, 0.99) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+      linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 23, 42, 0.86) 42%, rgba(7, 10, 18, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.05);
     transition: transform 2.3s cubic-bezier(0.22, 1, 0.36, 1);
     backface-visibility: visible;
+  }
+  .door-leaf::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
   }
   .door-leaf::after {
     content: "";
     position: absolute;
-    top: 46%;
-    width: 6px;
-    height: 54px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #fde68a, #b45309);
+    top: 42%;
+    width: 4px;
+    height: 88px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 50%, #f8fafc 100%);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
   }
   .door-left {
     left: 0;
     transform-origin: left center;
     transform: rotateY(0deg);
+    border-radius: 6px 0 0 0;
   }
-  .door-left::after { right: 16px; }
+  .door-left::after { right: 20px; }
   .door-right {
     right: 0;
     transform-origin: right center;
     transform: rotateY(0deg);
+    border-radius: 0 6px 0 0;
   }
-  .door-right::after { left: 16px; }
+  .door-right::after { left: 20px; }
   .entrance-gate.open .door-left { transform: rotateY(-102deg); }
   .entrance-gate.open .door-right { transform: rotateY(102deg); }
 
@@ -465,30 +461,12 @@
   .nav-btn.prev { left: 16px; }
   .nav-btn.next { right: 16px; }
 
-  /* VR Camera HUD Controls */
-  .vr-hud {
-    position: absolute; right: 18px; bottom: 18px; z-index: 30;
-    display: flex; align-items: center; gap: 6px; padding: 6px 10px;
-    border-radius: 999px; background: rgba(10, 13, 20, 0.86);
-    backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-  .hud-btn {
-    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); color: #f8fafc;
-    border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 700;
-    cursor: pointer; transition: background .15s, color .15s;
-  }
-  .hud-btn:hover { background: rgba(255, 255, 255, 0.16); }
-  .hud-btn.on { background: #f8fafc; color: #090b10; border-color: #f8fafc; }
-  .hud-zoom { font-size: 11.5px; font-weight: 700; color: var(--sub); min-width: 42px; text-align: center; }
-
   @media (max-width: 720px) {
     .left-nav { width: 92px; padding: 6px 5px; }
     .thumb-img, .thumb-fb { height: 42px; }
     .frame-card { left: -160px; top: -115px; width: 320px; height: 230px; padding: 8px; }
     .hang-wire.w1 { left: -110px; }
     .hang-wire.w2 { left: 110px; }
-    .vr-hud { right: 10px; bottom: 12px; }
   }
 </style>
 </head>
@@ -503,16 +481,12 @@
       </svg>
     </div>
     <div class="title-text">
-      <h1>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</h1>
-      <div class="sub">직각 랜덤 Path 동선 기반 · 동일 높이/크기 공중 현수 작품 18편 · 클릭 시 웹페이지 이동</div>
+      <h1>AFPK 영 플래너 챌린지 2026 · ShowRoom</h1>
+      <div class="sub">랜덤 Path 동선을 따라 감상하는 수상작 18편 · 액자 클릭 시 작품 웹페이지로 이동</div>
     </div>
   </div>
-</header>
-
-<div class="toolbar">
-  <div class="filters" id="filters"></div>
   <div class="counter" id="counter"></div>
-</div>
+</header>
 
 <div class="main-area">
   <aside class="left-nav" aria-label="작품 목록 네비게이션">
@@ -523,14 +497,6 @@
     <button class="nav-btn prev" id="prevBtn" type="button" aria-label="이전 작품">‹</button>
     <div class="vr-world" id="world"></div>
     <button class="nav-btn next" id="nextBtn" type="button" aria-label="다음 작품">›</button>
-
-    <div class="vr-hud">
-      <button class="hud-btn" id="zoomOutBtn" type="button" title="줌 아웃">－</button>
-      <span class="hud-zoom" id="zoomLbl">100%</span>
-      <button class="hud-btn" id="zoomInBtn" type="button" title="줌 인">＋</button>
-      <button class="hud-btn" id="resetBtn" type="button" title="카메라 정면 초기화">⟲ 정면</button>
-      <button class="hud-btn" id="tourBtn" type="button" title="자동 복도 투어">🎬 투어</button>
-    </div>
   </div>
 </div>
 
@@ -773,13 +739,10 @@ const ITEMS = [
 ];
 const BASE_S = '자료/화면 자료/';
 const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb-a3', '입선': 'rb-a4' };
-const DOT_CLS = { '최우수상': 'd-a1', '우수상': 'd-a2', '장려상': 'd-a3', '입선': 'd-a4' };
-const AWARDS = ['전체', '최우수상', '우수상', '장려상', '입선'];
 
 // 1) Design a random 90-degree orthogonal Path FIRST, 2) Place uniform-height/size artworks along that Path
 const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
-const ORTHO_LABELS = { 0: '정면', 90: '좌직각', '-90': '우직각' };
 
 function generatePathThenArtworks(count) {
   // Step 1: Build random 90-degree orthogonal path starting from entrance gate (0, 480)
@@ -838,7 +801,7 @@ function generatePathThenArtworks(count) {
       const okArt = placed.every(o => Math.hypot(o.x - ax, o.z - az) >= 700);
       const okPath = pathNodes.every((pn, idx2) => idx2 === i || Math.hypot(pn.vx - ax, pn.vz - az) >= 520);
       if (okArt && okPath) {
-        best = { x: ax, y: 0, z: az, vx: p.vx, vz: p.vz, wallRot: ang, side: ORTHO_LABELS[ang] };
+        best = { x: ax, y: 0, z: az, vx: p.vx, vz: p.vz, wallRot: ang };
         break;
       }
     }
@@ -851,8 +814,7 @@ function generatePathThenArtworks(count) {
         z: Math.round(p.vz - VIEW_DIST * Math.cos(rad)),
         vx: p.vx,
         vz: p.vz,
-        wallRot: ang,
-        side: ORTHO_LABELS[ang]
+        wallRot: ang
       };
     }
     placed.push(best);
@@ -860,7 +822,6 @@ function generatePathThenArtworks(count) {
   return { gate, placed };
 }
 
-let filter = '전체';
 let list = ITEMS.slice();
 let slots = [];
 let idx = 0;
@@ -869,7 +830,6 @@ let idx = 0;
 const curCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 const tgtCam = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
 let camAnim = null;
-let tourTimer = null;
 let navigating = false;
 
 const $ = s => document.querySelector(s);
@@ -883,13 +843,6 @@ function goBack() {
   else window.location.href = 'view.html?n=126';
 }
 $('#backBtn').addEventListener('click', goBack);
-
-function renderFilters() {
-  $('#filters').innerHTML = AWARDS.map(a => {
-    const cnt = a === '전체' ? ITEMS.length : ITEMS.filter(x => x.award === a).length;
-    return `<button type="button" class="pill${filter === a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)} (${cnt})</button>`;
-  }).join('');
-}
 
 let gatePos = { vx: 0, vz: 480 };
 
@@ -922,7 +875,10 @@ function buildWorld() {
   const gateHtml = `
     <div class="entrance-gate" id="entranceGate" style="transform:translate3d(${gateX.toFixed(1)}px, 0px, ${gateZ.toFixed(1)}px)">
       <div class="gate-frame">
-        <div class="gate-header">AFPK 2026 · EXHIBITION HALL</div>
+        <div class="gate-header">
+          <div class="gate-sub">AFPK 2026 EXHIBITION</div>
+          <div class="gate-title">ShowRoom</div>
+        </div>
         <div class="door-leaf door-left"></div>
         <div class="door-leaf door-right"></div>
       </div>
@@ -975,14 +931,14 @@ function buildWorld() {
   world.innerHTML = `${pathHtml}${gateHtml}${slotsHtml}`;
 
   $('#thumbs').innerHTML = slots.map(s => {
-    const { w, i, side } = s;
-    const dot = DOT_CLS[w.award] || 'd-a4';
+    const { w, i } = s;
+    const rb = RB_CLS[w.award] || 'rb-a4';
     const thumbMedia = w.img
       ? `<img class="thumb-img" src="${encP(BASE_S + w.img)}" alt="" loading="lazy">`
       : `<div class="thumb-fb">${w.has ? '📄' : '📑'}</div>`;
-    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)} (${side}측)">
+    return `<div class="thumb" data-i="${i}" title="YPC2026-${esc(w.n)} · ${esc(w.award)}">
       ${thumbMedia}
-      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="side-tag">${side}</span><span class="dot ${dot}"></span></div>
+      <div class="thumb-lbl"><span>#${esc(w.n)}</span><span class="nav-aw ${rb}">${esc(w.award)}</span></div>
     </div>`;
   }).join('');
 
@@ -1085,7 +1041,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   });
 
   $('#counter').innerHTML =
-    `<b>${idx + 1}</b> / ${slots.length} · ${s.side} (${s.wallRot}°) · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
+    `<b>${idx + 1}</b> / ${slots.length} · YPC2026-${esc(s.w.n)} (${esc(s.w.award)})`;
 }
 
 function openSelected(n) {
@@ -1101,7 +1057,6 @@ function openSelected(n) {
 
 // 60fps VR Corridor Camera Loop
 const worldEl = $('#world');
-const zoomLbl = $('#zoomLbl');
 const PERSPECTIVE = 950;
 function tick(now) {
   if (camAnim) {
@@ -1156,7 +1111,6 @@ function tick(now) {
     `rotateX(${curCam.pitch.toFixed(2)}deg) rotateY(${curCam.yaw.toFixed(2)}deg) ` +
     `translate3d(${-curCam.x.toFixed(1)}px, ${-curCam.y.toFixed(1)}px, ${-curCam.z.toFixed(1)}px)`;
 
-  zoomLbl.textContent = Math.round(curCam.zoom * 100) + '%';
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -1166,8 +1120,7 @@ const vp = $('#viewport');
 let drag = null;
 let moved = 0;
 vp.addEventListener('pointerdown', e => {
-  if (e.target.closest('.nav-btn, .vr-hud')) return;
-  stopTour();
+  if (e.target.closest('.nav-btn')) return;
   camAnim = null;
   drag = { x: e.clientX, y: e.clientY, yaw: tgtCam.yaw, pitch: tgtCam.pitch, panX: tgtCam.panX, panY: tgtCam.panY };
   moved = 0;
@@ -1191,9 +1144,8 @@ window.addEventListener('pointerup', () => {
 // Wheel Zoom In / Zoom Out (0.5x speed)
 vp.addEventListener('wheel', e => {
   e.preventDefault();
-  stopTour();
   camAnim = null;
-  tgtCam.zoom = Math.max(0.55, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0006));
+  tgtCam.zoom = Math.max(0.50, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0006));
 }, { passive: false });
 
 // Click Artwork Card
@@ -1201,7 +1153,6 @@ worldEl.addEventListener('click', e => {
   if (moved > 6) return;
   const card = e.target.closest('.frame-card');
   if (!card) return;
-  stopTour();
   const i = +card.dataset.i;
   if (e.target.closest('.cta-chip') || i === idx) {
     openSelected(card.dataset.n);
@@ -1210,52 +1161,22 @@ worldEl.addEventListener('click', e => {
   }
 });
 
-// Filters & Controls
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]');
-  if (!b) return;
-  stopTour();
-  filter = b.dataset.a;
-  list = filter === '전체' ? ITEMS.slice() : ITEMS.filter(x => x.award === filter);
-  idx = 0;
-  renderFilters();
-  buildWorld();
-});
-
 $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
-  stopTour();
   focusIndex(+t.dataset.i, 'walk');
 });
 
-$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, 'walk'); });
-$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, 'walk'); });
-
-$('#zoomInBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
-$('#zoomOutBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
-$('#resetBtn').addEventListener('click', () => { stopTour(); focusIndex(idx, 'instant'); });
-
-function stopTour() {
-  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
-  $('#tourBtn').classList.remove('on');
-}
-$('#tourBtn').addEventListener('click', () => {
-  if (tourTimer) { stopTour(); return; }
-  $('#tourBtn').classList.add('on');
-  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 6800);
-});
+$('#prevBtn').addEventListener('click', () => focusIndex(idx - 1, 'walk'));
+$('#nextBtn').addEventListener('click', () => focusIndex(idx + 1, 'walk'));
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, 'walk'); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, 'walk'); e.preventDefault(); }
-  else if (e.key === '+' || e.key === '=') { tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.15); }
-  else if (e.key === '-') { tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.15); }
+  if (e.key === 'ArrowLeft') { focusIndex(idx - 1, 'walk'); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { focusIndex(idx + 1, 'walk'); e.preventDefault(); }
   else if (e.key === 'Enter' && slots[idx]) { openSelected(slots[idx].w.n); }
 });
 
-renderFilters();
 buildWorld();
 </script>
 </body>
