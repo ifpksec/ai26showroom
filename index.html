@@ -367,7 +367,7 @@
   }
   @media (max-width: 720px) {
     .team-overlay { width: 18px; height: 18px; bottom: 11px; left: 12px; }
-    .cap-one { padding-left: 24px; }
+    .team-title-icon { width: 18px; height: 18px; }
   }
   .vr-slot.active .frame-card {
     border-color: #9ca3af;
@@ -419,7 +419,32 @@
   .cap-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; font-size: 12px; color: #cbd5e1; }
   .cap-no { font-weight: 800; color: #fff; font-size: 13.5px; }
   .cap-who { color: #93c5fd; font-weight: 600; }
-  .cap-one { font-size: 14.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 26px; }
+  /* 제목 앞 상시 표시 팀 사진 아이콘 */
+  .cap-one {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 0;
+  }
+  .cap-one-text {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .team-title-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #1e293b;
+  }
   .cta-chip {
     flex: none; padding: 7px 12px; border-radius: 8px;
     background: #fff; color: #111827; font-size: 12px; font-weight: 800;
@@ -924,7 +949,7 @@ function buildWorld() {
                 <span class="cap-no">YPC2026-${esc(w.n)}</span>
                 <span class="cap-who">${esc(who)}</span>
               </div>
-              <div class="cap-one">${esc(w.one || '보고서 요약 및 원문 확인')}</div>
+              <div class="cap-one"><img class="team-title-icon" src="${teamAvatarUrl(w)}" alt=""><span class="cap-one-text">${esc(w.one || '보고서 요약 및 원문 확인')}</span></div>
             </div>
             <span class="cta-chip">웹페이지 열기 →</span>
           </div>
