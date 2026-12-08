@@ -137,7 +137,9 @@
   .a3 { background: linear-gradient(135deg,#10b981,#047857); }
   .a4 { background: linear-gradient(135deg,#6366f1,#4338ca); }
   .no { font-size: 12px; font-weight: 800; color: #fcd34d; }
-  .who { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who { font-size: 13.5px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-title { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; line-height: 1.4; }
+  .work-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card-btns { display: flex; gap: 6px; margin-top: 8px; }
   .card-btns .btn { padding: 4px 10px; font-size: 11.5px; }
   input[type="file"] { display: none; }
@@ -164,16 +166,16 @@
 <main class="wrap" id="mainWrap">
   <div class="panel">
     <div class="info">
-      각 작품에 팀 사진 파일을 업로드하면 <b>team_photos.json</b> 형식으로 매핑됩니다.<br>
-      브라우저에 즉시 미리보기 저장되며, <b>JSON 내려받기</b> 또는 <b>GitHub 레포에 바로 저장</b>으로 레포에 반영할 수 있습니다.
+      각 작품에 팀 사진 파일을 업로드하면 <b>자료/팀사진/YPC2026-번호.jpg</b> 파일과 <b>team_photos.json</b> 매핑이 함께 준비됩니다.<br>
+      브라우저에 즉시 미리보기 저장되며, <b>GitHub 레포에 사진 파일 + JSON 커밋</b>으로 공개 레포에 한 번에 올릴 수 있습니다.
     </div>
     <div class="actions">
       <button type="button" class="btn primary" id="dlBtn">⬇ team_photos.json 내려받기</button>
       <button type="button" class="btn danger" id="clearLocalBtn">로컬 캐시 초기화</button>
     </div>
     <div class="gh-box">
-      <input type="password" id="ghToken" placeholder="GitHub Secret / PAT (세션에만 임시 보관 · 레포 미저장)">
-      <button type="button" class="btn" id="pushGhBtn">☁ GitHub 시크릿 워크플로로 team_photos.json 저장</button>
+      <input type="password" id="ghToken" placeholder="GitHub Token (repo 권한 · 세션에만 임시 보관)">
+      <button type="button" class="btn primary" id="pushGhBtn">☁ 사진 파일 + team_photos.json 레포 커밋</button>
       <span class="status" id="statusMsg"></span>
     </div>
   </div>
@@ -421,9 +423,11 @@ const ITEMS = [
 const AWC = { '최우수상': 'a1', '우수상': 'a2', '장려상': 'a3', '입선': 'a4' };
 const STORAGE_KEY = 'ai26_team_photos';
 let photos = {};
+let pendingBlobs = {}; // n -> { path, base64 }
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
 
 function placeholderUrl(w) {
   return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231e293b'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='14' fill='%2394a3b8' font-family='sans-serif'%3E%23${w.n}%3C/text%3E%3C/svg%3E`;
@@ -448,8 +452,9 @@ function saveLocal() {
 function renderGrid() {
   $('#grid').innerHTML = ITEMS.map(w => {
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
-    const src = photos[w.n] || placeholderUrl(w);
-    const hasCustom = Boolean(photos[w.n]);
+    const rawVal = photos[w.n] || '';
+    const src = !rawVal ? placeholderUrl(w) : (rawVal.startsWith('data:') ? rawVal : encP(rawVal));
+    const hasCustom = Boolean(rawVal);
     return `<div class="card">
       <img class="preview" src="${src}" alt="${esc(who)}">
       <div class="card-body">
@@ -458,6 +463,8 @@ function renderGrid() {
           <span class="no">YPC2026-${esc(w.n)}</span>
         </div>
         <div class="who">${esc(who)}</div>
+        <div class="work-title">${esc(w.one || '보고서 원문 제출')}</div>
+        <div class="work-sub">${esc(w.people)}${w.cat ? ' · ' + esc(w.cat) : ''}</div>
         <div class="card-btns">
           <label class="btn primary">📷 사진 선택<input type="file" accept="image/*" data-n="${esc(w.n)}"></label>
           ${hasCustom ? `<button type="button" class="btn danger" data-del="${esc(w.n)}">삭제</button>` : ''}
@@ -506,10 +513,15 @@ $('#grid').addEventListener('change', async e => {
   if (!inp || !inp.files[0]) return;
   const n = inp.dataset.n;
   $('#statusMsg').textContent = `YPC2026-${n} 처리 중...`;
-  photos[n] = await resizeImageToDataUrl(inp.files[0]);
+  const dataUrl = await resizeImageToDataUrl(inp.files[0]);
+  photos[n] = dataUrl;
+  pendingBlobs[n] = {
+    path: `자료/팀사진/YPC2026-${n}.jpg`,
+    base64: dataUrl.split(',')[1]
+  };
   saveLocal();
   renderGrid();
-  $('#statusMsg').textContent = `YPC2026-${n} 등록 완료 (브라우저 반영됨)`;
+  $('#statusMsg').textContent = `YPC2026-${n} 준비됨 (레포 커밋 시 자료/팀사진/YPC2026-${n}.jpg 로 저장)`;
 });
 
 $('#grid').addEventListener('click', e => {
@@ -517,6 +529,7 @@ $('#grid').addEventListener('click', e => {
   if (!del) return;
   const n = del.dataset.del;
   photos[n] = '';
+  delete pendingBlobs[n];
   saveLocal();
   renderGrid();
   $('#statusMsg').textContent = `YPC2026-${n} 사진 삭제됨`;
@@ -524,8 +537,10 @@ $('#grid').addEventListener('click', e => {
 
 $('#dlBtn').addEventListener('click', () => {
   const out = {};
-  ITEMS.forEach(w => { out[w.n] = photos[w.n] || ''; });
-  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  ITEMS.forEach(w => {
+    out[w.n] = pendingBlobs[w.n] ? pendingBlobs[w.n].path : (photos[w.n] || '');
+  });
+  const blob = new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'team_photos.json';
@@ -534,6 +549,7 @@ $('#dlBtn').addEventListener('click', () => {
 
 $('#clearLocalBtn').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
+  pendingBlobs = {};
   initData();
   $('#statusMsg').textContent = '로컬 캐시를 초기화했습니다.';
 });
@@ -544,51 +560,86 @@ if (savedTok) $('#ghToken').value = savedTok;
 
 $('#pushGhBtn').addEventListener('click', async () => {
   const token = $('#ghToken').value.trim();
-  if (!token) { $('#statusMsg').textContent = '토큰을 입력하세요 (GitHub Secrets: TEAM_PHOTOS_TOKEN 사용 가능).'; return; }
+  if (!token) { $('#statusMsg').textContent = 'GitHub Token을 입력하세요.'; return; }
   sessionStorage.setItem(SESSION_TOKEN_KEY, token);
-  $('#statusMsg').textContent = 'GitHub 시크릿 워크플로 실행 중...';
-  const out = {};
-  ITEMS.forEach(w => { out[w.n] = photos[w.n] || ''; });
-  const jsonStr = JSON.stringify(out, null, 2);
+  $('#statusMsg').textContent = '사진 파일과 team_photos.json을 레포에 커밋 중...';
 
-  // 1) Try GitHub Actions workflow_dispatch (uses secrets.TEAM_PHOTOS_TOKEN || secrets.GITHUB_TOKEN)
-  if (jsonStr.length < 60000) {
-    try {
-      const wfRes = await fetch('https://api.github.com/repos/ifpksec/ai26showroom/actions/workflows/update-team-photos.yml/dispatches', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ref: 'main', inputs: { photos_json: jsonStr } })
-      });
-      if (wfRes.ok) {
-        $('#statusMsg').textContent = '✅ 시크릿 워크플로 실행 완료 (team_photos.json 자동 커밋 및 Pages 반영)';
-        return;
-      }
-    } catch {}
-  }
+  const base = 'https://api.github.com/repos/ifpksec/ai26showroom';
+  const hdr = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
 
-  // 2) Fallback to Contents API for larger payloads
-  const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
-  const api = 'https://api.github.com/repos/ifpksec/ai26showroom/contents/team_photos.json';
   try {
-    const getRes = await fetch(api, { headers: { Authorization: 'Bearer ' + token } });
-    const meta = getRes.ok ? await getRes.json() : {};
-    const putRes = await fetch(api, {
-      method: 'PUT',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    // 1. Get current main HEAD commit & tree
+    const refRes = await fetch(`${base}/git/ref/heads/main`, { headers: hdr });
+    if (!refRes.ok) throw new Error('HEAD 조회 실패: ' + refRes.status);
+    const refData = await refRes.json();
+    const headSha = refData.object.sha;
+
+    const commitRes = await fetch(`${base}/git/commits/${headSha}`, { headers: hdr });
+    const commitData = await commitRes.json();
+    const baseTreeSha = commitData.tree.sha;
+
+    // 2. Create blobs for each uploaded photo file + updated team_photos.json
+    const treeItems = [];
+    const outJson = {};
+    ITEMS.forEach(w => { outJson[w.n] = photos[w.n] || ''; });
+
+    for (const [n, item] of Object.entries(pendingBlobs)) {
+      const bRes = await fetch(`${base}/git/blobs`, {
+        method: 'POST',
+        headers: hdr,
+        body: JSON.stringify({ content: item.base64, encoding: 'base64' })
+      });
+      if (!bRes.ok) throw new Error(`사진 업로드 실패 (YPC2026-${n})`);
+      const bData = await bRes.json();
+      treeItems.push({ path: item.path, mode: '100644', type: 'blob', sha: bData.sha });
+      outJson[n] = item.path;
+    }
+
+    const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(outJson, null, 2) + '\n')));
+    const jBlobRes = await fetch(`${base}/git/blobs`, {
+      method: 'POST',
+      headers: hdr,
+      body: JSON.stringify({ content: jsonB64, encoding: 'base64' })
+    });
+    if (!jBlobRes.ok) throw new Error('team_photos.json 블롭 생성 실패');
+    const jBlob = await jBlobRes.json();
+    treeItems.push({ path: 'team_photos.json', mode: '100644', type: 'blob', sha: jBlob.sha });
+
+    // 3. Create tree, commit, and update main ref atomically
+    const treeRes = await fetch(`${base}/git/trees`, {
+      method: 'POST',
+      headers: hdr,
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
+    });
+    if (!treeRes.ok) throw new Error('트리 생성 실패');
+    const treeData = await treeRes.json();
+
+    const newCommitRes = await fetch(`${base}/git/commits`, {
+      method: 'POST',
+      headers: hdr,
       body: JSON.stringify({
-        message: 'Update team_photos.json via admin page',
-        content: contentB64,
-        sha: meta.sha
+        message: 'Upload team photo files and update team_photos.json',
+        tree: treeData.sha,
+        parents: [headSha]
       })
     });
-    if (putRes.ok) {
-      $('#statusMsg').textContent = '✅ team_photos.json 커밋 완료 (약 30초 후 Pages 반영)';
-    } else {
-      const err = await putRes.json();
-      $('#statusMsg').textContent = '오류: ' + (err.message || putRes.status);
-    }
+    if (!newCommitRes.ok) throw new Error('커밋 생성 실패');
+    const newCommit = await newCommitRes.json();
+
+    const updRes = await fetch(`${base}/git/refs/heads/main`, {
+      method: 'PATCH',
+      headers: hdr,
+      body: JSON.stringify({ sha: newCommit.sha })
+    });
+    if (!updRes.ok) throw new Error('브랜치 반영 실패');
+
+    photos = outJson;
+    pendingBlobs = {};
+    saveLocal();
+    renderGrid();
+    $('#statusMsg').textContent = '✅ 사진 파일(자료/팀사진/) + team_photos.json 커밋 완료 (약 30초 후 Pages 반영)';
   } catch (err) {
-    $('#statusMsg').textContent = '네트워크 오류: ' + err.message;
+    $('#statusMsg').textContent = '오류: ' + err.message;
   }
 });
 </script>
