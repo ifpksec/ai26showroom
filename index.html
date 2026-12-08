@@ -1234,7 +1234,7 @@ function tick(now) {
       // 시선이 먼저 타겟 작품 쪽으로 돌아가고, 이동 중 매 프레임 타겟 작품 방향으로 반복 보정
       const dxArt = targetArt.x - curCam.x;
       const dzArt = targetArt.z - curCam.z;
-      const aimYaw = normAngle(-Math.atan2(dxArt, -dzArt) * 180 / Math.PI);
+      const aimYaw = normAngle(Math.atan2(dxArt, -dzArt) * 180 / Math.PI);
       const settleT = raw > 0.72 ? smootherstep((raw - 0.72) / 0.28) : 0;
       const desiredYaw = lerpAngle(aimYaw, to.yaw, settleT);
       curCam.yaw = lerpAngle(from.yaw, desiredYaw, turnT);
