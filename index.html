@@ -956,6 +956,15 @@ function focusIndex(nextIdx, mode = 'walk') {
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
+  } else if (mode === 'fly') {
+    // 네비게이션에서 선택 시 해당 작품 앞으로 빠르게 직선 비행
+    camAnim = {
+      type: 'fly',
+      startTime: performance.now(),
+      dur: 720,
+      from: { ...curCam },
+      to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
+    };
   } else if (mode === 'walk') {
     // 모든 작품 전환 시 반드시 줌아웃(52%) -> Path 이동 -> 줌인(112%) 과정 수행
     const dx = endX - curCam.x;
@@ -1028,7 +1037,7 @@ function tick(now) {
     const raw = Math.max(0, Math.min(1, (now - camAnim.startTime) / camAnim.dur));
     const { from, to, type, pathYaw } = camAnim;
 
-    if (type === 'intro') {
+    if (type === 'intro' || type === 'fly') {
       const t = smootherstep(raw);
       curCam.x = lerp(from.x, to.x, t);
       curCam.y = lerp(from.y, to.y, t);
@@ -1134,7 +1143,7 @@ worldEl.addEventListener('click', e => {
 $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
-  focusIndex(+t.dataset.i, 'walk');
+  focusIndex(+t.dataset.i, 'fly');
 });
 
 $('#prevBtn').addEventListener('click', () => focusIndex(idx - 1, 'walk'));
