@@ -1,0 +1,36 @@
+name: Update Team Photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      photos_json:
+        description: 'JSON content for team_photos.json'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  commit-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.TEAM_PHOTOS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Write team_photos.json
+        env:
+          PHOTOS_JSON: ${{ inputs.photos_json }}
+        run: |
+          python3 -c "import os, json; data = json.loads(os.environ['PHOTOS_JSON']); open('team_photos.json', 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add team_photos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update team_photos.json via GitHub Actions secret"
+            git push
+          fi

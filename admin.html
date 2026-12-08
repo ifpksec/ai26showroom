@@ -172,8 +172,8 @@
       <button type="button" class="btn danger" id="clearLocalBtn">로컬 캐시 초기화</button>
     </div>
     <div class="gh-box">
-      <input type="password" id="ghToken" placeholder="GitHub Token (repo 권한 · 선택사항)">
-      <button type="button" class="btn" id="pushGhBtn">☁ GitHub 레포 team_photos.json에 바로 커밋</button>
+      <input type="password" id="ghToken" placeholder="GitHub Secret / PAT (세션에만 임시 보관 · 레포 미저장)">
+      <button type="button" class="btn" id="pushGhBtn">☁ GitHub 시크릿 워크플로로 team_photos.json 저장</button>
       <span class="status" id="statusMsg"></span>
     </div>
   </div>
@@ -538,13 +538,36 @@ $('#clearLocalBtn').addEventListener('click', () => {
   $('#statusMsg').textContent = '로컬 캐시를 초기화했습니다.';
 });
 
+const SESSION_TOKEN_KEY = 'ai26_gh_session_token';
+const savedTok = sessionStorage.getItem(SESSION_TOKEN_KEY);
+if (savedTok) $('#ghToken').value = savedTok;
+
 $('#pushGhBtn').addEventListener('click', async () => {
   const token = $('#ghToken').value.trim();
-  if (!token) { $('#statusMsg').textContent = 'GitHub Token을 입력하세요.'; return; }
-  $('#statusMsg').textContent = 'GitHub 레포에 저장 중...';
+  if (!token) { $('#statusMsg').textContent = '토큰을 입력하세요 (GitHub Secrets: TEAM_PHOTOS_TOKEN 사용 가능).'; return; }
+  sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+  $('#statusMsg').textContent = 'GitHub 시크릿 워크플로 실행 중...';
   const out = {};
   ITEMS.forEach(w => { out[w.n] = photos[w.n] || ''; });
-  const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(out, null, 2))));
+  const jsonStr = JSON.stringify(out, null, 2);
+
+  // 1) Try GitHub Actions workflow_dispatch (uses secrets.TEAM_PHOTOS_TOKEN || secrets.GITHUB_TOKEN)
+  if (jsonStr.length < 60000) {
+    try {
+      const wfRes = await fetch('https://api.github.com/repos/ifpksec/ai26showroom/actions/workflows/update-team-photos.yml/dispatches', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: 'main', inputs: { photos_json: jsonStr } })
+      });
+      if (wfRes.ok) {
+        $('#statusMsg').textContent = '✅ 시크릿 워크플로 실행 완료 (team_photos.json 자동 커밋 및 Pages 반영)';
+        return;
+      }
+    } catch {}
+  }
+
+  // 2) Fallback to Contents API for larger payloads
+  const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
   const api = 'https://api.github.com/repos/ifpksec/ai26showroom/contents/team_photos.json';
   try {
     const getRes = await fetch(api, { headers: { Authorization: 'Bearer ' + token } });
