@@ -256,16 +256,20 @@
   .entrance-gate.open .door-left { transform: rotateY(-102deg); }
   .entrance-gate.open .door-right { transform: rotateY(102deg); }
 
-  /* 3D Glowing Path Segments connecting artworks */
+  /* 3D Gold-Trimmed Red Carpet Path connecting artworks */
   .path-seg {
     position: absolute;
     left: 0;
     top: 0;
-    height: 110px;
+    height: 116px;
     transform-origin: 0 50%;
-    background: linear-gradient(180deg, transparent 0%, rgba(148, 163, 184, 0.08) 20%, rgba(148, 163, 184, 0.16) 50%, rgba(148, 163, 184, 0.08) 80%, transparent 100%);
-    border-top: 1px dashed rgba(148, 163, 184, 0.25);
-    border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    background: linear-gradient(180deg, #7f1d1d 0%, #b91c1c 28%, #dc2626 50%, #b91c1c 72%, #7f1d1d 100%);
+    border-top: 4px solid #fbbf24;
+    border-bottom: 4px solid #fbbf24;
+    box-shadow:
+      inset 0 6px 0 rgba(254, 240, 138, 0.38),
+      inset 0 -6px 0 rgba(254, 240, 138, 0.38),
+      0 0 28px rgba(185, 28, 28, 0.45);
     pointer-events: none;
   }
   .path-seg::after {
@@ -274,20 +278,22 @@
     left: 0;
     right: 0;
     top: 50%;
-    height: 3px;
+    height: 2px;
     transform: translateY(-50%);
-    background: repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.65) 0px, rgba(226, 232, 240, 0.65) 22px, transparent 22px, transparent 48px);
+    background: repeating-linear-gradient(90deg, rgba(253, 230, 138, 0.35) 0px, rgba(253, 230, 138, 0.35) 18px, transparent 18px, transparent 42px);
   }
   .path-node {
     position: absolute;
-    left: -14px;
-    top: -14px;
-    width: 28px;
-    height: 28px;
+    left: -58px;
+    top: -58px;
+    width: 116px;
+    height: 116px;
     border-radius: 50%;
-    border: 2px solid rgba(226, 232, 240, 0.5);
-    background: rgba(248, 250, 252, 0.14);
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    border: 4px solid #fbbf24;
+    background: radial-gradient(circle, #dc2626 0%, #991b1b 68%, #7f1d1d 100%);
+    box-shadow:
+      inset 0 0 0 5px rgba(254, 240, 138, 0.28),
+      0 0 26px rgba(251, 191, 36, 0.35);
     pointer-events: none;
   }
 
