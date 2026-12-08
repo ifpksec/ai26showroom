@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFPK 영 플래너 챌린지 2026 · 3D 갤러리 쇼룸</title>
+<title>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</title>
 <style>
   :root {
     --ink: #181a1f;
     --sub: #5c6370;
-    --line: rgba(15, 23, 42, 0.12);
-    --accent: #1d4ed8;
     --rb1a: #fbbf24; --rb1b: #b45309;
     --rb2a: #3b82f6; --rb2b: #1d4ed8;
     --rb3a: #10b981; --rb3b: #047857;
@@ -18,37 +16,16 @@
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
-    min-height: 100%;
-    background: #eceef2;
+    height: 100%;
+    overflow: hidden;
+    background: #d8dce3;
     color: var(--ink);
     font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    user-select: none;
   }
   body {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    position: relative;
-  }
-
-  /* Full-page Modern Art Gallery Graphic Backdrop */
-  .gallery-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    background: #e9ecf1;
-  }
-  .gallery-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  header, .toolbar, .stage-wrap, .hint {
-    position: relative;
-    z-index: 2;
   }
 
   /* Header */
@@ -56,13 +33,12 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 12px 24px;
+    padding: 10px 22px;
     border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    z-index: 40;
+    flex: none;
     flex-wrap: wrap;
   }
   .btn-back {
@@ -81,137 +57,199 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     transition: background .15s, transform .15s;
   }
-  .btn-back:hover {
-    background: #f3f4f6;
-    transform: translateX(-2px);
-  }
-  .title-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-    min-width: 220px;
-  }
+  .btn-back:hover { background: #f3f4f6; transform: translateX(-2px); }
+  .title-wrap { flex: 1; min-width: 200px; }
   .title-wrap h1 {
     margin: 0;
-    font-size: 17.5px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #111827;
   }
-  .title-wrap .sub {
-    font-size: 12.5px;
-    color: var(--sub);
-  }
+  .title-wrap .sub { font-size: 12px; color: var(--sub); margin-top: 1px; }
 
-  /* Filter bar */
+  /* Filter & Counter Strip */
   .toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 24px 2px;
-    max-width: 1380px;
-    width: 100%;
-    margin: 0 auto;
+    gap: 10px;
+    padding: 8px 22px;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    z-index: 35;
+    flex: none;
     flex-wrap: wrap;
   }
-  .filters {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill {
-    padding: 6px 13px;
+    padding: 5px 12px;
     border-radius: 999px;
     border: 1px solid rgba(15, 23, 42, 0.14);
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--sub);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: all .18s;
+    transition: all .15s;
   }
   .pill:hover { color: var(--ink); border-color: rgba(15, 23, 42, 0.35); }
-  .pill.on {
-    background: #181a1f;
-    border-color: #181a1f;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-  }
+  .pill.on { background: #181a1f; border-color: #181a1f; color: #fff; }
   .counter {
     font-size: 12.5px;
     color: var(--sub);
     font-variant-numeric: tabular-nums;
-    background: rgba(255, 255, 255, 0.78);
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.08);
   }
   .counter b { color: var(--ink); }
 
-  /* 3D Gallery Carousel Stage */
-  .stage-wrap {
+  /* 3D VR Viewport */
+  .vr-viewport {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4px 0 12px;
     min-height: 0;
-  }
-  .stage {
     position: relative;
-    width: 100%;
-    max-width: 1460px;
-    height: min(60vh, 520px);
-    min-height: 350px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
-    user-select: none;
-    perspective: 1450px;
+    perspective: 1100px;
+    perspective-origin: 50% 48%;
+    cursor: grab;
+    background: linear-gradient(180deg, #cfd4dc 0%, #f1f3f7 22%, #e6e9ef 66%, #757a84 67%, #545962 100%);
   }
-  .track {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
+  .vr-viewport.dragging { cursor: grabbing; }
+
+  /* Ambient Gallery Ceiling + Floor Backdrop */
+  .vr-room-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  /* Framed Artwork 3D Slide */
-  .slide {
+  /* 3D Camera World */
+  .vr-world {
     position: absolute;
-    top: 47%;
     left: 50%;
-    width: min(640px, 80vw);
-    height: min(49vh, 430px);
-    min-height: 290px;
-    padding: 14px;
-    border-radius: 6px;
-    background: #ffffff;
-    border: 4px solid #c4c8cf;
-    box-shadow:
-      0 22px 45px rgba(15, 23, 42, 0.22),
-      0 6px 14px rgba(15, 23, 42, 0.12),
-      inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.45s ease,
-                filter 0.45s ease,
-                box-shadow 0.3s ease;
-    cursor: pointer;
-    will-change: transform, opacity;
+    top: 50%;
+    width: 0;
+    height: 0;
     transform-style: preserve-3d;
+    will-change: transform;
+    z-index: 2;
   }
-  .slide.active {
-    border-color: #aeb4be;
+
+  /* 3D Curved Gallery Wall Segment behind each artwork */
+  .vr-slot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+
+  .wall-panel {
+    position: absolute;
+    left: -390px;
+    top: -310px;
+    width: 780px;
+    height: 620px;
+    background:
+      radial-gradient(ellipse 52% 28% at 50% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.25) 60%, transparent 100%),
+      linear-gradient(180deg, #eef0f4 0%, #ffffff 30%, #f3f5f8 88%, #dcdfe6 100%);
+    border-bottom: 8px solid #cfd3dc;
+    box-shadow: inset 0 18px 40px rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    transform: translateZ(-26px);
+  }
+  /* Track rail & spotlights on wall */
+  .wall-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16px;
+    height: 8px;
+    background: #e5e7eb;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .wall-spot {
+    position: absolute;
+    top: 22px;
+    width: 14px;
+    height: 22px;
+    border-radius: 3px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .wall-spot.s1 { left: 345px; }
+  .wall-spot.s2 { left: 420px; }
+
+  /* Stanchion rope barrier at bottom of wall */
+  .rope-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    height: 44px;
+    pointer-events: none;
+  }
+  .rope-post {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    height: 44px;
+    background: #27272a;
+  }
+  .rope-post::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: -12px;
+    width: 28px;
+    height: 5px;
+    border-radius: 50%;
+    background: #181a1f;
+  }
+  .rope-post.p1 { left: 110px; }
+  .rope-post.p2 { left: 390px; }
+  .rope-post.p3 { left: 670px; }
+  .rope-cord {
+    position: absolute;
+    top: 8px;
+    left: 112px;
+    width: 558px;
+    height: 16px;
+    border-bottom: 2px solid #71717a;
+    border-radius: 50%;
+  }
+
+  /* Framed Artwork on 3D Wall */
+  .frame-card {
+    position: absolute;
+    left: -300px;
+    top: -195px;
+    width: 600px;
+    height: 390px;
+    padding: 14px;
+    background: #ffffff;
+    border: 4px solid #c2c6ce;
+    border-radius: 5px;
     box-shadow:
-      0 34px 70px rgba(15, 23, 42, 0.28),
-      0 10px 24px rgba(15, 23, 42, 0.14),
-      0 -12px 35px rgba(255, 255, 255, 0.75);
+      0 26px 50px rgba(15, 23, 42, 0.24),
+      0 8px 18px rgba(15, 23, 42, 0.14);
+    cursor: pointer;
+    transition: border-color .22s, box-shadow .22s, transform .22s;
   }
+  .vr-slot.active .frame-card {
+    border-color: #9ca3af;
+    box-shadow:
+      0 34px 70px rgba(15, 23, 42, 0.3),
+      0 0 0 2px rgba(24, 26, 31, 0.12);
+  }
+  .frame-card:hover {
+    border-color: #181a1f;
+  }
+
   .frame-inner {
     position: relative;
     width: 100%;
@@ -220,16 +258,16 @@
     background: #f8fafc;
     border: 1px solid rgba(15, 23, 42, 0.12);
   }
-  .slide img {
+  .frame-inner img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
     display: block;
-    background: #ffffff;
+    background: #fff;
+    pointer-events: none;
   }
 
-  /* Fallback visual for works without PNG screenshot */
   .fallback {
     width: 100%;
     height: 100%;
@@ -238,343 +276,186 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 36px 42px 86px;
+    padding: 32px 40px 84px;
     background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
     gap: 10px;
   }
   .fallback .fb-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 26px;
-    background: #e2e8f0;
+    width: 54px; height: 54px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 24px; background: #e2e8f0;
   }
-  .fallback .fb-type { font-size: 12.5px; font-weight: 700; color: #2563eb; }
-  .fallback .fb-title { font-size: 20px; font-weight: 700; color: #0f172a; max-width: 480px; line-height: 1.4; }
-  .fallback .fb-sub { font-size: 13px; color: #64748b; }
+  .fallback .fb-type { font-size: 12px; font-weight: 700; color: #2563eb; }
+  .fallback .fb-title { font-size: 19px; font-weight: 700; color: #0f172a; line-height: 1.4; }
+  .fallback .fb-sub { font-size: 12.5px; color: #64748b; }
 
-  /* Award Ribbon Overlay (상 리본 오버레이) */
+  /* Award Ribbon Overlay */
   .ribbon-wrap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 142px;
-    height: 142px;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 6;
+    position: absolute; top: 0; left: 0; width: 136px; height: 136px;
+    overflow: hidden; pointer-events: none; z-index: 6;
   }
   .ribbon {
-    position: absolute;
-    top: 24px;
-    left: -40px;
-    width: 176px;
-    padding: 6px 0;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #fff;
-    transform: rotate(-45deg);
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    position: absolute; top: 22px; left: -38px; width: 170px; padding: 6px 0;
+    text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em;
+    color: #fff; transform: rotate(-45deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   }
   .rb-a1 { background: linear-gradient(135deg, var(--rb1a), var(--rb1b)); }
   .rb-a2 { background: linear-gradient(135deg, var(--rb2a), var(--rb2b)); }
   .rb-a3 { background: linear-gradient(135deg, var(--rb3a), var(--rb3b)); }
   .rb-a4 { background: linear-gradient(135deg, var(--rb4a), var(--rb4b)); }
 
-  /* Top-right badge */
   .top-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 5;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(24, 26, 31, 0.78);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 600;
-    pointer-events: none;
+    position: absolute; top: 10px; right: 10px; z-index: 5;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(24, 26, 31, 0.78); color: #fff;
+    font-size: 11px; font-weight: 600; pointer-events: none;
   }
 
-  /* Bottom Caption Overlay */
   .caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 4;
-    padding: 42px 18px 14px;
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+    padding: 36px 16px 12px;
     background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 60%, rgba(15, 23, 42, 0) 100%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 14px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   }
   .cap-text { min-width: 0; flex: 1; }
   .cap-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-    font-size: 12.5px;
-    color: #cbd5e1;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin-bottom: 3px; font-size: 12px; color: #cbd5e1;
   }
-  .cap-no { font-weight: 800; color: #fff; font-size: 14px; }
+  .cap-no { font-weight: 800; color: #fff; font-size: 13.5px; }
   .cap-who { color: #93c5fd; font-weight: 600; }
   .cap-one {
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.35;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 14.5px; font-weight: 700; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .cta-chip {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #111827;
-    font-size: 12.5px;
-    font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    transition: background .15s, transform .15s;
-    white-space: nowrap;
-  }
-  .slide.active:hover .cta-chip {
-    background: #f1f5f9;
-    transform: translateX(2px);
+    flex: none; padding: 7px 12px; border-radius: 8px;
+    background: #fff; color: #111827; font-size: 12px; font-weight: 800;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   }
 
-  /* Nav arrows */
+  /* Museum Bench Foreground */
+  .vr-bench {
+    position: absolute;
+    left: 50%;
+    bottom: 62px;
+    transform: translateX(-50%);
+    width: min(360px, 52vw);
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.92;
+  }
+
+  /* Nav Arrows */
   .nav-btn {
     position: absolute;
-    top: 47%;
+    top: 46%;
     transform: translateY(-50%);
-    z-index: 20;
-    width: 46px;
-    height: 46px;
+    z-index: 25;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(15, 23, 42, 0.16);
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.92);
     color: #181a1f;
     font-size: 24px;
-    line-height: 1;
     display: grid;
     place-items: center;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-    transition: background .15s, transform .15s;
+    transition: background .15s, color .15s, transform .15s;
   }
-  .nav-btn:hover {
-    background: #181a1f;
-    color: #fff;
-    transform: translateY(-50%) scale(1.06);
-  }
-  .nav-btn.prev { left: max(14px, 2.5vw); }
-  .nav-btn.next { right: max(14px, 2.5vw); }
+  .nav-btn:hover { background: #181a1f; color: #fff; transform: translateY(-50%) scale(1.06); }
+  .nav-btn.prev { left: 16px; }
+  .nav-btn.next { right: 16px; }
 
-  /* Thumbnail strip */
-  .thumbs {
-    max-width: 1360px;
-    width: 100%;
-    margin: 2px auto 0;
-    padding: 8px 24px 10px;
+  /* VR Camera HUD Controls */
+  .vr-hud {
+    position: absolute;
+    right: 18px;
+    bottom: 72px;
+    z-index: 30;
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  }
+  .hud-btn {
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #fff;
+    color: #181a1f;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .hud-btn:hover { background: #f3f4f6; }
+  .hud-btn.on { background: #181a1f; color: #fff; border-color: #181a1f; }
+  .hud-zoom { font-size: 11.5px; font-weight: 700; color: var(--sub); min-width: 42px; text-align: center; }
+
+  /* Bottom Thumbnail Bar */
+  .bottom-bar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+    z-index: 35;
+    flex: none;
+    padding: 6px 18px 8px;
+  }
+  .thumbs {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    gap: 7px;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(15, 23, 42, 0.3) transparent;
   }
   .thumb {
     flex: none;
-    width: 112px;
-    border-radius: 8px;
+    width: 96px;
+    border-radius: 7px;
     overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid transparent;
+    background: #fff;
     cursor: pointer;
-    transition: transform .15s, border-color .15s, opacity .15s;
-    opacity: 0.72;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    opacity: 0.68;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform .15s, opacity .15s, border-color .15s;
   }
   .thumb:hover { opacity: 0.96; transform: translateY(-2px); }
-  .thumb.on {
-    opacity: 1;
-    border-color: #181a1f;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  }
-  .thumb-img {
-    width: 100%;
-    height: 58px;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    background: #fff;
-  }
-  .thumb-fb {
-    width: 100%;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    background: #f1f5f9;
-  }
+  .thumb.on { opacity: 1; border-color: #181a1f; }
+  .thumb-img { width: 100%; height: 46px; object-fit: cover; object-position: top center; display: block; }
+  .thumb-fb { width: 100%; height: 46px; display: grid; place-items: center; font-size: 16px; background: #f1f5f9; }
   .thumb-lbl {
-    padding: 4px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #1f2937;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    white-space: nowrap;
+    padding: 3px 5px; font-size: 10.5px; font-weight: 700; color: #1f2937;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-  .d-a1 { background: #f59e0b; }
-  .d-a2 { background: #3b82f6; }
-  .d-a3 { background: #10b981; }
-  .d-a4 { background: #6366f1; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .d-a1 { background: #f59e0b; } .d-a2 { background: #3b82f6; }
+  .d-a3 { background: #10b981; } .d-a4 { background: #6366f1; }
 
-  .hint {
-    text-align: center;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.88);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-    padding: 0 16px 12px;
-  }
-
-  @media (max-width: 680px) {
-    header { padding: 10px 14px; }
-    .toolbar { padding: 10px 14px 2px; }
-    .slide { width: 86vw; height: 46vh; padding: 8px; }
-    .caption { padding: 32px 12px 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .cap-one { white-space: normal; font-size: 14px; }
-    .nav-btn { width: 38px; height: 38px; font-size: 20px; }
+  @media (max-width: 720px) {
+    .frame-card { left: -170px; top: -120px; width: 340px; height: 240px; padding: 8px; }
+    .wall-panel { left: -240px; top: -210px; width: 480px; height: 420px; }
+    .vr-bench { display: none; }
+    .vr-hud { right: 10px; bottom: 12px; }
   }
 </style>
 </head>
 <body>
-<!-- 모던 아트 갤러리(화이트 월 · 스포트라이트 · 스탠션 로프 · 원목 벤치) 전체 배경 -->
-<div class="gallery-backdrop" aria-hidden="true">
-  <svg class="gallery-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="ceilingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#cfd3da"/>
-        <stop offset="100%" stop-color="#e5e7eb"/>
-      </linearGradient>
-      <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#f3f4f6"/>
-        <stop offset="35%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#eceef2"/>
-      </linearGradient>
-      <radialGradient id="spotGlow" cx="50%" cy="18%" r="52%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="floorConcrete" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#a2a7af"/>
-        <stop offset="35%" stop-color="#7c818a"/>
-        <stop offset="100%" stop-color="#555a63"/>
-      </linearGradient>
-      <linearGradient id="benchTop" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#e2a861"/>
-        <stop offset="50%" stop-color="#d29047"/>
-        <stop offset="100%" stop-color="#bf7c34"/>
-      </linearGradient>
-      <linearGradient id="benchFront" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#c4813a"/>
-        <stop offset="100%" stop-color="#a56422"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Ceiling & Black Track Rail -->
-    <rect x="0" y="0" width="1600" height="118" fill="url(#ceilingGrad)"/>
-    <rect x="0" y="42" width="1600" height="16" fill="#181a1f"/>
-    <rect x="220" y="54" width="90" height="5" fill="#f8fafc" opacity="0.9"/>
-    <rect x="480" y="54" width="90" height="5" fill="#f8fafc" opacity="0.9"/>
-    <rect x="755" y="54" width="90" height="5" fill="#f8fafc" opacity="0.9"/>
-    <rect x="1030" y="54" width="90" height="5" fill="#f8fafc" opacity="0.9"/>
-    <rect x="1290" y="54" width="90" height="5" fill="#f8fafc" opacity="0.9"/>
-
-    <!-- White Gallery Wall -->
-    <rect x="0" y="118" width="1600" height="542" fill="url(#wallGrad)"/>
-
-    <!-- White Track Rail & Spotlights -->
-    <rect x="40" y="128" width="1520" height="8" rx="2" fill="#e5e7eb" stroke="#d1d5db" stroke-width="1"/>
-    <g fill="#f3f4f6" stroke="#cbd5e1" stroke-width="1">
-      <rect x="310" y="134" width="16" height="24" rx="3"/>
-      <rect x="360" y="134" width="16" height="24" rx="3"/>
-      <rect x="765" y="134" width="16" height="24" rx="3"/>
-      <rect x="818" y="134" width="16" height="24" rx="3"/>
-      <rect x="1220" y="134" width="16" height="24" rx="3"/>
-      <rect x="1270" y="134" width="16" height="24" rx="3"/>
-    </g>
-
-    <!-- Spotlight Cones on Wall -->
-    <ellipse cx="345" cy="255" rx="210" ry="110" fill="url(#spotGlow)"/>
-    <ellipse cx="800" cy="245" rx="250" ry="125" fill="url(#spotGlow)"/>
-    <ellipse cx="1255" cy="255" rx="210" ry="110" fill="url(#spotGlow)"/>
-
-    <!-- Baseboard -->
-    <rect x="0" y="652" width="1600" height="8" fill="#d1d5db"/>
-
-    <!-- Polished Concrete Floor -->
-    <rect x="0" y="660" width="1600" height="240" fill="url(#floorConcrete)"/>
-    <ellipse cx="800" cy="705" rx="540" ry="38" fill="#ffffff" opacity="0.16"/>
-
-    <!-- Gallery Stanchion Posts & Draped Barrier Ropes -->
-    <g stroke="#374151" fill="none">
-      <path d="M 75 612 Q 220 636 365 612" stroke="#6b7280" stroke-width="2"/>
-      <path d="M 365 612 Q 510 636 655 612" stroke="#6b7280" stroke-width="2"/>
-      <path d="M 655 612 Q 800 636 945 612" stroke="#6b7280" stroke-width="2"/>
-      <path d="M 945 612 Q 1090 636 1235 612" stroke="#6b7280" stroke-width="2"/>
-      <path d="M 1235 612 Q 1380 636 1525 612" stroke="#6b7280" stroke-width="2"/>
-    </g>
-    <g>
-      <!-- Stanchions -->
-      <g fill="#27272a"><rect x="73" y="606" width="4" height="62"/><ellipse cx="75" cy="669" rx="20" ry="4"/></g>
-      <g fill="#27272a"><rect x="363" y="606" width="4" height="62"/><ellipse cx="365" cy="669" rx="20" ry="4"/></g>
-      <g fill="#27272a"><rect x="653" y="606" width="4" height="62"/><ellipse cx="655" cy="669" rx="20" ry="4"/></g>
-      <g fill="#27272a"><rect x="943" y="606" width="4" height="62"/><ellipse cx="945" cy="669" rx="20" ry="4"/></g>
-      <g fill="#27272a"><rect x="1233" y="606" width="4" height="62"/><ellipse cx="1235" cy="669" rx="20" ry="4"/></g>
-      <g fill="#27272a"><rect x="1523" y="606" width="4" height="62"/><ellipse cx="1525" cy="669" rx="20" ry="4"/></g>
-    </g>
-
-    <!-- Warm Wooden Gallery Bench in Foreground -->
-    <g>
-      <ellipse cx="800" cy="862" rx="340" ry="18" fill="#111827" opacity="0.35"/>
-      <!-- Left dark block leg -->
-      <polygon points="525,796 600,796 600,848 525,848" fill="#181a1f"/>
-      <!-- Right solid wood block leg -->
-      <polygon points="910,796 1110,796 1110,858 910,858" fill="#a86825"/>
-      <!-- Bench top surface (perspective trapezoid) -->
-      <polygon points="510,746 1090,746 1122,776 478,776" fill="url(#benchTop)"/>
-      <!-- Bench front edge -->
-      <rect x="478" y="776" width="644" height="22" fill="url(#benchFront)"/>
-    </g>
-  </svg>
-</div>
-
 <header>
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
-    <h1>AFPK 영 플래너 챌린지 2026 · 3D 갤러리 쇼룸</h1>
-    <div class="sub">제1회 전국 대학생 AI 재무설계 콘테스트 수상작 18편 · 작품을 선택하면 해당 작품의 웹페이지로 바로 이동합니다</div>
+    <h1>AFPK 영 플래너 챌린지 2026 · 3D VR 전시실</h1>
+    <div class="sub">드래그로 패닝 · 휠로 줌인/줌아웃 · 작품 액자 클릭 시 해당 웹페이지로 바로 이동</div>
   </div>
 </header>
 
@@ -583,15 +464,43 @@
   <div class="counter" id="counter"></div>
 </div>
 
-<div class="stage-wrap">
-  <div class="stage" id="stage">
-    <button class="nav-btn prev" id="prevBtn" type="button" aria-label="이전 작품">‹</button>
-    <div class="track" id="track"></div>
-    <button class="nav-btn next" id="nextBtn" type="button" aria-label="다음 작품">›</button>
+<div class="vr-viewport" id="viewport">
+  <!-- Ambient Ceiling Track & Floor -->
+  <svg class="vr-room-bg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="0" y="0" width="1600" height="44" fill="#181a1f"/>
+    <rect x="180" y="34" width="100" height="5" fill="#f8fafc" opacity="0.85"/>
+    <rect x="520" y="34" width="100" height="5" fill="#f8fafc" opacity="0.85"/>
+    <rect x="860" y="34" width="100" height="5" fill="#f8fafc" opacity="0.85"/>
+    <rect x="1200" y="34" width="100" height="5" fill="#f8fafc" opacity="0.85"/>
+    <ellipse cx="800" cy="700" rx="680" ry="60" fill="#ffffff" opacity="0.16"/>
+  </svg>
+
+  <button class="nav-btn prev" id="prevBtn" type="button" aria-label="이전 작품">‹</button>
+  <div class="vr-world" id="world"></div>
+  <button class="nav-btn next" id="nextBtn" type="button" aria-label="다음 작품">›</button>
+
+  <!-- Foreground Wooden Bench -->
+  <svg class="vr-bench" viewBox="0 0 500 120" aria-hidden="true">
+    <ellipse cx="250" cy="108" rx="210" ry="10" fill="#111827" opacity="0.28"/>
+    <rect x="46" y="64" width="52" height="40" fill="#181a1f"/>
+    <rect x="330" y="64" width="124" height="44" fill="#a86825"/>
+    <polygon points="36,28 464,28 486,48 14,48" fill="#dfa25a"/>
+    <rect x="14" y="48" width="472" height="16" fill="#c07c35"/>
+  </svg>
+
+  <!-- VR Camera HUD -->
+  <div class="vr-hud">
+    <button class="hud-btn" id="zoomOutBtn" type="button" title="줌 아웃">－</button>
+    <span class="hud-zoom" id="zoomLbl">100%</span>
+    <button class="hud-btn" id="zoomInBtn" type="button" title="줌 인">＋</button>
+    <button class="hud-btn" id="resetBtn" type="button" title="카메라 정면 초기화">⟲ 정면</button>
+    <button class="hud-btn" id="tourBtn" type="button" title="자동 카메라 투어">🎬 투어</button>
   </div>
+</div>
+
+<div class="bottom-bar">
   <div class="thumbs" id="thumbs"></div>
 </div>
-<div class="hint">← → 키보드 또는 스와이프로 3D 갤러리 탐색 · 가운데 액자 클릭 또는 Enter 키로 작품 웹페이지 바로 이동</div>
 
 <script>
 const ITEMS = [
@@ -839,19 +748,23 @@ let filter = '전체';
 let list = ITEMS.slice();
 let idx = 0;
 
+// 3D VR Camera Rig State (cur = smoothed, tgt = target)
+const RADIUS = 1850;
+const STEP_DEG = 24;
+const curCam = { yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
+const tgtCam = { yaw: 0, pitch: 0, panX: 0, panY: 0, zoom: 1.0 };
+let tourTimer = null;
+let navigating = false;
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
 const webUrl = n => 'view.html?n=' + encodeURIComponent(n);
 
 function goBack() {
-  if (window.history.length > 1) {
-    window.history.back();
-  } else if (document.referrer) {
-    window.location.href = document.referrer;
-  } else {
-    window.location.href = '수상작 18편 별도 제출물 보기.html';
-  }
+  if (window.history.length > 1) window.history.back();
+  else if (document.referrer) window.location.href = document.referrer;
+  else window.location.href = 'view.html?n=126';
 }
 $('#backBtn').addEventListener('click', goBack);
 
@@ -862,9 +775,9 @@ function renderFilters() {
   }).join('');
 }
 
-function buildSlides() {
-  const track = $('#track');
-  track.innerHTML = list.map((w, i) => {
+function buildWorld() {
+  const world = $('#world');
+  world.innerHTML = list.map((w, i) => {
     const rb = RB_CLS[w.award] || 'rb-a4';
     const who = w.team ? `${w.team} (${w.rep})` : w.rep;
     const badgeText = w.has ? (w.type || '별도 제출물') : '보고서만 제출';
@@ -876,24 +789,38 @@ function buildSlides() {
            <div class="fb-title">${esc(w.one || '보고서 원문 및 AI 요약')}</div>
            <div class="fb-sub">YPC2026-${esc(w.n)} · ${esc(w.people)}</div>
          </div>`;
-    return `<article class="slide" data-i="${i}" data-n="${esc(w.n)}">
-      <div class="frame-inner">
-        <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
-        <div class="top-badge">${esc(badgeText)}${w.imgCount > 1 ? ` · 화면 ${w.imgCount}장` : ''}</div>
-        ${media}
-        <div class="caption">
-          <div class="cap-text">
-            <div class="cap-meta">
-              <span class="cap-no">YPC2026-${esc(w.n)}</span>
-              <span class="cap-who">${esc(who)}</span>
-              ${w.cat ? `<span>· ${esc(w.cat)}</span>` : ''}
-            </div>
-            <div class="cap-one">${esc(w.one || '보고서 요약 및 원문 확인')}</div>
-          </div>
-          <span class="cta-chip">웹페이지 열기 →</span>
+
+    const angle = i * STEP_DEG;
+    return `<div class="vr-slot" data-i="${i}" data-n="${esc(w.n)}" style="transform: rotateY(${angle}deg) translateZ(-${RADIUS}px)">
+      <div class="wall-panel">
+        <div class="wall-rail"></div>
+        <div class="wall-spot s1"></div>
+        <div class="wall-spot s2"></div>
+        <div class="rope-bar">
+          <div class="rope-cord"></div>
+          <div class="rope-post p1"></div>
+          <div class="rope-post p2"></div>
+          <div class="rope-post p3"></div>
         </div>
       </div>
-    </article>`;
+      <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}">
+        <div class="frame-inner">
+          <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
+          <div class="top-badge">${esc(badgeText)}${w.imgCount > 1 ? ` · 화면 ${w.imgCount}장` : ''}</div>
+          ${media}
+          <div class="caption">
+            <div class="cap-text">
+              <div class="cap-meta">
+                <span class="cap-no">YPC2026-${esc(w.n)}</span>
+                <span class="cap-who">${esc(who)}</span>
+              </div>
+              <div class="cap-one">${esc(w.one || '보고서 요약 및 원문 확인')}</div>
+            </div>
+            <span class="cta-chip">웹페이지 열기 →</span>
+          </div>
+        </div>
+      </article>
+    </div>`;
   }).join('');
 
   $('#thumbs').innerHTML = list.map((w, i) => {
@@ -907,35 +834,28 @@ function buildSlides() {
     </div>`;
   }).join('');
 
-  layout();
+  focusIndex(0, false);
 }
 
-function layout() {
-  const slides = document.querySelectorAll('.slide');
-  const n = list.length;
-  slides.forEach((el, i) => {
-    const d = i - idx;
-    const abs = Math.abs(d);
-    el.classList.toggle('active', d === 0);
-    if (abs > 3) {
-      el.style.opacity = '0';
-      el.style.pointerEvents = 'none';
-      el.style.transform = `translate(-50%, -50%) translateX(${d * 52}%) translateZ(-360px) rotateY(${d > 0 ? -36 : 36}deg) scale(0.65)`;
-      el.style.zIndex = '0';
-      return;
-    }
-    const tx = d * 68;
-    const tz = d === 0 ? 40 : -abs * 150;
-    const ry = d === 0 ? 0 : (d > 0 ? -Math.min(34, abs * 18) : Math.min(34, abs * 18));
-    const sc = d === 0 ? 1 : Math.max(0.7, 1 - abs * 0.12);
-    const op = d === 0 ? 1 : Math.max(0.35, 1 - abs * 0.28);
-    el.style.transform = `translate(-50%, -50%) translateX(${tx}%) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
-    el.style.opacity = String(op);
-    el.style.filter = d === 0 ? 'none' : `brightness(${Math.max(0.76, 1 - abs * 0.1)})`;
-    el.style.zIndex = String(10 - abs);
-    el.style.pointerEvents = 'auto';
-  });
+function focusIndex(nextIdx, cinematic = true) {
+  if (!list.length) return;
+  idx = (nextIdx + list.length) % list.length;
 
+  tgtCam.yaw = -idx * STEP_DEG;
+  tgtCam.pitch = 0;
+  tgtCam.panX = 0;
+  tgtCam.panY = 0;
+
+  if (cinematic) {
+    // Brief dolly-out while panning, then zoom back in
+    const savedZoom = Math.max(0.92, Math.min(1.15, tgtCam.zoom));
+    tgtCam.zoom = 0.78;
+    setTimeout(() => { if (!navigating) tgtCam.zoom = savedZoom; }, 240);
+  }
+
+  document.querySelectorAll('.vr-slot').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
   document.querySelectorAll('.thumb').forEach((t, i) => {
     t.classList.toggle('on', i === idx);
     if (i === idx) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -943,68 +863,143 @@ function layout() {
 
   const cur = list[idx];
   $('#counter').innerHTML = cur
-    ? `<b>${idx + 1}</b> / ${n} · YPC2026-${esc(cur.n)} (${esc(cur.award)})`
+    ? `<b>${idx + 1}</b> / ${list.length} · YPC2026-${esc(cur.n)} (${esc(cur.award)})`
     : '0 / 0';
 }
 
-function go(nextIdx) {
-  if (!list.length) return;
-  idx = (nextIdx + list.length) % list.length;
-  layout();
-}
-
 function openSelected(n) {
-  window.location.href = webUrl(n);
+  if (navigating) return;
+  navigating = true;
+  // Cinematic zoom-in dive before navigating
+  tgtCam.zoom = 1.65;
+  tgtCam.panX = 0;
+  tgtCam.panY = 0;
+  tgtCam.pitch = 0;
+  setTimeout(() => { window.location.href = webUrl(n); }, 280);
 }
 
+// 60fps VR Camera Animation Loop
+const worldEl = $('#world');
+const zoomLbl = $('#zoomLbl');
+function tick() {
+  const ease = 0.11;
+  curCam.yaw += (tgtCam.yaw - curCam.yaw) * ease;
+  curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
+  curCam.panX += (tgtCam.panX - curCam.panX) * ease;
+  curCam.panY += (tgtCam.panY - curCam.panY) * ease;
+  curCam.zoom += (tgtCam.zoom - curCam.zoom) * ease;
+
+  const camZ = RADIUS + (curCam.zoom - 1.0) * 780;
+  worldEl.style.transform =
+    `translate3d(${curCam.panX.toFixed(1)}px, ${curCam.panY.toFixed(1)}px, ${camZ.toFixed(1)}px) ` +
+    `rotateX(${curCam.pitch.toFixed(2)}deg) rotateY(${curCam.yaw.toFixed(2)}deg)`;
+
+  // Hide slots far behind camera for clean rendering
+  document.querySelectorAll('.vr-slot').forEach((el, i) => {
+    const rel = Math.abs(((i * STEP_DEG + curCam.yaw + 540) % 360) - 180);
+    el.style.opacity = rel > 82 ? '0' : (rel > 55 ? String(Math.max(0, 1 - (rel - 55) / 27)) : '1');
+    el.style.pointerEvents = rel > 75 ? 'none' : 'auto';
+  });
+
+  zoomLbl.textContent = Math.round(curCam.zoom * 100) + '%';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// Drag-to-Pan VR Camera
+const vp = $('#viewport');
+let drag = null;
+let moved = 0;
+vp.addEventListener('pointerdown', e => {
+  if (e.target.closest('.nav-btn, .vr-hud')) return;
+  stopTour();
+  drag = { x: e.clientX, y: e.clientY, yaw: tgtCam.yaw, pitch: tgtCam.pitch, panX: tgtCam.panX, panY: tgtCam.panY };
+  moved = 0;
+  vp.classList.add('dragging');
+});
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  const dy = e.clientY - drag.y;
+  moved = Math.max(moved, Math.hypot(dx, dy));
+  tgtCam.yaw = drag.yaw + dx * 0.09;
+  tgtCam.pitch = Math.max(-14, Math.min(14, drag.pitch - dy * 0.05));
+  tgtCam.panX = Math.max(-240, Math.min(240, drag.panX + dx * 0.25));
+  tgtCam.panY = Math.max(-110, Math.min(110, drag.panY + dy * 0.2));
+});
+window.addEventListener('pointerup', () => {
+  drag = null;
+  vp.classList.remove('dragging');
+});
+
+// Wheel Zoom In / Zoom Out
+vp.addEventListener('wheel', e => {
+  e.preventDefault();
+  stopTour();
+  tgtCam.zoom = Math.max(0.55, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0012));
+}, { passive: false });
+
+// Click Artwork Card
+worldEl.addEventListener('click', e => {
+  if (moved > 6) return;
+  const card = e.target.closest('.frame-card');
+  if (!card) return;
+  stopTour();
+  const i = +card.dataset.i;
+  if (e.target.closest('.cta-chip') || i === idx) {
+    openSelected(card.dataset.n);
+  } else {
+    focusIndex(i, true);
+  }
+});
+
+// Filters & Controls
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b) return;
+  stopTour();
   filter = b.dataset.a;
   list = filter === '전체' ? ITEMS.slice() : ITEMS.filter(x => x.award === filter);
   idx = 0;
   renderFilters();
-  buildSlides();
-});
-
-$('#track').addEventListener('click', e => {
-  const slide = e.target.closest('.slide');
-  if (!slide) return;
-  const i = +slide.dataset.i;
-  if (e.target.closest('.cta-chip') || i === idx) {
-    openSelected(slide.dataset.n);
-  } else {
-    go(i);
-  }
+  buildWorld();
 });
 
 $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
-  go(+t.dataset.i);
+  stopTour();
+  focusIndex(+t.dataset.i, true);
 });
 
-$('#prevBtn').addEventListener('click', () => go(idx - 1));
-$('#nextBtn').addEventListener('click', () => go(idx + 1));
+$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, true); });
+$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, true); });
+
+$('#zoomInBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
+$('#zoomOutBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
+$('#resetBtn').addEventListener('click', () => { stopTour(); tgtCam.zoom = 1.0; focusIndex(idx, false); });
+
+function stopTour() {
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+  $('#tourBtn').classList.remove('on');
+}
+$('#tourBtn').addEventListener('click', () => {
+  if (tourTimer) { stopTour(); return; }
+  $('#tourBtn').classList.add('on');
+  tourTimer = setInterval(() => focusIndex(idx + 1, true), 3400);
+});
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === 'ArrowLeft') { go(idx - 1); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { go(idx + 1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, true); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, true); e.preventDefault(); }
+  else if (e.key === '+' || e.key === '=') { tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.15); }
+  else if (e.key === '-') { tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.15); }
   else if (e.key === 'Enter' && list[idx]) { openSelected(list[idx].n); }
 });
 
-let touchX = null;
-$('#stage').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-$('#stage').addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  touchX = null;
-  if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-}, { passive: true });
-
 renderFilters();
-buildSlides();
+buildWorld();
 </script>
 </body>
 </html>
