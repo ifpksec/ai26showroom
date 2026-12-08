@@ -494,92 +494,28 @@ function unlock() {
 $('#pinBtn').addEventListener('click', unlock);
 $('#pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
 
-const TOKEN_KEY = 'ai26_gh_token';
+const WORKER_URL = 'https://ai26showroom-upload.ifpksec.workers.dev';
 
 async function commitToRepo(n, photoItem) {
-  let token = localStorage.getItem(TOKEN_KEY) || '';
-  if (!token) {
-    token = (window.prompt('레포 자동 커밋용 GitHub Token을 입력하세요 (최초 1회 브라우저 저장):') || '').trim();
-    if (!token) {
-      $('#statusMsg').textContent = `YPC2026-${n} 브라우저 미리보기 저장됨`;
-      return;
-    }
-    localStorage.setItem(TOKEN_KEY, token);
-  }
-
   $('#statusMsg').textContent = `YPC2026-${n} 레포 커밋 중...`;
-  const base = 'https://api.github.com/repos/ifpksec/ai26showroom';
-  const hdr = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
-
   try {
-    const refRes = await fetch(`${base}/git/ref/heads/main`, { headers: hdr });
-    if (refRes.status === 401 || refRes.status === 403) {
-      localStorage.removeItem(TOKEN_KEY);
-      throw new Error('토큰 권한 오류 (다시 시도하세요)');
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(photoItem
+        ? { pass: PASS, n, base64: photoItem.base64 }
+        : { pass: PASS, n, action: 'delete' })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
     }
-    if (!refRes.ok) throw new Error('HEAD 조회 실패: ' + refRes.status);
-    const headSha = (await refRes.json()).object.sha;
-
-    const commitRes = await fetch(`${base}/git/commits/${headSha}`, { headers: hdr });
-    const baseTreeSha = (await commitRes.json()).tree.sha;
-
-    const treeItems = [];
-    const outJson = {};
-    ITEMS.forEach(w => { outJson[w.n] = photos[w.n] || ''; });
-
-    if (photoItem) {
-      const bRes = await fetch(`${base}/git/blobs`, {
-        method: 'POST',
-        headers: hdr,
-        body: JSON.stringify({ content: photoItem.base64, encoding: 'base64' })
-      });
-      if (!bRes.ok) throw new Error('사진 업로드 실패');
-      const bData = await bRes.json();
-      treeItems.push({ path: photoItem.path, mode: '100644', type: 'blob', sha: bData.sha });
-      outJson[n] = photoItem.path;
-    } else {
-      outJson[n] = '';
-    }
-
-    const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(outJson, null, 2) + '\n')));
-    const jBlobRes = await fetch(`${base}/git/blobs`, {
-      method: 'POST',
-      headers: hdr,
-      body: JSON.stringify({ content: jsonB64, encoding: 'base64' })
-    });
-    if (!jBlobRes.ok) throw new Error('team_photos.json 생성 실패');
-    const jBlob = await jBlobRes.json();
-    treeItems.push({ path: 'team_photos.json', mode: '100644', type: 'blob', sha: jBlob.sha });
-
-    const treeRes = await fetch(`${base}/git/trees`, {
-      method: 'POST',
-      headers: hdr,
-      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems })
-    });
-    const treeData = await treeRes.json();
-
-    const newCommitRes = await fetch(`${base}/git/commits`, {
-      method: 'POST',
-      headers: hdr,
-      body: JSON.stringify({
-        message: photoItem ? `Update team photo for YPC2026-${n}` : `Remove team photo for YPC2026-${n}`,
-        tree: treeData.sha,
-        parents: [headSha]
-      })
-    });
-    const newCommit = await newCommitRes.json();
-
-    const updRes = await fetch(`${base}/git/refs/heads/main`, {
-      method: 'PATCH',
-      headers: hdr,
-      body: JSON.stringify({ sha: newCommit.sha })
-    });
-    if (!updRes.ok) throw new Error('브랜치 반영 실패');
-
-    photos[n] = outJson[n];
+    photos = data.photos || photos;
     saveLocal();
     renderGrid();
-    $('#statusMsg').textContent = `✅ YPC2026-${n} 커밋·푸시 완료`;
+    $('#statusMsg').textContent = photoItem
+      ? `✅ YPC2026-${n} 사진·JSON 커밋 완료`
+      : `✅ YPC2026-${n} 삭제·JSON 커밋 완료`;
   } catch (err) {
     $('#statusMsg').textContent = '오류: ' + err.message;
   }
