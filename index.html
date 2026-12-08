@@ -138,7 +138,7 @@
     white-space: nowrap;
   }
 
-  /* 3D VR Vast Dark Exhibition Viewport (GPU HW Accelerated) */
+  /* 3D VR Vast Dark Exhibition Viewport */
   .vr-viewport {
     flex: 1;
     min-width: 0;
@@ -148,8 +148,6 @@
     perspective: 950px;
     perspective-origin: 50% 48%;
     cursor: grab;
-    contain: layout style size;
-    transform: translateZ(0);
     background:
       radial-gradient(ellipse 65% 45% at 50% 42%, #121722 0%, #06080d 58%, #020305 100%);
   }
@@ -162,7 +160,6 @@
     width: 0;
     height: 0;
     transform-style: preserve-3d;
-    backface-visibility: hidden;
     will-change: transform;
     z-index: 2;
   }
@@ -1132,14 +1129,7 @@ function openSelected(n) {
   if (navigating) return;
   navigating = true;
   camAnim = null;
-  tgtCam.zoom = 1.65;
-  tgtCam.panX = 0;
-  tgtCam.panY = 0;
-  tgtCam.pitch = 0;
-  setTimeout(() => {
-    navigating = false;
-    window.location.href = webUrl(n);
-  }, 1050);
+  window.location.href = webUrl(n);
 }
 
 async function loadTeamPhotos() {
