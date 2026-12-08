@@ -1010,7 +1010,7 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 function normAngle(deg) {
-  return ((deg + 540) % 360) - 180;
+  return ((((deg + 180) % 360) + 360) % 360) - 180;
 }
 function lerpAngle(a, b, t) {
   return a + normAngle(b - a) * t;
@@ -1231,13 +1231,14 @@ function tick(now) {
       curCam.y = lerp(from.y, to.y, u) + bobY;
       curCam.z = lerp(from.z, to.z, travel);
 
-      // 시선이 먼저 타겟 작품 쪽으로 돌아가고, 이동 중 매 프레임 타겟 작품 방향으로 반복 보정
+      // 시선이 먼저 타겟 작품 쪽으로 돌아가고, 이동 중 매 프레임 최단 각도로 연속 보정 (360도 회전 방지)
       const dxArt = targetArt.x - curCam.x;
       const dzArt = targetArt.z - curCam.z;
       const aimYaw = normAngle(Math.atan2(dxArt, -dzArt) * 180 / Math.PI);
-      const settleT = raw > 0.72 ? smootherstep((raw - 0.72) / 0.28) : 0;
+      const settleT = raw > 0.65 ? smootherstep((raw - 0.65) / 0.35) : 0;
       const desiredYaw = lerpAngle(aimYaw, to.yaw, settleT);
-      curCam.yaw = lerpAngle(from.yaw, desiredYaw, turnT);
+      const yawStep = 1 - Math.exp(-8.5 * dt);
+      curCam.yaw = raw > 0.96 ? lerpAngle(curCam.yaw, to.yaw, (raw - 0.96) / 0.04) : curCam.yaw + normAngle(desiredYaw - curCam.yaw) * yawStep;
 
       curCam.pitch = lerp(from.pitch, 0, u) - walkEnv * 2.0 + Math.sin(stride) * 0.55 * walkEnv;
       curCam.panX = lerp(from.panX, 0, turnT);
