@@ -336,14 +336,14 @@
   .work-plaque {
     position: absolute;
     left: -4px;
-    top: -48px;
+    top: -54px;
     z-index: 8;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    max-width: 440px;
-    padding: 6px 12px;
-    border-radius: 6px;
+    max-width: 460px;
+    padding: 5px 12px 5px 6px;
+    border-radius: 999px;
     background: rgba(12, 16, 24, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.24);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
@@ -352,6 +352,15 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .pq-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex: none;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: #1e293b;
   }
   .work-plaque .pq-no {
     font-size: 12px;
@@ -723,6 +732,21 @@ const RB_CLS = { '최우수상': 'rb-a1', '우수상': 'rb-a2', '장려상': 'rb
 const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
 
+function teamAvatarUrl(w) {
+  const count = String(w.people || '').split(',').filter(Boolean).length || 1;
+  const bgMap = { '최우수상': '%2392400e', '우수상': '%231e40af', '장려상': '%23065f46', '입선': '%233730a3' };
+  const bg = bgMap[w.award] || '%23334155';
+  let figures = '';
+  if (count === 1) {
+    figures = "<circle cx='32' cy='23' r='9' fill='%23f8fafc'/><path d='M16 52c0-9 7-15 16-15s16 6 16 15' fill='%23f8fafc'/>";
+  } else if (count === 2) {
+    figures = "<circle cx='23' cy='24' r='7.5' fill='%23cbd5e1'/><path d='M11 52c0-7.5 5-12 12-12s12 4.5 12 12' fill='%23cbd5e1'/><circle cx='41' cy='24' r='7.5' fill='%23f8fafc'/><path d='M29 52c0-7.5 5-12 12-12s12 4.5 12 12' fill='%23f8fafc'/>";
+  } else {
+    figures = "<circle cx='18' cy='26' r='6.5' fill='%23cbd5e1'/><path d='M8 52c0-6.5 4-10.5 10-10.5s10 4 10 10.5' fill='%23cbd5e1'/><circle cx='46' cy='26' r='6.5' fill='%23cbd5e1'/><path d='M36 52c0-6.5 4-10.5 10-10.5s10 4 10 10.5' fill='%23cbd5e1'/><circle cx='32' cy='22' r='7.5' fill='%23ffffff'/><path d='M20 52c0-7.5 5-12 12-12s12 4.5 12 12' fill='%23ffffff'/>";
+  }
+  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='${bg}'/%3E${figures}%3C/svg%3E`;
+}
+
 function generatePathThenArtworks(count) {
   // Step 1: Entrance gate at (0, 480); Path starts 10 steps inside at (0, -720)
   const gate = { vx: 0, vz: 480 };
@@ -868,6 +892,7 @@ function buildWorld() {
       <div class="hang-wire w2"></div>
       <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
         <div class="work-plaque">
+          <img class="pq-avatar" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
           <span class="pq-aw ${rb}">${esc(w.award)}</span>
           <span class="pq-no">YPC2026-${esc(w.n)}</span>
           <span class="pq-who">${esc(who)}</span>
