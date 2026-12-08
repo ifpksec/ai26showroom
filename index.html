@@ -340,6 +340,12 @@
   .frame-face.back {
     transform: rotateY(180deg);
   }
+  .vr-slot:not(.viewing-back) .frame-face.back {
+    pointer-events: none;
+  }
+  .vr-slot.viewing-back .frame-face.front {
+    pointer-events: none;
+  }
   @keyframes skyFloat {
     0% { transform: translate3d(0, 0px, 0); }
     100% { transform: translate3d(0, -6px, 0); }
@@ -460,6 +466,7 @@
     flex: none; padding: 7px 12px; border-radius: 8px;
     background: #fff; color: #111827; font-size: 12px; font-weight: 800;
     white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    text-decoration: none; position: relative; z-index: 10;
   }
 
   /* Nav Arrows */
@@ -941,7 +948,7 @@ function buildWorld() {
               </div>
               <div class="cap-one"><img class="team-title-icon" data-team-n="${esc(w.n)}" src="${teamAvatarUrl(w)}" alt=""><span class="cap-one-text">${esc(w.one || '보고서 요약 및 원문 확인')}</span></div>
             </div>
-            <span class="cta-chip">웹페이지 열기 →</span>
+            <a class="cta-chip" href="${webUrl(w.n)}">웹페이지 열기 →</a>
           </div>
         </div>
     `;
@@ -1010,12 +1017,12 @@ function focusIndex(nextIdx, mode = 'walk') {
   const byaw = normAngle(-s.wallRot + 180);
 
   // Pick near side (front vs back) so camera never walks past the artwork and turns back
-  let endX = fx, endZ = fz, endYaw = fyaw;
+  let endX = fx, endZ = fz, endYaw = fyaw, viewingBack = false;
   if (mode !== 'intro' && mode !== 'instant') {
     const df = Math.hypot(fx - curCam.x, fz - curCam.z);
     const db = Math.hypot(bx - curCam.x, bz - curCam.z);
     if (db < df) {
-      endX = bx; endZ = bz; endYaw = byaw;
+      endX = bx; endZ = bz; endYaw = byaw; viewingBack = true;
     }
   }
   const endY = s.y;
@@ -1103,6 +1110,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   document.querySelectorAll('.vr-slot').forEach((el, i) => {
     el.classList.toggle('active', i === idx);
     el.classList.toggle('team-zoomed', i === idx);
+    el.classList.toggle('viewing-back', i === idx && viewingBack);
   });
   const activeSlot = document.querySelector(`.vr-slot[data-i="${idx}"]`);
   if (activeSlot) {
@@ -1266,7 +1274,7 @@ const vp = $('#viewport');
 let drag = null;
 let moved = 0;
 vp.addEventListener('pointerdown', e => {
-  if (e.target.closest('.nav-btn')) return;
+  if (e.target.closest('.nav-btn, .cta-chip')) return;
   camAnim = null;
   drag = { x: e.clientX, y: e.clientY, yaw: tgtCam.yaw, pitch: tgtCam.pitch, panX: tgtCam.panX, panY: tgtCam.panY };
   moved = 0;
@@ -1294,13 +1302,20 @@ vp.addEventListener('wheel', e => {
   tgtCam.zoom = Math.max(0.50, Math.min(1.85, tgtCam.zoom - e.deltaY * 0.0006));
 }, { passive: false });
 
-// Click Artwork Card
+// Click Artwork Card or 웹페이지 열기 button
 worldEl.addEventListener('click', e => {
-  if (moved > 6) return;
+  const cta = e.target.closest('.cta-chip');
+  if (cta) {
+    e.preventDefault();
+    const card = cta.closest('.frame-card');
+    if (card) openSelected(card.dataset.n);
+    return;
+  }
+  if (moved > 8) return;
   const card = e.target.closest('.frame-card');
   if (!card) return;
   const i = +card.dataset.i;
-  if (e.target.closest('.cta-chip') || i === idx) {
+  if (i === idx) {
     openSelected(card.dataset.n);
   } else {
     focusIndex(i, 'walk');
