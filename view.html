@@ -119,8 +119,7 @@
 <div class="topbar">
   <button type="button" class="btn gold" id="backBtn">← 돌아가기</button>
   <div class="meta" id="meta"></div>
-  <a class="btn" id="extUrl" target="_blank" rel="noopener" style="display:none">▶ 배포 앱 열기</a>
-  <a class="btn" id="attachBtn">📋 첨부·보고서</a>
+  <a class="btn" id="extUrl" target="_blank" rel="noopener" style="display:none">↗ 외부링크</a>
   <a class="btn" id="newWin" target="_blank" rel="noopener" style="display:none">↗ 새 창</a>
 </div>
 <div class="stage" id="stage"></div>
@@ -153,8 +152,6 @@ if (!w) {
     `<span class="no">YPC2026-${esc(w.n)}</span>` +
     `<span class="who">${esc(who)}</span>` +
     `<span class="one">· ${esc(w.one || '보고서 요약 및 원문')}</span>`;
-
-  document.getElementById('attachBtn').href = '수상작 18편 별도 제출물 보기.html?n=' + encodeURIComponent(w.n);
 
   if (w.urls && w.urls.length) {
     const ext = document.getElementById('extUrl');
