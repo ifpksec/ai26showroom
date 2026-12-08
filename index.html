@@ -192,26 +192,34 @@
   }
   .gate-header {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: -66px;
-    display: flex;
+    left: 50%;
+    top: 18%;
+    transform: translateX(-50%) translateZ(4px);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(8, 12, 20, 0.84);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(251, 191, 36, 0.2);
     text-align: center;
+    z-index: 6;
+    transition: opacity 0.6s ease;
   }
+  .entrance-gate.open .gate-header { opacity: 0; }
   .gate-sub {
     font-size: 16px;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #f8fafc;
-    text-shadow: 0 2px 14px rgba(251, 191, 36, 0.35);
+    letter-spacing: 0.04em;
+    color: #fef3c7;
+    text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35);
     white-space: nowrap;
   }
   .door-label {
     position: absolute;
-    top: 38%;
+    top: 46%;
     font-size: 46px;
     font-weight: 800;
     letter-spacing: 0.12em;
