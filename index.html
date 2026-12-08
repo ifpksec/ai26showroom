@@ -870,7 +870,9 @@ function buildWorld() {
 
   world.innerHTML = `${gateHtml}${slotsHtml}`;
 
-  $('#thumbs').innerHTML = slots.map(s => {
+  // Left navigation always ordered from 최우수상 -> 우수상 -> 장려상 -> 입선 (ITEMS order)
+  const navSlots = slots.slice().sort((a, b) => ITEMS.indexOf(a.w) - ITEMS.indexOf(b.w));
+  $('#thumbs').innerHTML = navSlots.map(s => {
     const { w, i } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
     const thumbMedia = w.img
@@ -975,9 +977,10 @@ function focusIndex(nextIdx, mode = 'walk') {
   }
 
   document.querySelectorAll('.vr-slot').forEach((el, i) => el.classList.toggle('active', i === idx));
-  document.querySelectorAll('.thumb').forEach((t, i) => {
-    t.classList.toggle('on', i === idx);
-    if (i === idx) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.querySelectorAll('.thumb').forEach(t => {
+    const active = +t.dataset.i === idx;
+    t.classList.toggle('on', active);
+    if (active) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   $('#counter').innerHTML =
