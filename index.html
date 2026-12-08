@@ -174,29 +174,108 @@
     z-index: 2;
   }
 
-  /* Virtual Corridor Path in Dark Space */
-  .virtual-corridor {
+  /* 3D Exhibition Entrance Double Doors */
+  .entrance-gate {
     position: absolute;
-    left: -170px;
-    top: -4800px;
-    width: 340px;
-    height: 9600px;
-    background:
-      linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.04) 20%, rgba(255,255,255,0.04) 80%, rgba(255,255,255,0) 100%);
-    border-left: 1px dashed rgba(148, 163, 184, 0.2);
-    border-right: 1px dashed rgba(148, 163, 184, 0.2);
-    transform: translate3d(0, 270px, -4200px) rotateX(90deg);
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
     pointer-events: none;
+    z-index: 15;
+    transition: opacity 0.8s ease;
   }
-  .virtual-corridor::after {
+  .gate-frame {
+    position: absolute;
+    left: -360px;
+    top: -320px;
+    width: 720px;
+    height: 640px;
+    border: 14px solid #1e2430;
+    border-bottom: 0;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(255, 255, 255, 0.06);
+    transform-style: preserve-3d;
+  }
+  .gate-header {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -46px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    color: rgba(248, 250, 252, 0.8);
+    text-transform: uppercase;
+  }
+  .door-leaf {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background:
+      linear-gradient(135deg, rgba(30, 38, 52, 0.97) 0%, rgba(12, 16, 24, 0.99) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    backface-visibility: visible;
+  }
+  .door-leaf::after {
     content: "";
     position: absolute;
-    left: 50%;
+    top: 46%;
+    width: 6px;
+    height: 54px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fde68a, #b45309);
+  }
+  .door-left {
+    left: 0;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+  }
+  .door-left::after { right: 16px; }
+  .door-right {
+    right: 0;
+    transform-origin: right center;
+    transform: rotateY(0deg);
+  }
+  .door-right::after { left: 16px; }
+  .entrance-gate.open .door-left { transform: rotateY(-102deg); }
+  .entrance-gate.open .door-right { transform: rotateY(102deg); }
+
+  /* 3D Glowing Path Segments connecting artworks */
+  .path-seg {
+    position: absolute;
+    left: 0;
     top: 0;
-    bottom: 0;
-    width: 2px;
-    transform: translateX(-50%);
-    background: repeating-linear-gradient(0deg, rgba(148,163,184,0.28) 0px, rgba(148,163,184,0.28) 28px, transparent 28px, transparent 56px);
+    height: 110px;
+    transform-origin: 0 50%;
+    background: linear-gradient(180deg, transparent 0%, rgba(148, 163, 184, 0.08) 20%, rgba(148, 163, 184, 0.16) 50%, rgba(148, 163, 184, 0.08) 80%, transparent 100%);
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    pointer-events: none;
+  }
+  .path-seg::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(90deg, rgba(226, 232, 240, 0.65) 0px, rgba(226, 232, 240, 0.65) 22px, transparent 22px, transparent 48px);
+  }
+  .path-node {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(226, 232, 240, 0.5);
+    background: rgba(248, 250, 252, 0.14);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
   }
 
   /* Suspended Artwork Slot */
@@ -733,6 +812,41 @@ function buildWorld() {
   slots = list.map((w, i) => ({ w, i, ...coords[i] }));
 
   const world = $('#world');
+
+  // Build 3D floor path segments connecting viewing positions in order
+  const viewPts = slots.map(s => {
+    const rad = s.wallRot * Math.PI / 180;
+    return {
+      vx: s.x + VIEW_DIST * Math.sin(rad),
+      vz: s.z + VIEW_DIST * Math.cos(rad)
+    };
+  });
+  const firstPt = viewPts[0] || { vx: 0, vz: -300 };
+  const gateZ = firstPt.vz + 780;
+  const gateX = firstPt.vx;
+
+  let pathHtml = '';
+  const allPts = [{ vx: gateX, vz: gateZ }, ...viewPts];
+  for (let i = 0; i < allPts.length - 1; i++) {
+    const a = allPts[i], b = allPts[i + 1];
+    const dx = b.vx - a.vx;
+    const dz = b.vz - a.vz;
+    const len = Math.hypot(dx, dz);
+    const angleDeg = Math.atan2(dz, dx) * 180 / Math.PI;
+    pathHtml += `<div class="path-seg" style="width:${len.toFixed(1)}px;transform:translate3d(${a.vx.toFixed(1)}px, 250px, ${a.vz.toFixed(1)}px) rotateX(90deg) rotateZ(${angleDeg.toFixed(2)}deg) translateY(-55px)"></div>`;
+    pathHtml += `<div class="path-node" style="transform:translate3d(${b.vx.toFixed(1)}px, 250px, ${b.vz.toFixed(1)}px) rotateX(90deg)"></div>`;
+  }
+
+  const gateHtml = `
+    <div class="entrance-gate" id="entranceGate" style="transform:translate3d(${gateX.toFixed(1)}px, 0px, ${gateZ.toFixed(1)}px)">
+      <div class="gate-frame">
+        <div class="gate-header">AFPK 2026 · EXHIBITION HALL</div>
+        <div class="door-leaf door-left"></div>
+        <div class="door-leaf door-right"></div>
+      </div>
+    </div>
+  `;
+
   const slotsHtml = slots.map(s => {
     const { w, i, x, y, z, wallRot } = s;
     const rb = RB_CLS[w.award] || 'rb-a4';
@@ -776,7 +890,7 @@ function buildWorld() {
     </div>`;
   }).join('');
 
-  world.innerHTML = `<div class="virtual-corridor"></div>${slotsHtml}`;
+  world.innerHTML = `${pathHtml}${gateHtml}${slotsHtml}`;
 
   $('#thumbs').innerHTML = slots.map(s => {
     const { w, i, side } = s;
@@ -827,30 +941,45 @@ function focusIndex(nextIdx, mode = 'walk') {
   tgtCam.zoom = REST_ZOOM;
 
   if (mode === 'intro') {
-    // 줌인으로 시작: 복도 입구에서 첫 작품 앞으로 줌인
-    curCam.x = 0;
+    // 전시실 입구 문이 열리면서 안으로 걸어 들어가 첫 작품 앞으로 줌인
+    const gateZ = endZ + 780;
+    curCam.x = endX;
     curCam.y = 0;
-    curCam.z = endZ + 420;
-    curCam.yaw = -22;
+    curCam.z = gateZ + 380;
+    curCam.yaw = 0;
     curCam.pitch = 0;
     curCam.panX = 0;
     curCam.panY = 0;
-    curCam.zoom = CORRIDOR_ZOOM;
+    curCam.zoom = 0.72;
+    const gateEl = document.getElementById('entranceGate');
+    if (gateEl) {
+      gateEl.classList.remove('open');
+      setTimeout(() => gateEl.classList.add('open'), 160);
+      setTimeout(() => { gateEl.style.opacity = '0'; }, 1450);
+    }
     camAnim = {
       type: 'intro',
-      startTime: performance.now(),
-      dur: 950,
+      startTime: performance.now() + 260,
+      dur: 1550,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
-    // 연속 곡선 무빙: 정지 없이 부드럽게 줌아웃 -> 복도 이동 -> 줌인
-    const distZ = Math.abs(endZ - curCam.z) + Math.abs(endX - curCam.x) * 0.5;
-    const dur = Math.min(1850, Math.max(1250, 1050 + distZ * 0.14));
+    // Path를 따라 이동하는 카메라: 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
+    const dx = endX - curCam.x;
+    const dz = endZ - curCam.z;
+    const dist = Math.hypot(dx, dz);
+    const dur = Math.min(2000, Math.max(1300, 1000 + dist * 0.16));
+    // Path direction yaw (looking toward target along floor path)
+    let pathYaw = -Math.atan2(dx, -dz) * 180 / Math.PI;
+    // Keep yaw within [-110, 110] so camera doesn't spin backwards awkwardly
+    if (pathYaw > 110) pathYaw = 110;
+    if (pathYaw < -110) pathYaw = -110;
     camAnim = {
       type: 'walk',
       startTime: performance.now(),
       dur,
+      pathYaw,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
@@ -893,8 +1022,8 @@ const zoomLbl = $('#zoomLbl');
 const PERSPECTIVE = 950;
 function tick(now) {
   if (camAnim) {
-    const raw = Math.min(1, (now - camAnim.startTime) / camAnim.dur);
-    const { from, to, type } = camAnim;
+    const raw = Math.max(0, Math.min(1, (now - camAnim.startTime) / camAnim.dur));
+    const { from, to, type, pathYaw } = camAnim;
 
     if (type === 'intro') {
       const t = smootherstep(raw);
@@ -907,17 +1036,17 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // 가상 복도(x=0) 동선을 따라 부드럽게 이동 (줌아웃 -> 복도 중앙 주행 -> 줌인)
+      // Path를 따라서 이동하는 연속 곡선 (줌아웃 -> Path 방향 따라 주행 -> 작품 앞 줌인)
       const u = easeInOutSine(raw);
-      const zTravel = smootherstep(raw);
+      const travel = smootherstep(raw);
       const bell = Math.sin(Math.PI * u);
-      const centerPull = Math.pow(bell, 1.35);
+      const pathLook = Math.pow(bell, 1.25);
 
-      curCam.x = lerp(from.x, to.x, u) * (1 - centerPull);
+      curCam.x = lerp(from.x, to.x, travel);
       curCam.y = lerp(from.y, to.y, u);
-      curCam.z = lerp(from.z, to.z, zTravel);
-      curCam.yaw = lerp(from.yaw, to.yaw, u) * (1 - 0.68 * centerPull);
-      curCam.pitch = lerp(from.pitch, 0, u);
+      curCam.z = lerp(from.z, to.z, travel);
+      curCam.yaw = lerp(lerp(from.yaw, to.yaw, u), pathYaw, 0.72 * pathLook);
+      curCam.pitch = lerp(from.pitch, 0, u) - bell * 5;
       curCam.panX = lerp(from.panX, 0, u);
       curCam.panY = lerp(from.panY, 0, u);
       curCam.zoom = lerp(from.zoom, to.zoom, u) - bell * (REST_ZOOM - CORRIDOR_ZOOM);
