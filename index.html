@@ -1209,7 +1209,7 @@ function tick(now) {
       curCam.x = lerp(from.x, to.x, t);
       curCam.y = lerp(from.y, to.y, t);
       curCam.z = lerp(from.z, to.z, t);
-      curCam.yaw = lerp(from.yaw, to.yaw, t);
+      curCam.yaw = lerpAngle(from.yaw, to.yaw, t);
       curCam.pitch = lerp(from.pitch, to.pitch, t);
       curCam.panX = lerp(from.panX, to.panX, t);
       curCam.panY = lerp(from.panY, to.panY, t);
@@ -1246,7 +1246,10 @@ function tick(now) {
       curCam.panY = lerp(from.panY, 0, turnT);
       curCam.zoom = CORRIDOR_ZOOM + (from.zoom - CORRIDOR_ZOOM) * zOut + (to.zoom - CORRIDOR_ZOOM) * zIn;
     }
-    if (raw >= 1) camAnim = null;
+    if (raw >= 1) {
+      curCam.yaw = to.yaw;
+      camAnim = null;
+    }
   } else {
     // Frame-rate independent exponential smoothing (works identically on 24fps CPU or 120fps GPU)
     const ease = 1 - Math.exp(-7.5 * dt);
@@ -1254,7 +1257,7 @@ function tick(now) {
     curCam.x += (tgtCam.x - curCam.x) * ease;
     curCam.y += (tgtCam.y - curCam.y) * ease;
     curCam.z += (tgtCam.z - curCam.z) * ease;
-    curCam.yaw += (tgtCam.yaw - curCam.yaw) * ease;
+    curCam.yaw += normAngle(tgtCam.yaw - curCam.yaw) * ease;
     curCam.pitch += (tgtCam.pitch - curCam.pitch) * ease;
     curCam.panX += (tgtCam.panX - curCam.panX) * ease;
     curCam.panY += (tgtCam.panY - curCam.panY) * ease;
