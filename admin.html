@@ -415,8 +415,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
 
-function placeholderUrl(w) {
-  return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231e293b'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='14' fill='%2394a3b8' font-family='sans-serif'%3E%23${w.n}%3C/text%3E%3C/svg%3E`;
+function placeholderUrl() {
+  return encP('자료/팀사진/default.jpg');
 }
 
 async function initData() {
