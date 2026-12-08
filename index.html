@@ -332,53 +332,20 @@
     100% { transform: translate3d(0, -6px, 0); }
   }
 
-  /* 작품 왼쪽 상단 작품명패 */
-  .work-plaque {
+  /* 작품 우측 상단 팀 사진 오버레이 */
+  .team-overlay {
     position: absolute;
-    left: -4px;
-    top: -54px;
-    z-index: 8;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 460px;
-    padding: 5px 12px 5px 6px;
-    border-radius: 999px;
-    background: rgba(12, 16, 24, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-    color: #f8fafc;
-    pointer-events: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .pq-avatar {
-    width: 30px;
-    height: 30px;
+    top: 14px;
+    right: 14px;
+    z-index: 6;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    flex: none;
     object-fit: cover;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     background: #1e293b;
-  }
-  .work-plaque .pq-no {
-    font-size: 12px;
-    font-weight: 800;
-    color: #fcd34d;
-    letter-spacing: 0.02em;
-  }
-  .work-plaque .pq-who {
-    font-size: 12px;
-    font-weight: 700;
-    color: #f8fafc;
-  }
-  .work-plaque .pq-aw {
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    color: #fff;
+    pointer-events: none;
   }
   .vr-slot.active .frame-card {
     border-color: #9ca3af;
@@ -924,14 +891,9 @@ function buildWorld() {
       <div class="hang-wire w1"></div>
       <div class="hang-wire w2"></div>
       <article class="frame-card" data-i="${i}" data-n="${esc(w.n)}" style="animation-delay:-${delay}s">
-        <div class="work-plaque">
-          <img class="pq-avatar" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
-          <span class="pq-aw ${rb}">${esc(w.award)}</span>
-          <span class="pq-no">YPC2026-${esc(w.n)}</span>
-          <span class="pq-who">${esc(who)}</span>
-        </div>
         <div class="frame-inner">
           <div class="ribbon-wrap"><div class="ribbon ${rb}">${esc(w.award)}</div></div>
+          <img class="team-overlay" src="${teamAvatarUrl(w)}" alt="${esc(who)}">
           ${media}
           <div class="caption">
             <div class="cap-text">
