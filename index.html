@@ -1055,10 +1055,11 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // 사람이 걸어가며 몸을 돌리는 듯한 자연스러운 워킹 + 바디 턴 + 보폭 흔들림
-      const zOut = raw < 0.35 ? 1 - smootherstep(raw / 0.35) : 0;
+      // 걸어갈 때 먼저 해당 작품 쪽으로 시선/몸을 돌린 뒤(0..0.35), 걸어가며(0.24..0.84) 줌인(0.65..1.0)
+      const turnT = smootherstep(Math.min(1, raw / 0.35));
+      const zOut = raw < 0.32 ? 1 - smootherstep(raw / 0.32) : 0;
       const zIn = raw > 0.65 ? smootherstep((raw - 0.65) / 0.35) : 0;
-      const travelRaw = Math.max(0, Math.min(1, (raw - 0.20) / 0.60));
+      const travelRaw = Math.max(0, Math.min(1, (raw - 0.24) / 0.60));
       const travel = smootherstep(travelRaw);
       const u = easeInOutSine(raw);
       const walkEnv = Math.sin(Math.PI * travelRaw);
@@ -1066,15 +1067,14 @@ function tick(now) {
       const stride = travelRaw * Math.PI * steps;
       const bobY = Math.abs(Math.sin(stride)) * -8.5 * walkEnv;
       const swayX = Math.sin(stride * 0.5) * 7.0 * walkEnv;
-      const turnLean = (pathYaw - lerp(from.yaw, to.yaw, travel)) * 0.03 * walkEnv;
 
       curCam.x = lerp(from.x, to.x, travel) + swayX;
       curCam.y = lerp(from.y, to.y, u) + bobY;
       curCam.z = lerp(from.z, to.z, travel);
-      curCam.yaw = lerp(lerp(from.yaw, to.yaw, travel), pathYaw, 0.78 * walkEnv);
-      curCam.pitch = lerp(from.pitch, 0, u) - walkEnv * 2.2 + Math.sin(stride) * 0.55 * walkEnv;
-      curCam.panX = lerp(from.panX, 0, u) + turnLean * 4;
-      curCam.panY = lerp(from.panY, 0, u);
+      curCam.yaw = lerp(from.yaw, to.yaw, turnT);
+      curCam.pitch = lerp(from.pitch, 0, u) - walkEnv * 2.0 + Math.sin(stride) * 0.55 * walkEnv;
+      curCam.panX = lerp(from.panX, 0, turnT);
+      curCam.panY = lerp(from.panY, 0, turnT);
       curCam.zoom = CORRIDOR_ZOOM + (from.zoom - CORRIDOR_ZOOM) * zOut + (to.zoom - CORRIDOR_ZOOM) * zIn;
     }
     if (raw >= 1) camAnim = null;
