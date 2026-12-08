@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품 웹페이지 보기 · AI 재무설계 명예의 전당</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #120c05;
+    color: #fef3c7;
+    font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  }
+  body { display: flex; flex-direction: column; }
+  .topbar {
+    height: 48px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #1a1106 0%, #261909 50%, #1a1106 100%);
+    border-bottom: 1px solid rgba(245, 196, 81, 0.35);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    z-index: 10;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 196, 81, 0.45);
+    background: rgba(245, 196, 81, 0.12);
+    color: #fde68a;
+    text-decoration: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .btn:hover { background: rgba(245, 196, 81, 0.28); color: #fff; }
+  .btn.gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-color: #fbbf24;
+    color: #1c1003;
+  }
+  .btn.gold:hover { filter: brightness(1.08); color: #000; }
+  .aw {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .a1 { background: linear-gradient(135deg,#fbbf24,#b45309); color:#fff; }
+  .a2 { background: linear-gradient(135deg,#60a5fa,#1d4ed8); color:#fff; }
+  .a3 { background: linear-gradient(135deg,#34d399,#047857); color:#fff; }
+  .a4 { background: linear-gradient(135deg,#a78bfa,#4338ca); color:#fff; }
+  .meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .meta .no { font-weight: 800; color: #fcd34d; white-space: nowrap; font-size: 14px; }
+  .meta .who { color: #fde68a; font-size: 13px; white-space: nowrap; }
+  .meta .one { color: #d6c3a5; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stage {
+    flex: 1;
+    min-height: 0;
+    background: #fff;
+    position: relative;
+  }
+  .stage iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #fff;
+  }
+  .gallery {
+    height: 100%;
+    overflow: auto;
+    background: #140e06;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .gallery img {
+    max-width: min(1100px, 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(245, 196, 81, 0.3);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  .empty {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: #140e06;
+    color: #fde68a;
+    padding: 24px;
+  }
+  @media (max-width: 720px) {
+    .meta .one, .meta .who { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button type="button" class="btn gold" id="backBtn">← 돌아가기</button>
+  <div class="meta" id="meta"></div>
+  <a class="btn" id="extUrl" target="_blank" rel="noopener" style="display:none">▶ 배포 앱 열기</a>
+  <a class="btn" id="attachBtn">📋 첨부·보고서</a>
+  <a class="btn" id="newWin" target="_blank" rel="noopener" style="display:none">↗ 새 창</a>
+</div>
+<div class="stage" id="stage"></div>
+
+<script>
+const DATA = {"126": {"n": "126", "award": "최우수상", "team": "", "rep": "김율희", "one": "재무설계 6단계 상담 도구(재무비율 진단, 목적별 재원 매칭)", "html": "YPC2026-126/index.html", "pdf": "", "imgs": ["YPC2026-126/별도자료_실행화면/YPC2026-126_index_p01.png"], "urls": ["https://claude.ai/artifact/QDNhsNkysKpxfZLGVXdQqf"], "has": true}, "068": {"n": "068", "award": "우수상", "team": "", "rep": "김민", "one": "주택 매수 경로 3가지 비교(즉시매수·대환·특례매수)", "html": "YPC2026-068/B안_○○_별도/재무설계_시뮬레이터.html", "pdf": "", "imgs": ["YPC2026-068/별도자료_실행화면/YPC2026-068_재무설계_시뮬레이터_p01.png"], "urls": [], "has": true}, "178": {"n": "178", "award": "우수상", "team": "", "rep": "문규민", "one": "프리랜서 재무상태·현금흐름·소득 평탄화", "html": "", "pdf": "YPC2026-178/엑셀 화면 (S씨_재무설계_시뮬레이터).pdf", "imgs": [], "urls": [], "has": true}, "055": {"n": "055", "award": "장려상", "team": "", "rep": "안석환", "one": "연금 공백기 설계 계산기 + AI 에이전트 실행 기록", "html": "YPC2026-055/index.html", "pdf": "", "imgs": ["YPC2026-055/별도자료_실행화면/YPC2026-055_index_p01.png", "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p02.png", "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p03.png", "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p04.png", "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p05.png", "YPC2026-055/별도자료_실행화면/YPC2026-055_index_p06.png"], "urls": [], "has": true}, "129": {"n": "129", "award": "장려상", "team": "PHAROS", "rep": "권형우", "one": "챗봇 질문 10개 → 은퇴 준비 진단", "html": "", "pdf": "YPC2026-129/PHAROS_Afterfolio 설명 PDF.pdf", "imgs": ["YPC2026-129/별도자료_실행화면/YPC2026-129_link1_afterfolio_vercel_app_p01.png"], "urls": ["https://afterfolio.vercel.app/main"], "has": true}, "164": {"n": "164", "award": "장려상", "team": "", "rep": "김주연", "one": "상속세 계산 + AI 답변 검증", "html": "YPC2026-164/inheritance_checker.html", "pdf": "", "imgs": ["YPC2026-164/별도자료_실행화면/YPC2026-164_inheritance_checker_p01.png", "YPC2026-164/별도자료_실행화면/YPC2026-164_inheritance_checker_p02.png", "YPC2026-164/별도자료_실행화면/YPC2026-164_inheritance_checker_p03.png", "YPC2026-164/별도자료_실행화면/YPC2026-164_inheritance_checker_p04.png"], "urls": [], "has": true}, "237": {"n": "237", "award": "장려상", "team": "펠로우 쉽", "rep": "김의현", "one": "국민연금 수령 시점·주택연금 개시 나이별 퇴직 후 현금흐름", "html": "YPC2026-237/제출 코드 정리.html", "pdf": "", "imgs": [], "urls": [], "has": true}, "273": {"n": "273", "award": "장려상", "team": "너울너머", "rep": "이세연", "one": "12개월 수입 → 믿고 쓸 수 있는 월급과 부족한 달", "html": "YPC2026-273/앱_바로보기.html", "pdf": "YPC2026-273/믿고쓰는돈_앱화면.pdf", "imgs": ["YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p01.png", "YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p02.png", "YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p03.png", "YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p04.png", "YPC2026-273/별도자료_실행화면/YPC2026-273_앱_바로보기_p05.png"], "urls": [], "has": true}, "080": {"n": "080", "award": "입선", "team": "SSFP", "rep": "손민규", "one": "AFPK 과목별 7개 탭으로 가정을 바꿔 보는 보고서 계산 도구", "html": "YPC2026-080/가계 재무설계 계산 도구.html", "pdf": "", "imgs": ["YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p01.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p02.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p03.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p04.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p05.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p06.png", "YPC2026-080/별도자료_실행화면/YPC2026-080_가계_재무설계_계산_도구_p07.png"], "urls": [], "has": true}, "088": {"n": "088", "award": "입선", "team": "첫걸음", "rep": "허유진", "one": "사회초년생 갈림길 5곳을 직접 고르는 게임형 화면", "html": "YPC2026-088/팀_B안_첫걸음_○○○_별도.html", "pdf": "", "imgs": ["YPC2026-088/별도자료_실행화면/YPC2026-088_link1_stalwart-smakager-37985e_netli_p01.png", "YPC2026-088/별도자료_실행화면/YPC2026-088_팀_B안_첫걸음___별도_p01.png"], "urls": ["https://stalwart-smakager-37985e.netlify.app/"], "has": true}, "145": {"n": "145", "award": "입선", "team": "에셋파일럿", "rep": "최연승", "one": "살 수 있는 집값·대출·월 상환액 계산", "html": "YPC2026-145/에셋파일럿.html", "pdf": "", "imgs": ["YPC2026-145/별도자료_실행화면/YPC2026-145_에셋파일럿_p01.png"], "urls": [], "has": true}, "158": {"n": "158", "award": "입선", "team": "", "rep": "박형빈", "one": "", "html": "", "pdf": "", "imgs": [], "urls": [], "has": false}, "194": {"n": "194", "award": "입선", "team": "구이유", "rep": "이수인", "one": "결혼·주택자금 목표 진행률과 계획 대비 차이", "html": "YPC2026-194/돈길만_걷자.html", "pdf": "", "imgs": ["YPC2026-194/별도자료_실행화면/YPC2026-194_돈길만_걷자_p01.png", "YPC2026-194/별도자료_실행화면/YPC2026-194_보증금회수_주택매입_시뮬레이터_p01.png"], "urls": [], "has": true}, "230": {"n": "230", "award": "입선", "team": "첫월급 설계실", "rep": "백윤", "one": "생활 사건 입력 → 바뀌는 가정을 찾아 재계산", "html": "YPC2026-230/B안_첫월급 설계실_별도_재설계에이전트_로컬.html", "pdf": "", "imgs": ["YPC2026-230/별도자료_실행화면/YPC2026-230_B안_첫월급_설계실_별도_재설계에이전트_로컬_p01.png"], "urls": [], "has": true}, "254": {"n": "254", "award": "입선", "team": "재무설계잘하조", "rep": "오준성", "one": "부모 장기요양 가구의 감당 가능한 돌봄비 계산", "html": "", "pdf": "", "imgs": ["YPC2026-254/kcascade/outputs/report/fig1_cma.png", "YPC2026-254/kcascade/outputs/report/fig1_cma_wide.png", "YPC2026-254/kcascade/outputs/report/fig1_liquidity.png", "YPC2026-254/kcascade/outputs/report/fig2_threshold.png", "YPC2026-254/kcascade/outputs/report/fig3_quit_timing.png", "YPC2026-254/kcascade/outputs/report/fig4_s1_vs_s8.png", "YPC2026-254/kcascade/outputs/report/fig5_sensitivity.png", "YPC2026-254/kcascade/outputs/report/fig6_extraction.png", "YPC2026-254/kcascade/outputs/report/screens/screen1.png", "YPC2026-254/kcascade/outputs/report/screens/screen2.png", "YPC2026-254/kcascade/outputs/report/screens/screen3.png"], "urls": [], "has": true}, "412": {"n": "412", "award": "입선", "team": "EGADIM6", "rep": "김대웅", "one": "자영업자 과세유형·종합소득세·건보료 계산", "html": "YPC2026-412/index.html", "pdf": "", "imgs": ["YPC2026-412/별도자료_실행화면/YPC2026-412_index_p01.png", "YPC2026-412/별도자료_실행화면/YPC2026-412_link1_meek-bombolone-66ad77_netlify_p01.png", "YPC2026-412/별도자료_실행화면/YPC2026-412_link1_meek-bombolone-66ad77_netlify_p02.png", "YPC2026-412/별도자료_실행화면/YPC2026-412_link1_meek-bombolone-66ad77_netlify_p03.png", "YPC2026-412/별도자료_실행화면/YPC2026-412_link1_meek-bombolone-66ad77_netlify_p04.png", "YPC2026-412/별도자료_실행화면/YPC2026-412_link1_meek-bombolone-66ad77_netlify_p05.png"], "urls": ["https://meek-bombolone-66ad77.netlify.app/"], "has": true}, "416": {"n": "416", "award": "입선", "team": "돈워리어", "rep": "조서진", "one": "설계사용 고객 관리 + 내 집 마련 자금 진행률", "html": "YPC2026-416/돈워리어.html", "pdf": "", "imgs": ["YPC2026-416/별도자료_실행화면/YPC2026-416_돈워리어_p01.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_돈워리어_p02.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_재무설계_돈워리_p01.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_재무설계_돈워리_p02.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_재무설계_돈워리_p03.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_재무설계_돈워리_p04.png", "YPC2026-416/별도자료_실행화면/YPC2026-416_재무설계_돈워리_p05.png"], "urls": ["https://claude.ai/artifact/Pd21LRRud2SSYwejVay3P5"], "has": true}, "426": {"n": "426", "award": "입선", "team": "", "rep": "강지훈", "one": "시나리오별 대출 가능액·필요 자금", "html": "YPC2026-426/index.html", "pdf": "", "imgs": ["YPC2026-426/별도자료_실행화면/YPC2026-426_index_p01.png"], "urls": [], "has": true}};
+const BASE_S = '자료/화면 자료/';
+const AWC = {'최우수상':'a1','우수상':'a2','장려상':'a3','입선':'a4'};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+
+const n = new URLSearchParams(location.search).get('n') || '126';
+const w = DATA[n];
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  if (document.referrer && document.referrer.indexOf(location.host) !== -1 && !document.referrer.includes('view.html')) {
+    history.back();
+  } else {
+    location.href = 'index.html';
+  }
+});
+
+if (!w) {
+  document.getElementById('stage').innerHTML = '<div class="empty"><div>작품을 찾을 수 없습니다.<br><br><a class="btn gold" href="index.html">← 명예의 전당으로</a></div></div>';
+} else {
+  const who = w.team ? `${w.team} (${w.rep})` : w.rep;
+  document.title = `YPC2026-${w.n} · ${who} — AI 재무설계 명예의 전당`;
+  document.getElementById('meta').innerHTML =
+    `<span class="aw ${AWC[w.award]||'a4'}">${esc(w.award)}</span>` +
+    `<span class="no">YPC2026-${esc(w.n)}</span>` +
+    `<span class="who">${esc(who)}</span>` +
+    `<span class="one">· ${esc(w.one || '보고서 요약 및 원문')}</span>`;
+
+  document.getElementById('attachBtn').href = '수상작 18편 별도 제출물 보기.html?n=' + encodeURIComponent(w.n);
+
+  if (w.urls && w.urls.length) {
+    const ext = document.getElementById('extUrl');
+    ext.href = w.urls[0];
+    ext.style.display = '';
+  }
+
+  const stage = document.getElementById('stage');
+  const newWin = document.getElementById('newWin');
+
+  if (w.html) {
+    const src = encP(BASE_S + w.html);
+    newWin.href = src;
+    newWin.style.display = '';
+    stage.innerHTML = `<iframe src="${src}"></iframe>`;
+  } else if (w.pdf) {
+    const src = encP(BASE_S + w.pdf);
+    newWin.href = src;
+    newWin.style.display = '';
+    stage.innerHTML = `<iframe src="${src}"></iframe>`;
+  } else if (w.imgs && w.imgs.length) {
+    stage.innerHTML = `<div class="gallery">${w.imgs.map(p => `<img src="${encP(BASE_S + p)}" alt="">`).join('')}</div>`;
+  } else {
+    location.replace('수상작 18편 별도 제출물 보기.html?n=' + encodeURIComponent(w.n));
+  }
+}
+</script>
+</body>
+</html>

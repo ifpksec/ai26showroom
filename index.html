@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFPK 영 플래너 챌린지 2026 · 수상작 18편 쇼룸</title>
+<title>AFPK 영 플래너 챌린지 2026 · 금빛 명예의 전당</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --bg2: #111827;
-    --surface: #162033;
-    --card: #1e293b;
-    --ink: #f8fafc;
-    --sub: #94a3b8;
-    --line: rgba(148, 163, 184, 0.18);
-    --blue: #3b82f6;
-    --blue-glow: rgba(59, 130, 246, 0.35);
-    --gold1: #f59e0b; --gold2: #b45309;
-    --silver1: #2563eb; --silver2: #1d4ed8;
-    --bronze1: #10b981; --bronze2: #047857;
-    --hon1: #6366f1; --hon2: #4338ca;
+    --bg: #0e0903;
+    --surface: rgba(28, 18, 7, 0.82);
+    --ink: #fef9ee;
+    --sub: #d6be96;
+    --gold: #f5b942;
+    --gold-bright: #fde68a;
+    --gold-deep: #b45309;
+    --line: rgba(245, 185, 66, 0.25);
+    --gold-glow: rgba(245, 185, 66, 0.42);
+    --rb1a: #fcd34d; --rb1b: #b45309;
+    --rb2a: #60a5fa; --rb2b: #1d4ed8;
+    --rb3a: #34d399; --rb3b: #047857;
+    --rb4a: #c084fc; --rb4b: #5b21b6;
   }
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
     min-height: 100%;
-    background: radial-gradient(1200px 600px at 50% -10%, #1e293b 0%, var(--bg) 65%);
+    background: var(--bg);
     color: var(--ink);
     font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
@@ -33,6 +33,50 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    position: relative;
+  }
+
+  /* Full-page Golden Hall of Fame Graphic Backdrop */
+  .hof-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 8%, rgba(251, 191, 36, 0.24) 0%, rgba(180, 83, 9, 0.10) 45%, transparent 75%),
+      radial-gradient(ellipse 90% 55% at 50% 92%, rgba(217, 119, 6, 0.20) 0%, transparent 70%),
+      linear-gradient(180deg, #120b03 0%, #1c1206 48%, #0c0702 100%);
+  }
+  .hof-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.92;
+  }
+  .hof-dust {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 12% 24%, rgba(253, 230, 138, 0.65), transparent),
+      radial-gradient(1.5px 1.5px at 28% 68%, rgba(251, 191, 36, 0.55), transparent),
+      radial-gradient(2.5px 2.5px at 44% 18%, rgba(254, 243, 199, 0.7), transparent),
+      radial-gradient(2px 2px at 63% 34%, rgba(251, 191, 36, 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 78% 72%, rgba(253, 230, 138, 0.5), transparent),
+      radial-gradient(2px 2px at 88% 26%, rgba(254, 243, 199, 0.65), transparent),
+      radial-gradient(1.5px 1.5px at 52% 82%, rgba(251, 191, 36, 0.45), transparent),
+      radial-gradient(2px 2px at 18% 84%, rgba(253, 230, 138, 0.45), transparent);
+    animation: shimmer 7s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer {
+    0% { opacity: 0.55; transform: translateY(0px); }
+    100% { opacity: 0.95; transform: translateY(-6px); }
+  }
+
+  /* Foreground layers above backdrop */
+  header, .toolbar, .stage-wrap, .hint {
+    position: relative;
+    z-index: 2;
   }
 
   /* Header */
@@ -40,9 +84,9 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 14px 24px;
+    padding: 13px 24px;
     border-bottom: 1px solid var(--line);
-    background: rgba(11, 17, 32, 0.78);
+    background: rgba(16, 10, 4, 0.78);
     backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
@@ -55,18 +99,18 @@
     gap: 6px;
     padding: 8px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    background: rgba(30, 41, 59, 0.85);
-    color: var(--ink);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(42, 27, 9, 0.85);
+    color: var(--gold-bright);
     font: inherit;
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: background .18s, border-color .18s, transform .15s;
   }
   .btn-back:hover {
-    background: #334155;
-    border-color: rgba(148, 163, 184, 0.55);
+    background: rgba(180, 83, 9, 0.45);
+    border-color: var(--gold-bright);
     transform: translateX(-2px);
   }
   .title-wrap {
@@ -78,9 +122,13 @@
   }
   .title-wrap h1 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     letter-spacing: -0.01em;
+    background: linear-gradient(90deg, #fffbeb 0%, #fcd34d 45%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .title-wrap .sub {
     font-size: 12.5px;
@@ -97,16 +145,16 @@
     gap: 6px;
     padding: 8px 14px;
     border-radius: 999px;
-    border: 1px solid rgba(59, 130, 246, 0.45);
-    background: rgba(59, 130, 246, 0.14);
-    color: #93c5fd;
+    border: 1px solid rgba(245, 185, 66, 0.45);
+    background: rgba(245, 185, 66, 0.14);
+    color: #fde68a;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
     transition: background .18s, color .18s;
   }
   .btn-all:hover {
-    background: rgba(59, 130, 246, 0.28);
+    background: rgba(245, 185, 66, 0.28);
     color: #fff;
   }
 
@@ -128,30 +176,30 @@
     flex-wrap: wrap;
   }
   .pill {
-    padding: 6px 13px;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(30, 41, 59, 0.6);
+    background: rgba(28, 18, 7, 0.72);
     color: var(--sub);
     font: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all .18s;
   }
-  .pill:hover { color: var(--ink); border-color: rgba(148, 163, 184, 0.45); }
+  .pill:hover { color: var(--gold-bright); border-color: rgba(251, 191, 36, 0.55); }
   .pill.on {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-    box-shadow: 0 4px 14px var(--blue-glow);
+    background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+    border-color: #fde68a;
+    color: #1c1003;
+    box-shadow: 0 4px 16px var(--gold-glow);
   }
   .counter {
     font-size: 13px;
     color: var(--sub);
     font-variant-numeric: tabular-nums;
   }
-  .counter b { color: var(--ink); }
+  .counter b { color: var(--gold-bright); }
 
   /* Carousel Stage */
   .stage-wrap {
@@ -160,7 +208,6 @@
     flex-direction: column;
     justify-content: center;
     padding: 10px 0 18px;
-    position: relative;
     min-height: 0;
   }
   .stage {
@@ -192,22 +239,26 @@
     min-height: 320px;
     border-radius: 18px;
     overflow: hidden;
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: #170f06;
+    border: 1.5px solid rgba(245, 185, 66, 0.32);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.42s ease,
                 filter 0.42s ease,
-                border-color 0.25s ease;
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
     cursor: pointer;
     will-change: transform, opacity;
   }
   .slide.active {
-    border-color: rgba(96, 165, 250, 0.65);
-    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(96, 165, 250, 0.25);
+    border-color: rgba(253, 224, 71, 0.85);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.8),
+      0 0 36px rgba(245, 158, 11, 0.32),
+      inset 0 0 0 1px rgba(254, 240, 138, 0.35);
   }
   .slide.active:hover .cta-chip {
-    background: #2563eb;
+    filter: brightness(1.08);
     transform: translateX(2px);
   }
   .slide img {
@@ -229,7 +280,7 @@
     align-items: center;
     text-align: center;
     padding: 40px 48px 96px;
-    background: radial-gradient(circle at 30% 20%, #1e293b 0%, #0f172a 80%);
+    background: radial-gradient(circle at 50% 25%, #2c1d0a 0%, #120b04 82%);
     gap: 12px;
   }
   .fallback .fb-icon {
@@ -239,19 +290,19 @@
     display: grid;
     place-items: center;
     font-size: 28px;
-    background: rgba(59, 130, 246, 0.16);
-    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(245, 185, 66, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.45);
   }
   .fallback .fb-type {
     font-size: 13px;
     font-weight: 700;
-    color: #93c5fd;
+    color: var(--gold-bright);
     letter-spacing: 0.02em;
   }
   .fallback .fb-title {
     font-size: 22px;
     font-weight: 700;
-    color: #f8fafc;
+    color: #fffbeb;
     max-width: 520px;
     line-height: 1.4;
   }
@@ -283,15 +334,15 @@
     letter-spacing: 0.04em;
     color: #fff;
     transform: rotate(-45deg);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    border-top: 1px solid rgba(255, 255, 255, 0.42);
     border-bottom: 1px solid rgba(0, 0, 0, 0.25);
   }
-  .rb-a1 { background: linear-gradient(135deg, var(--gold1), var(--gold2)); }
-  .rb-a2 { background: linear-gradient(135deg, var(--silver1), var(--silver2)); }
-  .rb-a3 { background: linear-gradient(135deg, var(--bronze1), var(--bronze2)); }
-  .rb-a4 { background: linear-gradient(135deg, var(--hon1), var(--hon2)); }
+  .rb-a1 { background: linear-gradient(135deg, var(--rb1a), var(--rb1b)); color: #1c1003; text-shadow: none; }
+  .rb-a2 { background: linear-gradient(135deg, var(--rb2a), var(--rb2b)); }
+  .rb-a3 { background: linear-gradient(135deg, var(--rb3a), var(--rb3b)); }
+  .rb-a4 { background: linear-gradient(135deg, var(--rb4a), var(--rb4b)); }
 
   /* Top-right badge */
   .top-badge {
@@ -304,10 +355,10 @@
     gap: 6px;
     padding: 6px 11px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(18, 11, 4, 0.82);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e2e8f0;
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    color: #fde68a;
     font-size: 12px;
     font-weight: 600;
     pointer-events: none;
@@ -321,16 +372,13 @@
     bottom: 0;
     z-index: 4;
     padding: 46px 22px 18px;
-    background: linear-gradient(to top, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.78) 58%, rgba(2, 6, 23, 0) 100%);
+    background: linear-gradient(to top, rgba(12, 7, 2, 0.96) 0%, rgba(18, 11, 4, 0.82) 58%, rgba(18, 11, 4, 0) 100%);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
   }
-  .cap-text {
-    min-width: 0;
-    flex: 1;
-  }
+  .cap-text { min-width: 0; flex: 1; }
   .cap-meta {
     display: flex;
     align-items: center;
@@ -338,21 +386,14 @@
     flex-wrap: wrap;
     margin-bottom: 5px;
     font-size: 13px;
-    color: #cbd5e1;
+    color: #e7d5b8;
   }
-  .cap-no {
-    font-weight: 800;
-    color: #fff;
-    font-size: 14.5px;
-  }
-  .cap-who {
-    color: #93c5fd;
-    font-weight: 600;
-  }
+  .cap-no { font-weight: 800; color: #fde68a; font-size: 14.5px; }
+  .cap-who { color: #fbbf24; font-weight: 700; }
   .cap-one {
     font-size: 16px;
     font-weight: 700;
-    color: #fff;
+    color: #fffbeb;
     line-height: 1.4;
     white-space: nowrap;
     overflow: hidden;
@@ -365,12 +406,12 @@
     gap: 6px;
     padding: 10px 16px;
     border-radius: 10px;
-    background: var(--blue);
-    color: #fff;
+    background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
+    color: #1c1003;
     font-size: 13.5px;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
-    transition: background .18s, transform .18s;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.45);
+    transition: filter .18s, transform .18s;
     white-space: nowrap;
   }
 
@@ -383,19 +424,20 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(20, 12, 4, 0.82);
     backdrop-filter: blur(8px);
-    color: #fff;
+    color: #fde68a;
     font-size: 24px;
     line-height: 1;
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: background .18s, transform .18s;
+    transition: background .18s, color .18s, transform .18s;
   }
   .nav-btn:hover {
-    background: var(--blue);
+    background: linear-gradient(135deg, #fbbf24, #b45309);
+    color: #1c1003;
     transform: translateY(-50%) scale(1.06);
   }
   .nav-btn.prev { left: max(14px, 2.5vw); }
@@ -411,25 +453,25 @@
     gap: 8px;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: #334155 transparent;
+    scrollbar-color: rgba(245, 185, 66, 0.45) transparent;
   }
   .thumb {
     flex: none;
     width: 118px;
     border-radius: 10px;
     overflow: hidden;
-    border: 2px solid transparent;
+    border: 2px solid rgba(245, 185, 66, 0.16);
     background: var(--surface);
     cursor: pointer;
     transition: transform .15s, border-color .15s, opacity .15s;
     opacity: 0.62;
     position: relative;
   }
-  .thumb:hover { opacity: 0.92; transform: translateY(-2px); }
+  .thumb:hover { opacity: 0.94; transform: translateY(-2px); border-color: rgba(245, 185, 66, 0.5); }
   .thumb.on {
     opacity: 1;
-    border-color: var(--blue);
-    box-shadow: 0 4px 14px var(--blue-glow);
+    border-color: #fbbf24;
+    box-shadow: 0 4px 14px var(--gold-glow);
   }
   .thumb-img {
     width: 100%;
@@ -445,29 +487,24 @@
     display: grid;
     place-items: center;
     font-size: 20px;
-    background: #1e293b;
+    background: #221507;
   }
   .thumb-lbl {
     padding: 4px 6px;
     font-size: 11px;
     font-weight: 700;
-    color: #e2e8f0;
+    color: #fde68a;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
     white-space: nowrap;
   }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex: none;
-  }
-  .d-a1 { background: var(--gold1); }
-  .d-a2 { background: var(--silver1); }
-  .d-a3 { background: var(--bronze1); }
-  .d-a4 { background: var(--hon1); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .d-a1 { background: #fcd34d; }
+  .d-a2 { background: #60a5fa; }
+  .d-a3 { background: #34d399; }
+  .d-a4 { background: #c084fc; }
 
   .hint {
     text-align: center;
@@ -487,11 +524,90 @@
 </style>
 </head>
 <body>
+<!-- 금빛 명예의 전당 전체 페이지 그래픽 배경 -->
+<div class="hof-backdrop" aria-hidden="true">
+  <svg class="hof-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="domeGlow" cx="50%" cy="10%" r="60%">
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.38"/>
+        <stop offset="45%" stop-color="#d97706" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#0e0903" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="beamL" x1="25%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="beamR" x1="75%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#452707" stop-opacity="0.9"/>
+        <stop offset="35%" stop-color="#d97706" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#fde68a" stop-opacity="0.55"/>
+        <stop offset="80%" stop-color="#92400e" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#291503" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#fde68a" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1c1105" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#78350f" stop-opacity="0.35"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Dome & Spotlight Beams -->
+    <rect width="1600" height="900" fill="url(#domeGlow)"/>
+    <polygon points="360,0 560,0 920,900 420,900" fill="url(#beamL)"/>
+    <polygon points="1040,0 1240,0 1180,900 680,900" fill="url(#beamR)"/>
+
+    <!-- Classical Arches -->
+    <path d="M 180 900 L 180 260 A 620 420 0 0 1 1420 260 L 1420 900" fill="none" stroke="url(#goldLine)" stroke-width="2" opacity="0.55"/>
+    <path d="M 320 900 L 320 310 A 480 330 0 0 1 1280 310 L 1280 900" fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.4"/>
+    <circle cx="800" cy="140" r="240" fill="none" stroke="url(#goldLine)" stroke-width="1" opacity="0.35"/>
+    <circle cx="800" cy="140" r="340" fill="none" stroke="url(#goldLine)" stroke-width="1" opacity="0.22"/>
+
+    <!-- Left Pillars -->
+    <g opacity="0.72">
+      <rect x="42" y="90" width="54" height="760" fill="url(#pillarGrad)"/>
+      <rect x="32" y="76" width="74" height="18" rx="3" fill="#b45309" opacity="0.75"/>
+      <rect x="30" y="846" width="78" height="24" rx="3" fill="#92400e" opacity="0.8"/>
+
+      <rect x="155" y="135" width="38" height="690" fill="url(#pillarGrad)" opacity="0.7"/>
+      <rect x="148" y="124" width="52" height="14" rx="2" fill="#b45309" opacity="0.6"/>
+      <rect x="146" y="822" width="56" height="18" rx="2" fill="#92400e" opacity="0.65"/>
+    </g>
+
+    <!-- Right Pillars -->
+    <g opacity="0.72">
+      <rect x="1504" y="90" width="54" height="760" fill="url(#pillarGrad)"/>
+      <rect x="1494" y="76" width="74" height="18" rx="3" fill="#b45309" opacity="0.75"/>
+      <rect x="1492" y="846" width="78" height="24" rx="3" fill="#92400e" opacity="0.8"/>
+
+      <rect x="1407" y="135" width="38" height="690" fill="url(#pillarGrad)" opacity="0.7"/>
+      <rect x="1400" y="124" width="52" height="14" rx="2" fill="#b45309" opacity="0.6"/>
+      <rect x="1398" y="822" width="56" height="18" rx="2" fill="#92400e" opacity="0.65"/>
+    </g>
+
+    <!-- Golden Marble Floor & Perspective -->
+    <polygon points="0,730 1600,730 1600,900 0,900" fill="url(#floorGrad)"/>
+    <line x1="0" y1="730" x2="1600" y2="730" stroke="url(#goldLine)" stroke-width="1.5"/>
+    <line x1="800" y1="730" x2="120" y2="900" stroke="#fbbf24" stroke-opacity="0.16" stroke-width="1"/>
+    <line x1="800" y1="730" x2="460" y2="900" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="800" y1="730" x2="1140" y2="900" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="800" y1="730" x2="1480" y2="900" stroke="#fbbf24" stroke-opacity="0.16" stroke-width="1"/>
+  </svg>
+  <div class="hof-dust"></div>
+</div>
+
 <header>
   <button class="btn-back" id="backBtn" type="button" title="이전 페이지로 이동">← 이전 페이지로</button>
   <div class="title-wrap">
-    <h1>AFPK 영 플래너 챌린지 2026 · 수상작 18편 쇼룸</h1>
-    <div class="sub">제1회 전국 대학생 AI 재무설계 콘테스트 · 이미지를 선택하면 해당 작품의 첨부(별도 제출물·보고서)로 이동합니다</div>
+    <h1>🏆 AFPK 영 플래너 챌린지 2026 · 금빛 명예의 전당</h1>
+    <div class="sub">제1회 전국 대학생 AI 재무설계 콘테스트 수상작 18편 · 작품을 선택하면 해당 작품의 웹페이지로 바로 이동합니다</div>
   </div>
   <div class="hdr-right">
     <a class="btn-all" href="수상작 18편 별도 제출물 보기.html">📋 전체 목록·첨부 보기</a>
@@ -511,7 +627,7 @@
   </div>
   <div class="thumbs" id="thumbs"></div>
 </div>
-<div class="hint">← → 키보드 또는 스와이프로 작품 탐색 · 가운데 카드 클릭 또는 Enter 키로 첨부 보기 이동</div>
+<div class="hint">← → 키보드 또는 스와이프로 작품 탐색 · 가운데 카드 클릭 또는 Enter 키로 작품 웹페이지 바로 이동</div>
 
 <script>
 const ITEMS = [
@@ -762,7 +878,7 @@ let idx = 0;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const encP = p => p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
-const detailUrl = n => '수상작 18편 별도 제출물 보기.html?n=' + encodeURIComponent(n);
+const webUrl = n => 'view.html?n=' + encodeURIComponent(n);
 
 function goBack() {
   if (window.history.length > 1) {
@@ -809,7 +925,7 @@ function buildSlides() {
           </div>
           <div class="cap-one">${esc(w.one || '보고서 요약 및 원문 확인')}</div>
         </div>
-        <span class="cta-chip">첨부로 이동 →</span>
+        <span class="cta-chip">웹페이지 열기 →</span>
       </div>
     </article>`;
   }).join('');
@@ -871,7 +987,7 @@ function go(nextIdx) {
 }
 
 function openSelected(n) {
-  window.location.href = detailUrl(n);
+  window.location.href = webUrl(n);
 }
 
 $('#filters').addEventListener('click', e => {
@@ -911,7 +1027,6 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && list[idx]) { openSelected(list[idx].n); }
 });
 
-// Touch swipe support
 let touchX = null;
 $('#stage').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
 $('#stage').addEventListener('touchend', e => {
