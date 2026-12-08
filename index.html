@@ -692,6 +692,8 @@ function generateRandomOrthoLayout(count) {
     const wallRot = ORTHO_ANGLES[Math.floor(Math.random() * ORTHO_ANGLES.length)];
     placed.push({ ...best, wallRot, side: ORTHO_LABELS[wallRot] });
   }
+  // 가상 복도 앞쪽(z 큰 값)에서 안쪽(z 작은 값) 순서로 정렬해 순서대로 걸어가며 감상
+  placed.sort((a, b) => b.z - a.z);
   return placed;
 }
 
@@ -800,16 +802,9 @@ function smootherstep(t) {
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
-function pickRandomIdx() {
-  if (slots.length <= 1) return 0;
-  let r = idx;
-  while (r === idx) r = Math.floor(Math.random() * slots.length);
-  return r;
-}
 
 const REST_ZOOM = 1.08;
 const CORRIDOR_ZOOM = 0.65;
-const visitStack = [];
 
 function focusIndex(nextIdx, mode = 'walk') {
   if (!slots.length) return;
@@ -1012,25 +1007,15 @@ $('#filters').addEventListener('click', e => {
   buildWorld();
 });
 
-function goNextRandom() {
-  visitStack.push(idx);
-  focusIndex(pickRandomIdx(), 'walk');
-}
-function goPrev() {
-  const prev = visitStack.length ? visitStack.pop() : idx - 1;
-  focusIndex(prev, 'walk');
-}
-
 $('#thumbs').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
   stopTour();
-  visitStack.push(idx);
   focusIndex(+t.dataset.i, 'walk');
 });
 
-$('#prevBtn').addEventListener('click', () => { stopTour(); goPrev(); });
-$('#nextBtn').addEventListener('click', () => { stopTour(); goNextRandom(); });
+$('#prevBtn').addEventListener('click', () => { stopTour(); focusIndex(idx - 1, 'walk'); });
+$('#nextBtn').addEventListener('click', () => { stopTour(); focusIndex(idx + 1, 'walk'); });
 
 $('#zoomInBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.2); });
 $('#zoomOutBtn').addEventListener('click', () => { stopTour(); camAnim = null; tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.2); });
@@ -1043,13 +1028,13 @@ function stopTour() {
 $('#tourBtn').addEventListener('click', () => {
   if (tourTimer) { stopTour(); return; }
   $('#tourBtn').classList.add('on');
-  tourTimer = setInterval(goNextRandom, 3400);
+  tourTimer = setInterval(() => focusIndex(idx + 1, 'walk'), 3400);
 });
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  if (e.key === 'ArrowLeft') { stopTour(); goPrev(); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { stopTour(); goNextRandom(); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { stopTour(); focusIndex(idx - 1, 'walk'); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { stopTour(); focusIndex(idx + 1, 'walk'); e.preventDefault(); }
   else if (e.key === '+' || e.key === '=') { tgtCam.zoom = Math.min(1.85, tgtCam.zoom + 0.15); }
   else if (e.key === '-') { tgtCam.zoom = Math.max(0.55, tgtCam.zoom - 0.15); }
   else if (e.key === 'Enter' && slots[idx]) { openSelected(slots[idx].w.n); }
