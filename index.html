@@ -985,8 +985,8 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-const REST_ZOOM = 1.08;
-const CORRIDOR_ZOOM = 0.65;
+const REST_ZOOM = 1.12;
+const CORRIDOR_ZOOM = 0.52;
 
 function focusIndex(nextIdx, mode = 'walk') {
   if (!slots.length) return;
@@ -1009,7 +1009,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   tgtCam.zoom = REST_ZOOM;
 
   if (mode === 'intro') {
-    // 전시실 입구 문이 열리면서 안으로 걸어 들어가 첫 작품 앞으로 줌인
+    // 전시실 입구 문이 열리면서 암흑 전시 공간 전체(줌아웃)로 들어섰다가 첫 작품 앞으로 줌인
     const gateZ = endZ + 780;
     curCam.x = endX;
     curCam.y = 0;
@@ -1018,7 +1018,7 @@ function focusIndex(nextIdx, mode = 'walk') {
     curCam.pitch = 0;
     curCam.panX = 0;
     curCam.panY = 0;
-    curCam.zoom = 0.72;
+    curCam.zoom = CORRIDOR_ZOOM;
     const gateEl = document.getElementById('entranceGate');
     if (gateEl) {
       gateEl.classList.remove('open');
@@ -1033,14 +1033,12 @@ function focusIndex(nextIdx, mode = 'walk') {
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
   } else if (mode === 'walk') {
-    // Path를 따라 이동하는 카메라 (줌인/아웃 0.5배속): 줌아웃 -> Path 방향 바라보며 Path 위를 이동 -> 작품 정면 회전 & 줌인
+    // 모든 작품 전환 시 반드시 줌아웃(52%) -> Path 이동 -> 줌인(112%) 과정 수행
     const dx = endX - curCam.x;
     const dz = endZ - curCam.z;
     const dist = Math.hypot(dx, dz);
-    const dur = Math.min(5200, Math.max(3400, 2600 + dist * 0.42));
-    // Path direction yaw (looking toward target along floor path)
+    const dur = Math.min(5400, Math.max(3600, 2800 + dist * 0.42));
     let pathYaw = -Math.atan2(dx, -dz) * 180 / Math.PI;
-    // Keep yaw within [-110, 110] so camera doesn't spin backwards awkwardly
     if (pathYaw > 110) pathYaw = 110;
     if (pathYaw < -110) pathYaw = -110;
     camAnim = {
@@ -1104,20 +1102,22 @@ function tick(now) {
       curCam.panY = lerp(from.panY, to.panY, t);
       curCam.zoom = lerp(from.zoom, to.zoom, t);
     } else {
-      // Path를 따라서 이동하는 연속 곡선 (줌아웃 -> Path 방향 따라 주행 -> 작품 앞 줌인)
+      // 모든 작품 전환: 확실한 줌아웃(0..0.35) -> Path 따라 이동(0.25..0.75) -> 줌인(0.65..1.0)
+      const zOut = raw < 0.35 ? 1 - smootherstep(raw / 0.35) : 0;
+      const zIn = raw > 0.65 ? smootherstep((raw - 0.65) / 0.35) : 0;
+      const travelRaw = Math.max(0, Math.min(1, (raw - 0.22) / 0.56));
+      const travel = smootherstep(travelRaw);
       const u = easeInOutSine(raw);
-      const travel = smootherstep(raw);
-      const bell = Math.sin(Math.PI * u);
-      const pathLook = Math.pow(bell, 1.25);
+      const pathLook = Math.sin(Math.PI * travel);
 
       curCam.x = lerp(from.x, to.x, travel);
       curCam.y = lerp(from.y, to.y, u);
       curCam.z = lerp(from.z, to.z, travel);
-      curCam.yaw = lerp(lerp(from.yaw, to.yaw, u), pathYaw, 0.72 * pathLook);
-      curCam.pitch = lerp(from.pitch, 0, u) - bell * 5;
+      curCam.yaw = lerp(lerp(from.yaw, to.yaw, travel), pathYaw, 0.72 * pathLook);
+      curCam.pitch = lerp(from.pitch, 0, u) - pathLook * 5;
       curCam.panX = lerp(from.panX, 0, u);
       curCam.panY = lerp(from.panY, 0, u);
-      curCam.zoom = lerp(from.zoom, to.zoom, u) - bell * (REST_ZOOM - CORRIDOR_ZOOM);
+      curCam.zoom = CORRIDOR_ZOOM + (from.zoom - CORRIDOR_ZOOM) * zOut + (to.zoom - CORRIDOR_ZOOM) * zIn;
     }
     if (raw >= 1) camAnim = null;
   } else {
