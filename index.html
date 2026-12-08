@@ -724,19 +724,12 @@ const VIEW_DIST = 640;
 const ORTHO_ANGLES = [0, 90, -90];
 
 function generatePathThenArtworks(count) {
-  // Step 1: Build random 90-degree orthogonal path starting from entrance gate (0, 480)
+  // Step 1: Entrance gate at (0, 480); Path starts 10 steps inside at (0, -720)
   const gate = { vx: 0, vz: 480 };
   const pathNodes = [];
-  const startDirs = [
-    { dx: 0, dz: -1, axis: 'z' },
-    { dx: 1, dz: 0, axis: 'x' },
-    { dx: -1, dz: 0, axis: 'x' }
-  ];
-  const d0 = startDirs[Math.floor(Math.random() * startDirs.length)];
-  const step0 = 920 + Math.floor(Math.random() * 3) * 160;
-  let cx = gate.vx + d0.dx * step0;
-  let cz = gate.vz + d0.dz * step0 - (d0.axis === 'x' ? 400 : 0);
-  let lastAxis = d0.axis;
+  let cx = 0;
+  let cz = gate.vz - 1200; // 10발짝 안쪽 시작점 (-720)
+  let lastAxis = 'z';
   pathNodes.push({ vx: cx, vz: cz });
 
   for (let i = 1; i < count; i++) {
@@ -951,7 +944,7 @@ function focusIndex(nextIdx, mode = 'walk') {
   tgtCam.zoom = REST_ZOOM;
 
   if (mode === 'intro') {
-    // 전시실 입구 문(gatePos)이 열리면서 랜덤 시작 Path를 따라 첫 작품 앞으로 90% 줌인
+    // 문이 열리고 정면 시선(yaw=0)으로 10발짝 안쪽(P[0])까지 걸어 들어간 뒤 첫 작품으로 시선/줌인
     curCam.x = gatePos.vx;
     curCam.y = 0;
     curCam.z = gatePos.vz + 360;
@@ -960,9 +953,6 @@ function focusIndex(nextIdx, mode = 'walk') {
     curCam.panX = 0;
     curCam.panY = 0;
     curCam.zoom = CORRIDOR_ZOOM;
-    let introYaw = -Math.atan2(endX - gatePos.vx, -(endZ - gatePos.vz)) * 180 / Math.PI;
-    if (introYaw > 100) introYaw = 100;
-    if (introYaw < -100) introYaw = -100;
     const gateEl = document.getElementById('entranceGate');
     if (gateEl) {
       gateEl.classList.remove('open');
@@ -970,10 +960,9 @@ function focusIndex(nextIdx, mode = 'walk') {
       setTimeout(() => { gateEl.style.opacity = '0'; }, 6800);
     }
     camAnim = {
-      type: 'walk',
+      type: 'intro',
       startTime: performance.now() + 2000,
       dur: 9600,
-      pathYaw: introYaw,
       from: { ...curCam },
       to: { x: endX, y: endY, z: endZ, yaw: endYaw, pitch: 0, panX: 0, panY: 0, zoom: REST_ZOOM }
     };
@@ -1062,7 +1051,26 @@ function tick(now) {
     const raw = Math.max(0, Math.min(1, (now - camAnim.startTime) / camAnim.dur));
     const { from, to, type, pathYaw } = camAnim;
 
-    if (type === 'intro' || type === 'fly') {
+    if (type === 'intro') {
+      // 처음 입장: 정면 시선(yaw=0) 유지하며 10발짝 걸어 들어간 뒤(0..0.72), 타겟 작품으로 시선 회전 및 줌인(0.72..1.0)
+      const walkT = Math.min(1, raw / 0.72);
+      const walkSmooth = smootherstep(walkT);
+      const walkEnv = Math.sin(Math.PI * walkT);
+      const stride = walkT * Math.PI * 10; // 10발짝
+      const bobY = Math.abs(Math.sin(stride)) * -8.5 * walkEnv;
+      const swayX = Math.sin(stride * 0.5) * 6.5 * walkEnv;
+      const turnT = raw > 0.68 ? smootherstep((raw - 0.68) / 0.32) : 0;
+      const zoomT = raw > 0.70 ? smootherstep((raw - 0.70) / 0.30) : 0;
+
+      curCam.x = lerp(from.x, to.x, walkSmooth) + swayX;
+      curCam.y = lerp(from.y, to.y, walkSmooth) + bobY;
+      curCam.z = lerp(from.z, to.z, walkSmooth);
+      curCam.yaw = lerp(0, to.yaw, turnT);
+      curCam.pitch = -walkEnv * 1.5 + Math.sin(stride) * 0.5 * walkEnv;
+      curCam.panX = 0;
+      curCam.panY = 0;
+      curCam.zoom = lerp(CORRIDOR_ZOOM, to.zoom, zoomT);
+    } else if (type === 'fly') {
       const t = smootherstep(raw);
       curCam.x = lerp(from.x, to.x, t);
       curCam.y = lerp(from.y, to.y, t);
